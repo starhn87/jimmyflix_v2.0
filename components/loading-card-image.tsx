@@ -2,7 +2,6 @@
 
 import { MediaImage } from '@/components/media-image'
 import { useState } from 'react'
-import { imageSkeletonPlaceholder } from '@/lib/media'
 import type { TmdbImageKind } from '@/lib/tmdb-image-loader'
 
 interface LoadingCardImageProps {
@@ -38,8 +37,7 @@ export function LoadingCardImage({
       {state === 'loading' ? (
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-pulse bg-tone/7 motion-reduce:animate-none">
           <span
-            className="absolute inset-0 motion-reduce:hidden"
-            style={{ backgroundImage: `url("${imageSkeletonPlaceholder}")`, backgroundSize: '100% 100%' }}
+            className="image-shimmer absolute inset-0 motion-reduce:hidden"
           />
         </span>
       ) : null}

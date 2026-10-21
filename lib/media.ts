@@ -47,23 +47,9 @@ export const getImageUrl = (
   size: ImageSize = 'w500',
 ) => (path ? `https://image.tmdb.org/t/p/${size}${path}` : null)
 
-const shimmerSvg = `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="white" stop-opacity="0" />
-        <stop offset="0.5" stop-color="white" stop-opacity="0.16" />
-        <stop offset="1" stop-color="white" stop-opacity="0" />
-      </linearGradient>
-    </defs>
-    <rect x="-400" width="400" height="600" fill="url(#shimmer)">
-      <animate attributeName="x" from="-400" to="800" dur="1.4s" repeatCount="indefinite" />
-    </rect>
-  </svg>
-`
-
-export const imageSkeletonPlaceholder =
-  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(shimmerSvg)}` as ImageProps['placeholder']
+// MediaImage uses a shared CSS shimmer instead of repeating an SVG data URL
+// in every image's HTML and serialized props. A real blurDataURL still wins.
+export const imageSkeletonPlaceholder = 'blur' as ImageProps['placeholder']
 
 export const transparentImage = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>')}`
 

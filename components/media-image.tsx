@@ -7,7 +7,8 @@ type MediaImageProps = ImageProps & {
   tmdbKind?: TmdbImageKind
 }
 
-export function MediaImage({ src, alt, loader, tmdbKind, unoptimized, onError, style, ...props }: MediaImageProps) {
+export function MediaImage({ src, alt, loader, tmdbKind, unoptimized, onError, onLoad, placeholder, blurDataURL, style, ...props }: MediaImageProps) {
+  const skeleton = placeholder === 'blur' && !blurDataURL
   const stringSource = typeof src === 'string' ? src : null
   const isTmdbSource = stringSource?.startsWith('https://image.tmdb.org/t/p/') ?? false
   const useTmdbLoader = Boolean(isTmdbSource && tmdbKind && !unoptimized)
@@ -21,6 +22,10 @@ export function MediaImage({ src, alt, loader, tmdbKind, unoptimized, onError, s
   return (
     <Image
       {...props}
+      key={stringSource ?? undefined}
+      placeholder={skeleton ? 'empty' : placeholder}
+      blurDataURL={blurDataURL}
+      data-image-loading={skeleton ? '' : undefined}
       src={src}
       alt={alt}
       // TMDB's loader builds a responsive srcset from its own CDN sizes, so it
@@ -29,7 +34,12 @@ export function MediaImage({ src, alt, loader, tmdbKind, unoptimized, onError, s
       loader={responsiveLoader}
       unoptimized={unoptimized || isDirectSource}
       style={{ ...style, color: 'transparent' }}
+      onLoad={(event) => {
+        event.currentTarget.removeAttribute('data-image-loading')
+        onLoad?.(event)
+      }}
       onError={(event) => {
+        event.currentTarget.removeAttribute('data-image-loading')
         // Keep a missing source from painting the browser's broken-image UI.
         event.currentTarget.style.visibility = 'hidden'
         onError?.(event)

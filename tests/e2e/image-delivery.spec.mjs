@@ -9,6 +9,31 @@ async function expectCdnImage(image) {
   ))).toBe(true)
 }
 
+test('image skeleton animates until the CDN image finishes loading', async ({ page }) => {
+  let releaseImage
+  const pendingImage = new Promise((resolve) => { releaseImage = resolve })
+  await page.route(/^https:\/\/(image\.tmdb\.org|i\.ytimg\.com)\//, async (route) => {
+    if (route.request().url().endsWith('/fixture-1.jpg')) await pendingImage
+    await route.fulfill({ contentType: 'image/svg+xml', body: picture })
+  })
+
+  try {
+    await page.goto('/en', { waitUntil: 'domcontentloaded' })
+    const card = page.getByAltText('Movie 1 poster', { exact: true }).first()
+    await card.scrollIntoViewIfNeeded()
+    await expect(card).toHaveAttribute('data-image-loading', '')
+    await expect.poll(() => card.evaluate((image) => getComputedStyle(image).animationName))
+      .toBe('image-shimmer')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect.poll(() => card.evaluate((image) => getComputedStyle(image).animationName)).toBe('none')
+    releaseImage()
+    await expectCdnImage(card)
+    await expect(card).not.toHaveAttribute('data-image-loading')
+  } finally {
+    releaseImage()
+  }
+})
+
 test('external media loads directly without exposing an unavailable image optimizer', async ({ page, isMobile }) => {
   const optimizerRequests = []
   await page.route('**/_next/image?**', (route) => {
