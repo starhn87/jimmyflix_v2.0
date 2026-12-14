@@ -116,7 +116,7 @@
 }
 
 .toolbar-settings[data-expanded] .toolbar-settings-glass {
-  grid-template-rows: calc(var(--settings-size) - 2px) 1fr;
+  grid-template-rows: 0px 1fr;
   inline-size: var(--settings-width);
   border-radius: 1.5rem;
   box-shadow: var(--panel-shadow);
@@ -141,6 +141,7 @@
 }
 
 .toolbar-settings-menu {
+  grid-row: 2;
   display: flex;
   justify-content: end;
   min-block-size: 0;
@@ -186,15 +187,43 @@
   transition: transform 220ms cubic-bezier(.25, .8, .25, 1), inline-size 190ms ease-out;
 }
 
-.liquid-provider {
-  background: color-mix(in srgb, var(--control-glass-base) 88%, var(--control-glass-tone));
+.streaming-provider-tabs {
+  background: radial-gradient(ellipse at 48% 0%, color-mix(in srgb, var(--control-glass-tone) 16%, transparent), transparent 74%);
+}
+
+.liquid-provider,
+.liquid-hero-action {
   transition: color 150ms ease-out, transform 150ms ease-out;
+}
+
+.liquid-provider {
+  background: color-mix(in srgb, var(--control-glass-base) 57%, transparent);
+}
+
+.liquid-provider::after,
+.liquid-hero-action::after {
+  background: linear-gradient(155deg, var(--control-glass-glint), transparent 62%), color-mix(in srgb, var(--control-glass-base) 28%, transparent);
 }
 
 .liquid-provider[aria-current='true'] {
   background: var(--control-glass-selected);
-  --control-glass-glint: var(--control-glass-selected-edge);
+  --control-glass-glint: color-mix(in srgb, var(--control-glass-tone) 36%, transparent);
   --control-glass-edge: var(--control-glass-selected-edge);
+}
+
+.liquid-provider[aria-current='true']::after {
+  box-shadow: inset 0 0 0 1px var(--control-glass-selected-edge), inset 0 1px 2px var(--control-glass-glint);
+}
+
+.liquid-hero-action {
+  background: color-mix(in srgb, var(--control-glass-base) 55%, transparent);
+  --control-glass-glint: color-mix(in srgb, var(--control-glass-tone) 34%, transparent);
+}
+
+@media (hover: hover) {
+  .liquid-hero-action:hover {
+    --control-glass-glint: var(--control-glass-selected-edge);
+  }
 }
 
 .liquid-keyword {
@@ -203,6 +232,7 @@
 }
 
 .liquid-provider:active,
+.liquid-hero-action:active,
 .liquid-keyword:active {
   transform: scale(0.97);
 }
@@ -248,6 +278,7 @@
   .toolbar-search-toggle svg,
   .liquid-tab-thumb,
   .liquid-provider,
+  .liquid-hero-action,
   .liquid-keyword {
     transition: none;
   }
@@ -265,6 +296,7 @@
   .toolbar-settings-glass,
   .liquid-detail-tabbar,
   .liquid-provider,
+  .liquid-hero-action,
   .liquid-keyword {
     background: var(--control-glass-base);
   }

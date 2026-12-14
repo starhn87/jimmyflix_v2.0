@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { SlidersIcon } from '@/components/icons'
 import { LiquidGlass } from '@/components/liquid-glass'
 import { LocaleSwitcher } from '@/components/locale-switcher'
@@ -18,18 +19,20 @@ export function PreferencesMenu({
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
   const panelId = useId()
 
   useEffect(() => {
     if (!open) return
+    panelRef.current?.focus({ preventScroll: true })
 
     const closeOnOutsidePress = (event: Event) => {
       if (!containerRef.current?.contains(event.target as Node)) setOpen(false)
     }
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
-      setOpen(false)
-      buttonRef.current?.focus()
+      flushSync(() => setOpen(false))
+      buttonRef.current?.focus({ preventScroll: true })
     }
 
     document.addEventListener('pointerdown', closeOnOutsidePress)
@@ -52,17 +55,18 @@ export function PreferencesMenu({
         <button
           ref={buttonRef}
           type="button"
-          aria-label={open ? messages.closeSettings : messages.settings}
+          aria-label={messages.settings}
           aria-expanded={open}
           aria-haspopup="dialog"
           aria-controls={panelId}
-          onClick={() => setOpen((current) => !current)}
+          hidden={open}
+          onClick={() => setOpen(true)}
           className="toolbar-settings-button grid cursor-pointer place-items-center rounded-full text-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60"
         >
           <SlidersIcon className="size-5" />
         </button>
-        <div id={panelId} role="dialog" aria-label={messages.settings} inert={!open} className="toolbar-settings-menu">
-          <div className="toolbar-settings-options divide-y divide-tone/10 px-4 pb-3">
+        <div ref={panelRef} id={panelId} role="dialog" aria-label={messages.settings} inert={!open} tabIndex={-1} className="toolbar-settings-menu outline-none">
+          <div className="toolbar-settings-options divide-y divide-tone/10 px-4 py-3">
             <div className="flex min-h-12 items-center justify-between gap-3">
               <span className="text-sm font-medium text-ink">{messages.language}</span>
               <LocaleSwitcher locale={locale} label={messages.switchLanguage} buttonLabel={messages.languageButton} />

@@ -1,4 +1,5 @@
 import { MediaImage } from '@/components/media-image'
+import { LiquidGlass } from '@/components/liquid-glass'
 import Link from 'next/link'
 import { PlayIcon, StarIcon } from '@/components/icons'
 import {
@@ -25,7 +26,7 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
   const backdrop = getImageUrl(item.backdrop_path, 'original')
 
   return (
-    <section aria-labelledby="featured-title" className="relative isolate min-h-[520px] overflow-hidden sm:min-h-[600px] lg:min-h-[680px]">
+    <section id="featured-title-section" aria-labelledby="featured-title" className="relative isolate min-h-[520px] overflow-hidden sm:min-h-[600px] lg:min-h-[680px]">
       {backdrop ? (
         <div className="absolute inset-0 -z-30">
           <MediaImage
@@ -72,8 +73,10 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
           <Link
             href={getMediaHref(item, mediaType, locale)}
             prefetch={false}
-            className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-action px-6 text-sm font-bold text-on-action shadow-panel outline-none transition hover:bg-action-hover focus-visible:ring-4 focus-visible:ring-accent/40"
+            data-glass-host=""
+            className="liquid-hero-action liquid-control relative mt-7 inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-bold text-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60"
           >
+            <LiquidGlass backdrop="#featured-title-section" />
             <PlayIcon className="size-4" />
             {locale === 'ko' ? '상세 보기' : 'View details'}
           </Link>
