@@ -194,18 +194,12 @@ input {
 
 .streaming-provider-indicator {
   opacity: 0;
-  border: 1px solid var(--control-glass-edge);
-  background: color-mix(in srgb, var(--control-glass-tone) 12%, transparent);
+  background: linear-gradient(150deg, var(--control-glass-edge), transparent 76%);
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .streaming-provider-tabs[data-indicator-ready] .streaming-provider-indicator {
   opacity: 1;
-}
-
-.streaming-provider-tabs:not([data-indicator-ready]) .streaming-provider-tab[aria-current] {
-  border-color: var(--control-glass-selected-edge);
-  background: var(--control-glass-selected);
 }
 
 .media-rail-transition {
