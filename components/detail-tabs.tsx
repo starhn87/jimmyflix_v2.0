@@ -88,9 +88,7 @@ export function DetailTabs({
           className="no-scrollbar overflow-x-auto rounded-full p-1"
         >
           <div ref={tabList} id={tabListId} role="tablist" aria-label={label} className="liquid-detail-tablist relative flex min-w-max gap-1">
-            <span className="liquid-tab-thumb rounded-full" aria-hidden="true" data-glass-host="">
-              <LiquidGlass material="tinted" />
-            </span>
+            <span className="liquid-tab-thumb rounded-full" aria-hidden="true" />
             {tabs.map((tab, index) => {
               const active = selected.id === tab.id
               const tabId = `${instanceId}-${tab.id}-tab`

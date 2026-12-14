@@ -72,7 +72,7 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
           />
           <span ref={glassRef} aria-hidden="true" data-glass-host="" className="media-card-glass pointer-events-none absolute inset-1 z-10 rounded-[inherit]">
             {hovered || pressing ? (
-              <LiquidGlass backdrop=".media-card-poster" trigger=".media-card" tint={0.13} blur={1} swell pulse={pulse} />
+              <LiquidGlass backdrop=".media-card-poster" trigger=".media-card" blur={1} swell pulse={pulse} />
             ) : null}
           </span>
           {rank ? (

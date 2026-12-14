@@ -95,7 +95,7 @@ export function StreamingProviderPicker({
                     : 'text-ink/85 hover:text-ink'
                 }`}
               >
-                <LiquidGlass backdrop=".streaming-provider-tabs" tint={0.16} blur={2} />
+                <LiquidGlass backdrop=".streaming-provider-tabs" tint={active ? 0.04 : undefined} />
                 {logo ? <Image src={logo} alt="" width={24} height={24} unoptimized className="size-6 rounded-md" /> : null}
                 <span>{provider.provider_name}</span>
               </Link>

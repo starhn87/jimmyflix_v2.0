@@ -27,7 +27,7 @@ function subscribe(notify: () => void) {
   return () => media.removeEventListener('change', notify)
 }
 
-export function LiquidGlass({ backdrop, material = 'clear', swell = false, pulse, trigger, tint = 0.16, blur = 3 }: {
+export function LiquidGlass({ backdrop, material = 'clear', swell = false, pulse, trigger, tint = 0.09, blur = 2 }: {
   backdrop?: string
   material?: 'clear' | 'tinted'
   swell?: boolean
