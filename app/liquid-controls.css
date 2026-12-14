@@ -232,6 +232,21 @@
   --control-glass-sheen: transparent;
 }
 
+.liquid-provider[aria-current='true']::before,
+.liquid-detail-tablist > [aria-selected='true']::after {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-end: 4px;
+  inline-size: 1.25rem;
+  block-size: 2px;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: var(--control-glass-tone);
+  pointer-events: none;
+  content: '';
+}
+
 :root[data-theme='light'] .liquid-provider {
   --provider-glass-fill: rgb(255 255 255 / 32%);
 }
