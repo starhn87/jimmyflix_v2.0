@@ -5,12 +5,14 @@ import {
   type ReactNode,
   useDeferredValue,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
 import { useHorizontalScroll } from '@/components/use-horizontal-scroll'
 import { getScrollBehavior } from '@/lib/browser-motion'
 import { ArrowLeftIcon, ArrowRightIcon } from '@/components/icons'
+import { LiquidGlass } from '@/components/liquid-glass'
 
 export interface DetailTab {
   id: string
@@ -36,9 +38,28 @@ export function DetailTabs({
   const renderedId = useDeferredValue(selectedId)
   const { track: scroller, edges, scroll } = useHorizontalScroll<HTMLDivElement>(tabs.length)
   const buttons = useRef<Array<HTMLButtonElement | null>>([])
+  const tabList = useRef<HTMLDivElement>(null)
   const selected = tabs.find((tab) => tab.id === selectedId) || tabs[0]
   const rendered = tabs.find((tab) => tab.id === renderedId) || selected
   const tabListId = `${instanceId}-tab-list`
+
+  useLayoutEffect(() => {
+    const list = tabList.current
+    const active = list?.querySelector<HTMLButtonElement>('button[aria-selected="true"]')
+    if (!list || !active) return
+
+    const measure = () => {
+      list.style.setProperty('--tab-x', `${active.offsetLeft}px`)
+      list.style.setProperty('--tab-width', `${active.offsetWidth}px`)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(list)
+    for (const button of buttons.current) {
+      if (button) observer.observe(button)
+    }
+    return () => observer.disconnect()
+  }, [selected?.id, tabs.length])
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex = index
@@ -60,12 +81,16 @@ export function DetailTabs({
 
   return (
     <div>
-      <div className="relative">
+      <div className="liquid-detail-tabbar liquid-control relative rounded-2xl" data-glass-host="">
+        <LiquidGlass backdrop=".liquid-detail" />
         <div
           ref={scroller}
-          className="no-scrollbar overflow-x-auto rounded-2xl border border-tone/10 bg-overlay p-1.5 shadow-panel backdrop-blur-md"
+          className="no-scrollbar overflow-x-auto rounded-2xl p-1.5"
         >
-          <div id={tabListId} role="tablist" aria-label={label} className="flex min-w-max gap-1">
+          <div ref={tabList} id={tabListId} role="tablist" aria-label={label} className="liquid-detail-tablist relative flex min-w-max gap-1">
+            <span className="liquid-tab-thumb rounded-xl" aria-hidden="true" data-glass-host="">
+              <LiquidGlass material="tinted" />
+            </span>
             {tabs.map((tab, index) => {
               const active = selected.id === tab.id
               const tabId = `${instanceId}-${tab.id}-tab`
@@ -90,7 +115,7 @@ export function DetailTabs({
                   onKeyDown={(event) => handleKeyDown(event, index)}
                   className={`min-h-11 min-w-28 rounded-xl px-5 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/40 ${
                     active
-                      ? 'bg-tone/10 text-ink shadow-inner'
+                      ? 'text-ink'
                       : 'text-subtle hover:bg-tone/5 hover:text-ink'
                   }`}
                 >

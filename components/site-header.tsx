@@ -20,14 +20,14 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
   ]
 
   return (
-    <header className="sticky top-0 z-50 border-b border-tone/8 bg-canvas/90 shadow-header backdrop-blur-xl">
+    <header className="site-toolbar sticky top-0 z-50 border-b border-tone/8 bg-canvas/90 shadow-header backdrop-blur-xl">
       <ThemePreferenceSync />
       <div className="mx-auto grid min-h-18 max-w-[1600px] grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-x-0 px-4 max-[329px]:gap-y-1 max-[329px]:py-2 sm:gap-x-3 sm:px-6 lg:min-h-20 lg:grid-cols-[auto_minmax(0,1fr)_minmax(260px,320px)_auto] lg:px-10">
         <Link
           href={getLocalePath(locale)}
           prefetch={false}
           aria-label={messages.home}
-          className="group order-1 my-3 flex shrink-0 items-center gap-2 rounded-lg text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="site-toolbar-brand group order-1 my-3 flex shrink-0 items-center gap-2 rounded-lg text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <span className="grid size-9 place-items-center transition-transform group-hover:scale-105 sm:size-10">
             <Image
@@ -45,7 +45,7 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
           </span>
         </Link>
 
-        <nav aria-label={messages.primaryNavigation} className="order-2 min-w-0 max-[329px]:order-5 max-[329px]:col-span-full max-[329px]:row-start-2">
+        <nav aria-label={messages.primaryNavigation} className="site-toolbar-nav order-2 min-w-0 max-[329px]:order-5 max-[329px]:col-span-full max-[329px]:row-start-2">
           <ul className="flex items-center justify-center gap-2 sm:gap-3">
             {navigation.map((item) => {
               const current = item.match
@@ -76,7 +76,7 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
           </ul>
         </nav>
 
-        <Suspense fallback={<HeaderSearchControl locale={locale} messages={messages} expanded={routePath === '/search'} />}>
+        <Suspense fallback={<HeaderSearchControl locale={locale} messages={messages} />}>
           <HeaderSearch locale={locale} messages={messages} pathname={routePath} />
         </Suspense>
         <div className="order-4 flex items-center">

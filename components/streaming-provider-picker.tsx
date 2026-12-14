@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLayoutEffect, useRef } from 'react'
+import { LiquidGlass } from '@/components/liquid-glass'
 import { STREAMING_PROVIDER_LIST_CLASS_NAME } from '@/components/media-rail-styles'
 import { getImageUrl } from '@/lib/media'
 import type { StreamingProviderOption } from '@/types/tmdb'
@@ -86,12 +87,14 @@ export function StreamingProviderPicker({
                   onSelect(provider.provider_id, href)
                 }}
                 aria-current={active ? 'true' : undefined}
-                className={`streaming-provider-tab inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-sm font-semibold outline-none transition-colors focus-visible:ring-3 focus-visible:ring-accent/40 ${
+                data-glass-host=""
+                className={`streaming-provider-tab liquid-provider liquid-control inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-sm font-semibold outline-none transition-colors focus-visible:ring-3 focus-visible:ring-accent/40 ${
                   active
                     ? 'border-transparent text-ink'
                     : 'border-tone/10 bg-tone/4 text-subtle hover:border-accent/25 hover:bg-tone/8 hover:text-ink'
                 }`}
               >
+                <LiquidGlass material="tinted" />
                 {logo ? <Image src={logo} alt="" width={24} height={24} unoptimized className="size-6 rounded-md" /> : null}
                 <span>{provider.provider_name}</span>
               </Link>

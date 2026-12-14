@@ -3,6 +3,7 @@ import { DETAIL_LAYOUT, DETAIL_TITLE_HEADER, DETAIL_TITLE } from '@/components/d
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { DetailTabs, type DetailTab } from '@/components/detail-tabs'
+import { LiquidGlass } from '@/components/liquid-glass'
 import { GalleryPanel } from '@/components/detail/gallery-panel'
 import { StarIcon } from '@/components/icons'
 import { RecentMediaTracker } from '@/components/recently-viewed'
@@ -96,7 +97,7 @@ export function DetailView({
   }
 
   return (
-    <main aria-labelledby="detail-title" className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas">
+    <main aria-labelledby="detail-title" className="liquid-detail relative isolate min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas">
       <JsonLd data={getMediaJsonLd(detail, mediaType, locale)} />
       <JsonLd data={getBreadcrumbJsonLd([
         { name: 'Jimmyflix', href: getLocalePath(locale) },
@@ -128,6 +129,7 @@ export function DetailView({
               fill
               loading="eager"
               fetchPriority="low"
+              crossOrigin="anonymous"
               placeholder={imageSkeletonPlaceholder}
               quality={85}
               sizes="100vw"
@@ -190,25 +192,22 @@ export function DetailView({
             {detail.overview || dictionary.detail.noOverview}
           </p>
           {keywords.length > 0 ? (
-            <section className="mt-5" aria-labelledby="detail-themes-title">
-              <h2 id="detail-themes-title" className="text-xs font-bold tracking-[0.14em] text-faint uppercase">
-                {dictionary.detail.themes}
-              </h2>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {keywords.map((keyword) => (
-                  <li key={keyword.id}>
-                    <Link
-                      href={`${getLocalePath(locale, '/search')}?q=${encodeURIComponent(keyword.name)}`}
-                      prefetch={false}
-                      aria-label={dictionary.detail.searchTheme(keyword.name)}
-                      className="inline-flex min-h-8 items-center rounded-full border border-tone/10 bg-tone/5 px-3 text-xs text-subtle outline-none transition hover:border-accent/35 hover:bg-accent/10 hover:text-ink focus-visible:ring-3 focus-visible:ring-accent/40"
-                    >
-                      #{keyword.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label={dictionary.detail.themes}>
+              {keywords.map((keyword) => (
+                <li key={keyword.id}>
+                  <Link
+                    href={`${getLocalePath(locale, '/search')}?q=${encodeURIComponent(keyword.name)}`}
+                    prefetch={false}
+                    aria-label={dictionary.detail.searchTheme(keyword.name)}
+                    data-glass-host=""
+                    className="liquid-keyword liquid-control inline-flex min-h-8 items-center rounded-full border px-3 text-xs text-subtle outline-none transition hover:text-ink focus-visible:ring-3 focus-visible:ring-accent/40"
+                  >
+                    <LiquidGlass backdrop=".liquid-detail" />
+                    #{keyword.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           ) : null}
         </div>
 

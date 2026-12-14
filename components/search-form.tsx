@@ -10,9 +10,10 @@ interface SearchFormProps {
   messages: HeaderMessages
   initialQuery?: string
   inputRef: RefObject<HTMLInputElement | null>
+  onSearch: () => void
 }
 
-export function SearchForm({ locale, messages, initialQuery = '', inputRef }: SearchFormProps) {
+export function SearchForm({ locale, messages, initialQuery = '', inputRef, onSearch }: SearchFormProps) {
   const [error, setError] = useState('')
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -28,6 +29,7 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef }: Se
 
     if (input) input.value = query
     setError('')
+    onSearch()
   }
 
   return (
@@ -48,18 +50,18 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef }: Se
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'catalog-search-error' : undefined}
           spellCheck={false}
-          className="h-11 w-full min-w-0 rounded-full border border-tone/12 bg-tone/6 py-2 pr-12 pl-4 text-base text-ink outline-none transition placeholder:text-faint hover:border-tone/25 focus:border-accent/70 focus:bg-tone/9 focus:ring-3 focus:ring-accent/10 lg:text-sm"
+          className="h-11 w-full min-w-0 rounded-full bg-transparent py-2 pr-12 pl-11 text-base text-ink outline-none placeholder:text-faint lg:pl-4 lg:text-sm"
         />
         <button
           type="submit"
           aria-label={messages.searchButton}
-          className="absolute top-0 right-0 grid size-11 place-items-center rounded-full text-subtle outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-accent"
+          className="absolute top-0 left-0 grid size-11 place-items-center rounded-full text-subtle outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent lg:right-0 lg:left-auto"
         >
           <SearchIcon className="size-5" />
         </button>
       </div>
       {error ? (
-        <p id="catalog-search-error" role="alert" className="mt-2 px-3 text-xs text-danger lg:absolute lg:top-full lg:right-0 lg:mt-2 lg:rounded-lg lg:border lg:border-tone/12 lg:bg-canvas lg:py-3 lg:shadow-panel">
+        <p id="catalog-search-error" role="alert" className="absolute top-full right-0 mt-2 rounded-lg border border-tone/12 bg-canvas px-3 py-2 text-xs text-danger shadow-panel">
           {error}
         </p>
       ) : null}

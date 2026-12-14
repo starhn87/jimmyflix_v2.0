@@ -1,0 +1,202 @@
+:root {
+  --control-glass-edge: color-mix(in srgb, var(--tone) 15%, transparent);
+  --control-glass-fill: color-mix(in srgb, var(--canvas) 76%, var(--surface));
+  --control-glass-selected: color-mix(in srgb, var(--accent) 15%, var(--surface));
+}
+
+.liquid-control {
+  isolation: isolate;
+  border: 1px solid var(--control-glass-edge);
+  background: var(--control-glass-fill);
+}
+
+.liquid-control[data-glass-ready] {
+  text-shadow: 0 1px 4px var(--canvas);
+}
+
+.toolbar-search {
+  position: relative;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  min-inline-size: 0;
+}
+
+.toolbar-search-glass {
+  position: absolute;
+  z-index: 51;
+  inset: 0 0 auto auto;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 999px;
+  transition: inline-size 240ms cubic-bezier(.25, .8, .25, 1);
+}
+
+.toolbar-search-fields {
+  position: absolute;
+  inset: -1px;
+  min-inline-size: 0;
+}
+
+.toolbar-search-toggle {
+  position: absolute;
+  inset: -1px -1px auto auto;
+  transition: color 120ms ease-out;
+}
+
+.toolbar-search-glass:focus-within {
+  outline: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  outline-offset: -1px;
+}
+
+.toolbar-settings-button,
+.liquid-provider,
+.liquid-keyword {
+  position: relative;
+}
+
+.toolbar-settings-button svg,
+.toolbar-search-toggle svg {
+  transition: transform 145ms ease-out;
+}
+
+.toolbar-settings-button:active svg,
+.toolbar-search-toggle:active svg {
+  transform: scale(0.9);
+}
+
+.toolbar-settings-menu {
+  position: absolute;
+  background: color-mix(in srgb, var(--canvas) 94%, var(--surface));
+  transform-origin: calc(100% - 1.375rem) -0.5rem;
+  animation: toolbar-menu-reveal 190ms cubic-bezier(.2, .75, .3, 1) both;
+}
+
+.toolbar-settings-menu[data-glass-ready]::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--canvas) 70%, transparent);
+  pointer-events: none;
+  content: '';
+}
+
+@keyframes toolbar-menu-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem) scale(0.95, 0.9);
+  }
+}
+
+.liquid-detail-tabbar {
+  background: color-mix(in srgb, var(--canvas) 64%, transparent);
+}
+
+.liquid-detail-tablist > button {
+  position: relative;
+  z-index: 1;
+}
+
+.liquid-detail-tablist:not([style]) > [aria-selected='true'] {
+  background: var(--control-glass-selected);
+}
+
+.liquid-tab-thumb {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 0;
+  isolation: isolate;
+  inline-size: var(--tab-width, 0);
+  border: 1px solid var(--control-glass-edge);
+  background: var(--control-glass-selected);
+  pointer-events: none;
+  transform: translateX(var(--tab-x, 0));
+  transition: transform 220ms cubic-bezier(.25, .8, .25, 1), inline-size 190ms ease-out;
+}
+
+.liquid-provider {
+  transition: color 150ms ease-out, transform 150ms ease-out;
+}
+
+.liquid-provider[aria-current='true'] {
+  background: var(--control-glass-selected);
+}
+
+.liquid-provider[aria-current='true']::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+  content: '';
+}
+
+.liquid-keyword {
+  background: color-mix(in srgb, var(--canvas) 65%, transparent);
+  transition: color 150ms ease-out, transform 150ms ease-out;
+}
+
+.liquid-provider:active,
+.liquid-keyword:active {
+  transform: scale(0.97);
+}
+
+@media (width < 64rem) {
+  .toolbar-search[data-expanded] .toolbar-search-glass {
+    inline-size: calc(100vw - 4.75rem);
+  }
+
+  .toolbar-search:not([data-expanded]) .toolbar-search-fields {
+    display: none;
+  }
+
+  .site-toolbar:has(.toolbar-search[data-expanded]) .site-toolbar-brand,
+  .site-toolbar:has(.toolbar-search[data-expanded]) .site-toolbar-nav {
+    visibility: hidden;
+  }
+}
+
+@media (40rem <= width < 64rem) {
+  .toolbar-search[data-expanded] .toolbar-search-glass {
+    inline-size: calc(100vw - 6.5rem);
+  }
+}
+
+@media (width <= 329px) {
+  .site-toolbar:has(.toolbar-search[data-expanded]) .site-toolbar-nav {
+    visibility: visible;
+  }
+}
+
+@media (width >= 64rem) {
+  .toolbar-search {
+    inline-size: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbar-search-glass,
+  .toolbar-settings-button svg,
+  .toolbar-search-toggle svg,
+  .liquid-tab-thumb,
+  .liquid-provider,
+  .liquid-keyword {
+    transition: none;
+  }
+
+  .toolbar-settings-menu {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --control-glass-fill: var(--surface);
+  }
+
+  .toolbar-settings-menu,
+  .liquid-detail-tabbar,
+  .liquid-keyword {
+    background: var(--surface);
+  }
+}
