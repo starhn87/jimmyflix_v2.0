@@ -1,6 +1,7 @@
 'use client'
 
 import { BookmarkIcon, CheckIcon, EyeOffIcon } from '@/components/icons'
+import { CinemaGlass } from '@/components/cinema-glass'
 import { useLibraryEntries, setLibraryStatus } from '@/components/use-library'
 import { getLibraryCopy, libraryKey, toLibraryMediaItem, type LibraryStatus } from '@/lib/library'
 import { getMediaTitle } from '@/lib/media'
@@ -45,7 +46,7 @@ export function LibraryQuickAction({ item, mediaType, locale }: LibraryActionPro
   )
 }
 
-export function LibraryActions({ item, mediaType, locale }: LibraryActionProps) {
+export function LibraryActions({ item, mediaType, locale, cinema = false }: LibraryActionProps & { cinema?: boolean }) {
   const entries = useLibraryEntries()
   const stored = toLibraryMediaItem(item, mediaType)
   const current = entries.find((candidate) => libraryKey(candidate.item) === libraryKey(stored))?.status
@@ -58,7 +59,13 @@ export function LibraryActions({ item, mediaType, locale }: LibraryActionProps) 
   }
 
   return (
-    <div className="mt-5 flex flex-wrap gap-2" aria-label={locale === 'ko' ? '나의 콘텐츠 상태' : 'My title status'}>
+    <div
+      className={`mt-5 flex flex-wrap gap-2 ${cinema ? 'cinema-title-actions' : ''}`}
+      role="group"
+      aria-label={locale === 'ko' ? '나의 콘텐츠 상태' : 'My title status'}
+      data-glass-host={cinema ? '' : undefined}
+    >
+      {cinema ? <CinemaGlass backdrop=".cinema-detail" pulse={current ?? null} /> : null}
       {(['watchlist', 'watched', 'hidden'] as const).map((status) => {
         const selected = current === status
         const Icon = statusIcons[status]

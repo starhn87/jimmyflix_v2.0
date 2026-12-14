@@ -3,7 +3,6 @@ import { DETAIL_LAYOUT, DETAIL_TITLE_HEADER, DETAIL_TITLE } from '@/components/d
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { DetailTabs, type DetailTab } from '@/components/detail-tabs'
-import { CinemaGlass } from '@/components/cinema-glass'
 import { GalleryPanel } from '@/components/detail/gallery-panel'
 import { StarIcon } from '@/components/icons'
 import { RecentMediaTracker } from '@/components/recently-viewed'
@@ -187,14 +186,7 @@ export function DetailView({
               </li>
             ) : null}
           </ul>
-          {cinema ? (
-            <div className="cinema-title-actions" data-glass-host="">
-              <CinemaGlass backdrop=".cinema-detail" />
-              <LibraryActions item={toLibraryMediaItem(detail, mediaType)} mediaType={mediaType} locale={locale} />
-            </div>
-          ) : (
-            <LibraryActions item={toLibraryMediaItem(detail, mediaType)} mediaType={mediaType} locale={locale} />
-          )}
+          <LibraryActions item={toLibraryMediaItem(detail, mediaType)} mediaType={mediaType} locale={locale} cinema={cinema} />
         </header>
 
         <div className="mt-6 min-w-0 sm:col-span-2 sm:mt-0 lg:col-span-1 lg:col-start-2">

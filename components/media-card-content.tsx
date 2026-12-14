@@ -56,6 +56,7 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
             loading={highPriority ? 'eager' : 'lazy'}
             fetchPriority={highPriority ? 'high' : undefined}
             placeholder={imageSkeletonPlaceholder}
+            crossOrigin="anonymous"
             quality={85}
             sizes={imageSizes}
             className="object-cover object-center"

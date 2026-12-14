@@ -3,11 +3,24 @@
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import { useEffect, useSyncExternalStore } from 'react'
+import type { GlassOptics } from '@/vendor/liquid-glass/glass-layer'
 
 const GlassLayer = dynamic(() => import('@/vendor/liquid-glass/glass-layer'), { ssr: false })
 const mobileGlass = '(max-width: 639px) and (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference)'
 const getServerSnapshot = () => false
 const previewKey = 'jimmyflix-glass-preview'
+const optics: GlassOptics = {
+  bendMode: 'bezel',
+  bendDepth: 0.57,
+  refraction: 2.15,
+  rimShine: 0.9,
+  zoom: 1.06,
+  dispersion: 0.65,
+  saturation: 1.08,
+  borderColor: 'white',
+  borderAlpha: 0.24,
+  mirror: 1.15,
+}
 
 function requestedMaterial() {
   return new URLSearchParams(window.location.search).get('glass')
@@ -34,7 +47,11 @@ function shouldRenderGlass() {
   }
 }
 
-export function CinemaGlass({ backdrop }: { backdrop?: string }) {
+export function CinemaGlass({ backdrop, pull = false, pulse }: {
+  backdrop?: string
+  pull?: boolean
+  pulse?: string | null
+}) {
   const enabled = useSyncExternalStore(subscribe, shouldRenderGlass, getServerSnapshot)
   const pathname = usePathname()
 
@@ -51,12 +68,12 @@ export function CinemaGlass({ backdrop }: { backdrop?: string }) {
   return enabled ? (
     <GlassLayer
       backdrop={backdrop}
-      blur={13}
-      tint={0.5}
-      except="img:not([crossorigin]), video, iframe"
-      pull={false}
-      swell={false}
-      optics={{ saturation: 0.85, refraction: 1.35, mirror: 0.5, cursorLight: false }}
+      blur={5}
+      tint={0.32}
+      except="img:not([crossorigin]), img[data-image-loading], video, iframe"
+      pull={pull}
+      pulse={pulse}
+      optics={optics}
     />
   ) : null
 }

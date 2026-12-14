@@ -40,20 +40,22 @@
   }
 
   .cinema-dock,
-  .cinema-title-actions {
+  .cinema-title-actions,
+  .cinema-feature-action {
     border: 1px solid color-mix(in srgb, var(--tone) 19%, transparent);
     background: color-mix(in srgb, var(--canvas) 88%, transparent);
     box-shadow: 0 4px 24px rgb(0 0 0 / 28%);
   }
 
-  /* A scrim behind labels keeps contrast predictable as the artwork changes. */
-  .cinema-dock::after,
-  .cinema-title-actions::after {
+  /* Keep the refracted rim clear while giving the labels a quieter center. */
+  .cinema-dock[data-glass-ready]::after,
+  .cinema-title-actions[data-glass-ready]::after,
+  .cinema-feature-action[data-glass-ready]::after {
     position: absolute;
     z-index: -1;
-    inset: 2px;
+    inset: 5px;
     border-radius: inherit;
-    background: color-mix(in srgb, var(--canvas) 66%, transparent);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--canvas) 52%, transparent) 32% 73%, transparent);
     pointer-events: none;
     content: '';
   }
@@ -78,6 +80,61 @@
   .cinema-dock a[aria-current] {
     background: color-mix(in srgb, var(--tone) 13%, transparent);
     color: var(--ink);
+  }
+
+  .cinema-dock[data-glass-ready] > ul {
+    position: relative;
+    isolation: isolate;
+    --dock-lane: var(--dock-pressed, 0);
+  }
+
+  .cinema-dock[data-glass-ready] > ul::before {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    left: 0;
+    width: calc((100% - 0.6rem) / 4);
+    border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+    border-radius: 1.35rem;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 29%, transparent), color-mix(in srgb, var(--accent) 12%, transparent) 80%);
+    box-shadow: inset 0 1px color-mix(in srgb, var(--tone) 26%, transparent);
+    transform: translateX(calc(var(--dock-lane) * (100% + 0.2rem)));
+    transition: transform 320ms cubic-bezier(.2, .85, .28, 1.15);
+    pointer-events: none;
+    content: '';
+  }
+
+  .cinema-dock[data-glass-ready] a[aria-current] {
+    background: transparent;
+  }
+
+  .cinema-dock[data-glass-ready] > ul:has(li:nth-child(2) a:focus-visible) {
+    --dock-lane: var(--dock-pressed, 1);
+  }
+
+  .cinema-dock[data-glass-ready] > ul:has(li:nth-child(3) a:focus-visible) {
+    --dock-lane: var(--dock-pressed, 2);
+  }
+
+  .cinema-dock[data-glass-ready] > ul:has(li:nth-child(4) a:focus-visible) {
+    --dock-lane: var(--dock-pressed, 3);
+  }
+
+  .cinema-dock[data-glass-ready] a,
+  .cinema-title-actions[data-glass-ready] button,
+  .cinema-feature-action[data-glass-ready] {
+    color: var(--ink);
+    text-shadow: 0 1px 4px var(--canvas), 0 0 8px var(--canvas);
+  }
+
+  .cinema-feature-action[data-glass-ready] {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .cinema-dock[data-glass-ready] a:active .cinema-nav-icon,
+  .cinema-title-actions[data-glass-ready] button:active svg,
+  .cinema-feature-action[data-glass-ready]:active svg {
+    transform: scale(0.86);
   }
 
   .cinema-dock .cinema-nav-icon {
@@ -125,12 +182,29 @@
     margin-top: 1rem;
   }
 
+  .cinema-feature-action {
+    position: relative;
+    isolation: isolate;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--canvas) 68%, var(--accent) 23%);
+  }
+
+  .cinema-feature-action:hover {
+    background: color-mix(in srgb, var(--canvas) 56%, var(--accent) 33%);
+  }
+
+  .cinema-feature-action svg,
+  .cinema-title-actions svg,
+  .cinema-dock svg {
+    transition: transform 160ms ease-out;
+  }
+
   .cinema-home .catalog-rails {
     margin-top: 0.75rem;
   }
 
   .cinema-detail .cinema-detail-poster {
-    height: clamp(15rem, 37svh, 21rem);
+    height: clamp(17rem, 43svh, 24rem);
     aspect-ratio: auto;
   }
 
@@ -141,13 +215,13 @@
   .cinema-detail .cinema-detail-poster::after {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, var(--canvas), transparent 52%);
+    background: linear-gradient(to top, var(--canvas), color-mix(in srgb, var(--canvas) 57%, transparent) 27%, transparent 62%);
     content: '';
   }
 
   .cinema-detail .cinema-detail-title {
     position: relative;
-    margin-top: -2.75rem;
+    margin-top: -8.5rem;
     padding-top: 0;
   }
 
@@ -164,10 +238,6 @@
     margin-top: 1rem;
     padding: 0.25rem;
     border-radius: 1.5rem;
-  }
-
-  .cinema-title-actions > div {
-    margin-top: 0;
     gap: 0.25rem;
   }
 
@@ -175,6 +245,11 @@
     gap: 0.375rem;
     padding-inline: 0.65rem;
     color: var(--ink);
+  }
+
+  .cinema-title-actions[data-glass-ready] button[aria-pressed='true'] {
+    border-color: color-mix(in srgb, var(--accent) 64%, transparent);
+    background: color-mix(in srgb, var(--canvas) 57%, var(--accent) 28%);
   }
 
   .cinema-watch-availability {
@@ -185,7 +260,9 @@
 
 @media (max-width: 639px) and (prefers-reduced-transparency: reduce) {
   .cinema-dock,
-  .cinema-title-actions {
+  .cinema-title-actions,
+  .cinema-feature-action,
+  .cinema-feature-action:hover {
     background: var(--canvas);
   }
 }

@@ -1,4 +1,5 @@
 import { MediaImage } from '@/components/media-image'
+import { CinemaGlass } from '@/components/cinema-glass'
 import Link from 'next/link'
 import { PlayIcon, StarIcon } from '@/components/icons'
 import {
@@ -72,8 +73,10 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
           <Link
             href={getMediaHref(item, mediaType, locale)}
             prefetch={false}
-            className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-action px-6 text-sm font-bold text-on-action shadow-panel outline-none transition hover:bg-action-hover focus-visible:ring-4 focus-visible:ring-accent/40"
+            data-glass-host={mediaType === 'movie' ? '' : undefined}
+            className={`mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-action px-6 text-sm font-bold text-on-action shadow-panel outline-none transition hover:bg-action-hover focus-visible:ring-4 focus-visible:ring-accent/40 ${mediaType === 'movie' ? 'cinema-feature-action' : ''}`}
           >
+            {mediaType === 'movie' ? <CinemaGlass backdrop=".catalog-feature" pull /> : null}
             <PlayIcon className="size-4" />
             {locale === 'ko' ? '상세 보기' : 'View details'}
           </Link>

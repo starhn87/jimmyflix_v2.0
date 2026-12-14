@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Suspense, ViewTransition } from 'react'
+import { Suspense, useState, ViewTransition, type CSSProperties } from 'react'
 import { CinemaGlass } from '@/components/cinema-glass'
 import { HeaderSearch, HeaderSearchControl } from '@/components/header-search'
 import { BookmarkIcon, FilmIcon, TrendIcon, TvIcon } from '@/components/icons'
@@ -15,6 +15,7 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
   const pathname = usePathname()
   const routePath = pathname.replace(/^\/(?:en|ko)(?=\/|$)/, '') || '/'
   const cinema = routePath === '/' || routePath.startsWith('/movies/')
+  const [pressedTab, setPressedTab] = useState<number | null>(null)
   const navigation = [
     { href: '/', label: messages.movies, icon: FilmIcon, match: routePath === '/' || routePath.startsWith('/movies') },
     { href: '/tv', label: messages.tv, icon: TvIcon, match: routePath.startsWith('/tv') },
@@ -61,8 +62,14 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
           data-glass-host={cinema ? '' : undefined}
         >
           {cinema ? <CinemaGlass /> : null}
-          <ul className="flex items-center justify-center gap-2 sm:gap-3">
-            {navigation.map((item) => {
+          <ul
+            className="flex items-center justify-center gap-2 sm:gap-3"
+            style={pressedTab === null ? undefined : { '--dock-pressed': pressedTab } as CSSProperties}
+            onPointerUp={() => setPressedTab(null)}
+            onPointerCancel={() => setPressedTab(null)}
+            onPointerLeave={() => setPressedTab(null)}
+          >
+            {navigation.map((item, index) => {
               const current = item.match
               return (
                 <li key={item.href}>
@@ -70,6 +77,9 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
                     href={getLocalePath(locale, item.href)}
                     prefetch={!cinema}
                     aria-current={current ? 'page' : undefined}
+                    onPointerDown={cinema ? (event) => {
+                      if (event.button === 0) setPressedTab(index)
+                    } : undefined}
                     className={`relative flex min-h-11 min-w-12 items-center justify-center rounded-lg px-1 text-[0.85rem] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent sm:min-w-20 sm:px-4 sm:text-sm lg:min-w-24 lg:text-base ${
                       current
                         ? 'text-ink'
