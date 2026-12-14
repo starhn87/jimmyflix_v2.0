@@ -4,10 +4,10 @@
   --control-glass-tint: #b8b8b8;
   --control-glass-tone: #f8f8f8;
   --control-glass-muted: #dfdfdf;
-  --control-glass-edge: color-mix(in srgb, var(--control-glass-tone) 20%, transparent);
   --control-glass-fill: color-mix(in srgb, var(--control-glass-surface) 38%, transparent);
   --control-glass-selected: rgb(255 255 255 / 3%);
-  --control-glass-selected-edge: color-mix(in srgb, var(--control-glass-tone) 36%, transparent);
+  --control-glass-selection-light: rgb(255 255 255 / 24%);
+  --control-glass-selection-glow: radial-gradient(ellipse at 50% 0%, var(--control-glass-selection-light), transparent 76%);
   --control-glass-glint: rgb(255 255 255 / 24%);
   --control-glass-sheen: rgb(255 255 255 / 10%);
   --control-glass-wash: rgb(255 255 255 / 4%);
@@ -22,6 +22,7 @@
   --control-glass-tone: #202020;
   --control-glass-muted: #444;
   --control-glass-selected: rgb(255 255 255 / 9%);
+  --control-glass-selection-light: rgb(255 255 255 / 45%);
   --control-glass-glint: rgb(255 255 255 / 58%);
   --control-glass-sheen: rgb(255 255 255 / 29%);
   --control-glass-wash: rgb(255 255 255 / 13%);
@@ -31,7 +32,7 @@
 
 .liquid-control {
   isolation: isolate;
-  border: 1px solid var(--control-glass-edge);
+  border: 1px solid transparent;
   background: var(--control-glass-fill);
   --canvas: var(--control-glass-base);
   --surface: var(--control-glass-base);
@@ -49,7 +50,6 @@
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 1px 1px var(--control-glass-glint), inset 0 -1px 1px var(--control-glass-edge);
   background: linear-gradient(155deg, var(--control-glass-sheen), transparent 65%), var(--control-glass-wash);
   pointer-events: none;
   content: '';
@@ -91,8 +91,15 @@
 .toolbar-search-glass:focus-within {
   --control-glass-wash: var(--control-glass-selected);
   --control-glass-sheen: transparent;
-  outline: 1px solid color-mix(in srgb, var(--control-glass-tone) 65%, transparent);
-  outline-offset: -1px;
+}
+
+.toolbar-search-fields:has(input:focus-visible)::after {
+  position: absolute;
+  inset: auto 3rem 4px;
+  block-size: 1px;
+  background: color-mix(in srgb, var(--control-glass-tone) 65%, transparent);
+  pointer-events: none;
+  content: '';
 }
 
 .liquid-provider,
@@ -175,6 +182,10 @@
   flex: 0 0 calc(var(--settings-width) - 2px);
 }
 
+.toolbar-settings-options :is(a, button) {
+  border-color: transparent;
+}
+
 .liquid-detail-tabbar,
 .liquid-keyword,
 .liquid-hero-action {
@@ -199,8 +210,7 @@
 
 .liquid-tab-thumb,
 .liquid-detail-tablist:not([style]) > [aria-selected='true'] {
-  background: var(--control-glass-selected);
-  box-shadow: inset 0 0 0 1px var(--control-glass-selected-edge);
+  background: var(--control-glass-selection-glow), var(--control-glass-selected);
 }
 
 .liquid-provider,
@@ -220,22 +230,14 @@
 .liquid-provider[aria-current='true'] {
   --provider-glass-fill: var(--control-glass-selected);
   --control-glass-sheen: transparent;
-  --control-glass-edge: var(--control-glass-selected-edge);
-}
-
-.liquid-provider[aria-current='true']::after {
-  box-shadow: inset 0 0 0 1px var(--control-glass-selected-edge);
 }
 
 :root[data-theme='light'] .liquid-provider {
   --provider-glass-fill: rgb(255 255 255 / 32%);
-  --control-glass-edge: rgb(32 32 32 / 13%);
 }
 
 :root[data-theme='light'] .liquid-provider[aria-current='true'] {
   --provider-glass-fill: rgb(255 255 255 / 20%);
-  --control-glass-selected-edge: rgb(32 32 32 / 28%);
-  --control-glass-edge: var(--control-glass-selected-edge);
 }
 
 @media (hover: hover) {
