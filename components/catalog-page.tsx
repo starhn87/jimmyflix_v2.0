@@ -51,7 +51,7 @@ export function CatalogPage({ locale, mediaType, requestedProviderId, region }: 
   const basePath = mediaType === 'movie' ? '/' : '/tv'
 
   return (
-    <main className={mediaType === 'movie' ? 'cinema-home' : undefined}>
+    <main className="cinema-home">
       <Suspense key={`${mediaType}:${region}:hero`} fallback={<HeroSkeleton label={catalog.loadingFeatured} />}>
         <CatalogHero
           featuredRequest={featuredRequest}

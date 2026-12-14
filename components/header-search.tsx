@@ -3,7 +3,8 @@
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { SearchForm } from '@/components/search-form'
-import { SearchIcon } from '@/components/icons'
+import { CinemaGlass } from '@/components/cinema-glass'
+import { CloseIcon, SearchIcon } from '@/components/icons'
 import type { HeaderMessages, Locale } from '@/lib/i18n'
 
 export function HeaderSearchControl({ locale, messages, initialQuery = '', expanded = false }: {
@@ -32,13 +33,15 @@ export function HeaderSearchControl({ locale, messages, initialQuery = '', expan
         aria-label={open ? messages.closeSearch : messages.openSearch}
         aria-expanded={open}
         aria-controls="header-search-panel"
+        data-glass-host=""
         onClick={() => {
           focusOnOpen.current = !open
           setOpen(!open)
         }}
-        className="order-3 grid size-11 shrink-0 place-items-center rounded-full text-ink outline-none hover:bg-tone/8 focus-visible:ring-2 focus-visible:ring-accent max-[329px]:col-start-3 lg:hidden"
+        className="cinema-glass-control order-3 grid size-11 shrink-0 place-items-center rounded-full text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent lg:hidden"
       >
-        <SearchIcon className="size-5" />
+        <CinemaGlass pulse={open ? 'open' : 'closed'} pull />
+        {open ? <CloseIcon className="size-5" /> : <SearchIcon className="size-5" />}
       </button>
       <div
         id="header-search-panel"
@@ -48,7 +51,7 @@ export function HeaderSearchControl({ locale, messages, initialQuery = '', expan
             buttonRef.current.focus()
           }
         }}
-        className={`relative order-5 col-span-full pb-3 lg:order-3 lg:col-span-1 lg:block lg:pb-0 ${open ? 'block' : 'hidden'}`}
+        className={`cinema-search-panel relative order-5 col-span-full pb-3 lg:order-3 lg:col-span-1 lg:block lg:pb-0 ${open ? 'block' : 'hidden'}`}
       >
         <SearchForm locale={locale} messages={messages} initialQuery={initialQuery} inputRef={inputRef} />
       </div>

@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { MenuIcon } from '@/components/icons'
+import { CinemaGlass } from '@/components/cinema-glass'
+import { CloseIcon, MenuIcon } from '@/components/icons'
 import { LocaleSwitcher } from '@/components/locale-switcher'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { RegionSwitcher } from '@/components/region-switcher'
@@ -48,10 +49,12 @@ export function PreferencesMenu({
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-controls={panelId}
+        data-glass-host=""
         onClick={() => setOpen((current) => !current)}
-        className="flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-tone/15 bg-tone/5 px-3 text-ink outline-none transition-colors hover:bg-tone/10 focus-visible:ring-3 focus-visible:ring-accent/50 sm:px-4"
+        className="cinema-glass-control flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-ink outline-none focus-visible:ring-3 focus-visible:ring-accent/50 sm:px-4"
       >
-        <MenuIcon className="size-5" />
+        <CinemaGlass pulse={open ? 'open' : 'closed'} pull />
+        {open ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
         <span className="hidden text-sm font-medium sm:inline">{messages.settings}</span>
       </button>
 
@@ -60,9 +63,11 @@ export function PreferencesMenu({
           id={panelId}
           role="dialog"
           aria-label={messages.settings}
-          className="absolute top-[calc(100%+0.625rem)] right-0 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-tone/12 bg-canvas/96 p-3 shadow-media backdrop-blur-xl"
+          data-glass-host=""
+          className="cinema-menu-panel absolute top-[calc(100%+0.625rem)] right-0 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-3xl p-4"
         >
-          <p className="px-1 text-xs font-semibold tracking-[0.16em] text-faint uppercase">
+          <CinemaGlass />
+          <p className="px-2 pt-1 pb-2 text-base font-semibold text-ink">
             {messages.settings}
           </p>
           <div className="mt-2 flex min-h-14 items-center justify-between gap-3 rounded-xl px-2 hover:bg-tone/5">

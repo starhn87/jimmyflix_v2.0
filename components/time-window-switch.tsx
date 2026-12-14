@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { CinemaGlass } from '@/components/cinema-glass'
 import type { TimeWindow } from '@/types/tmdb'
 import { getLocalePath, type Locale } from '@/lib/i18n'
 
@@ -26,8 +27,10 @@ export function TimeWindowSwitch({
       aria-label={label}
       aria-busy={displayedWindow !== selected}
       data-selected={displayedWindow}
-      className="relative isolate mt-7 inline-grid grid-cols-2 overflow-hidden rounded-full border border-tone/10 bg-tone/5"
+      data-glass-host=""
+      className="cinema-filter-bar cinema-window-switch relative isolate mt-6 inline-grid grid-cols-2 rounded-full"
     >
+      <CinemaGlass pulse={displayedWindow} />
       <span
         aria-hidden="true"
         className={`absolute inset-y-0 left-0 z-0 w-1/2 transform-gpu rounded-full bg-action shadow-lg shadow-black/30 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none ${

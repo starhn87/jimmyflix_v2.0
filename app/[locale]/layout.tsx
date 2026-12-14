@@ -13,7 +13,7 @@ import { SITE_URL, getBrandShareImage } from '@/lib/seo'
 import { JsonLd } from '@/components/json-ld'
 import { websiteJsonLd } from '@/lib/structured-data'
 import '../globals.css'
-import '../mobile-cinema.css'
+import '../cinema.css'
 
 const geist = Geist({
   subsets: ['latin'],

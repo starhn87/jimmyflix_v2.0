@@ -40,7 +40,7 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
             quality={85}
             sizes="100vw"
             className="object-cover object-top"
-            crossOrigin={mediaType === 'movie' ? 'anonymous' : undefined}
+            crossOrigin="anonymous"
           />
         </div>
       ) : null}
@@ -54,14 +54,16 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
           <h1 id="featured-title" className="mt-4 text-4xl leading-[1.04] font-bold tracking-[-0.035em] text-balance text-ink sm:text-6xl lg:text-7xl">
             {title}
           </h1>
-          <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <div className="cinema-facts mt-5 flex flex-wrap items-center gap-2 text-sm text-muted">
             {rating ? (
-              <span aria-label={rating.label} className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-tone/16 bg-overlay px-3 backdrop-blur-sm">
+              <span aria-label={rating.label} className="cinema-fact cinema-fact-rating" data-glass-host="">
+                <CinemaGlass finish="tinted" />
                 <StarIcon className="size-3.5 text-warning" />
                 {rating.value}/10
               </span>
             ) : null}
-            <span className="inline-flex min-h-8 items-center rounded-full border border-tone/16 bg-overlay px-3 backdrop-blur-sm">
+            <span className="cinema-fact" data-glass-host="">
+              <CinemaGlass finish="tinted" />
               {getMediaYear(item, locale)}
             </span>
           </div>
@@ -73,10 +75,10 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
           <Link
             href={getMediaHref(item, mediaType, locale)}
             prefetch={false}
-            data-glass-host={mediaType === 'movie' ? '' : undefined}
-            className={`mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-action px-6 text-sm font-bold text-on-action shadow-panel outline-none transition hover:bg-action-hover focus-visible:ring-4 focus-visible:ring-accent/40 ${mediaType === 'movie' ? 'cinema-feature-action' : ''}`}
+            data-glass-host=""
+            className="cinema-feature-action mt-7 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-bold outline-none transition focus-visible:ring-4 focus-visible:ring-accent/40"
           >
-            {mediaType === 'movie' ? <CinemaGlass backdrop=".catalog-feature" pull /> : null}
+            <CinemaGlass backdrop=".catalog-feature" pull />
             <PlayIcon className="size-4" />
             {locale === 'ko' ? '상세 보기' : 'View details'}
           </Link>

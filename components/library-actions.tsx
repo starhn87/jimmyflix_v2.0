@@ -46,7 +46,7 @@ export function LibraryQuickAction({ item, mediaType, locale }: LibraryActionPro
   )
 }
 
-export function LibraryActions({ item, mediaType, locale, cinema = false }: LibraryActionProps & { cinema?: boolean }) {
+export function LibraryActions({ item, mediaType, locale }: LibraryActionProps) {
   const entries = useLibraryEntries()
   const stored = toLibraryMediaItem(item, mediaType)
   const current = entries.find((candidate) => libraryKey(candidate.item) === libraryKey(stored))?.status
@@ -60,12 +60,12 @@ export function LibraryActions({ item, mediaType, locale, cinema = false }: Libr
 
   return (
     <div
-      className={`mt-5 flex flex-wrap gap-2 ${cinema ? 'cinema-title-actions' : ''}`}
+      className="cinema-title-actions mt-5 flex flex-wrap gap-2"
       role="group"
       aria-label={locale === 'ko' ? '나의 콘텐츠 상태' : 'My title status'}
-      data-glass-host={cinema ? '' : undefined}
+      data-glass-host=""
     >
-      {cinema ? <CinemaGlass backdrop=".cinema-detail" pulse={current ?? null} /> : null}
+      <CinemaGlass backdrop=".cinema-detail" pulse={current ?? null} />
       {(['watchlist', 'watched', 'hidden'] as const).map((status) => {
         const selected = current === status
         const Icon = statusIcons[status]

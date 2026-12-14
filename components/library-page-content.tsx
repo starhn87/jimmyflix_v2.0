@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useSyncExternalStore } from 'react'
+import { useId, useRef, useState, useSyncExternalStore } from 'react'
+import { CinemaGlass } from '@/components/cinema-glass'
 import { MediaGrid } from '@/components/media-grid'
 import { useLibraryEntries } from '@/components/use-library'
 import { SlidersIcon } from '@/components/icons'
@@ -28,6 +29,8 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
   const entries = useLibraryEntries()
   const hydrated = useSyncExternalStore(subscribeToNothing, () => true, () => false)
   const [status, setStatus] = useState<LibraryStatus>('watchlist')
+  const instanceId = useId()
+  const tabButtons = useRef<Array<HTMLButtonElement | null>>([])
   const copy = getLibraryCopy(locale)
   const labels: Record<LibraryStatus, string> = {
     watchlist: copy.watchlist,
@@ -38,41 +41,57 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
 
   return (
     <main className="min-h-[calc(100vh-4.5rem)] pb-20">
-      <header className="mx-auto max-w-[1600px] px-4 pt-10 sm:px-6 sm:pt-14 lg:px-10">
-        <p className="text-xs font-bold tracking-[0.18em] text-accent-strong uppercase">Jimmyflix</p>
-        <h1 className="mt-3 text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">{copy.pageTitle}</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted sm:text-base">{copy.pageDescription}</p>
-      </header>
-
-      <section className="mx-auto mt-8 max-w-[1600px] px-4 sm:px-6 lg:px-10" aria-labelledby="discover-library-title">
-        <div className="flex flex-col gap-5 rounded-3xl border border-accent/18 bg-gradient-to-br from-accent/14 via-tone/4 to-transparent p-5 shadow-panel sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <header className="cinema-page-intro mx-auto max-w-[1600px] px-4 pt-10 pb-7 sm:px-6 sm:pt-14 lg:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <h2 id="discover-library-title" className="text-xl font-semibold text-ink">{copy.discoverTitle}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted">{copy.discoverDescription}</p>
+            <h1 className="text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">{copy.pageTitle}</h1>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted sm:text-base">{copy.pageDescription}</p>
           </div>
           <Link
             href={getLocalePath(locale, '/discover')}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-action px-5 text-sm font-bold text-action-ink shadow-action outline-none transition hover:brightness-105 focus-visible:ring-3 focus-visible:ring-accent/50"
+            prefetch={false}
+            data-glass-host=""
+            className="cinema-feature-action inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold outline-none focus-visible:ring-3 focus-visible:ring-accent/50"
           >
+            <CinemaGlass pull />
             <SlidersIcon className="size-4" />
             {copy.discoverAction}
           </Link>
         </div>
-      </section>
+      </header>
 
       <section className="mx-auto mt-10 max-w-[1600px] px-4 sm:px-6 lg:px-10" aria-labelledby="library-list-title">
         <h2 id="library-list-title" className="sr-only">{copy.pageDescription}</h2>
-        <div role="tablist" aria-label={copy.pageTitle} className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-          {libraryStatuses.map((value) => {
+        <div role="tablist" aria-label={copy.pageTitle} className="cinema-filter-bar flex w-fit max-w-full flex-wrap gap-1" data-glass-host="">
+          <CinemaGlass pulse={status} />
+          {libraryStatuses.map((value, index) => {
             const count = entries.filter((entry) => entry.status === value).length
             return (
               <button
                 key={value}
                 type="button"
                 role="tab"
+                id={`${instanceId}-${value}`}
+                ref={(button) => { tabButtons.current[index] = button }}
                 aria-selected={status === value}
+                aria-controls={`${instanceId}-panel`}
+                tabIndex={status === value ? 0 : -1}
                 onClick={() => setStatus(value)}
-                className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/50 ${
+                onKeyDown={(event) => {
+                  const last = libraryStatuses.length - 1
+                  const destinations: Record<string, number | undefined> = {
+                    ArrowLeft: index === 0 ? last : index - 1,
+                    ArrowRight: index === last ? 0 : index + 1,
+                    Home: 0,
+                    End: last,
+                  }
+                  const next = destinations[event.key]
+                  if (next === undefined) return
+                  event.preventDefault()
+                  setStatus(libraryStatuses[next])
+                  tabButtons.current[next]?.focus()
+                }}
+                className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-accent ${
                   status === value
                     ? 'border-accent/55 bg-accent/18 text-ink shadow-panel'
                     : 'border-tone/10 bg-tone/4 text-subtle hover:border-accent/25 hover:bg-tone/8 hover:text-ink'
@@ -85,7 +104,7 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
           })}
         </div>
 
-        <div role="tabpanel" className="mt-7">
+        <div id={`${instanceId}-panel`} role="tabpanel" aria-labelledby={`${instanceId}-${status}`} className="mt-7">
           {!hydrated ? <LibraryGridSkeleton /> : items.length ? (
             <MediaGrid items={items} mediaType="movie" label={`${labels[status]} · ${copy.count(items.length)}`} locale={locale} />
           ) : (

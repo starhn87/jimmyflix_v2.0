@@ -137,10 +137,9 @@ export function ProductionEmptyPanel({ locale }: { locale: Locale }) {
   return <EmptyPanel message={getDictionary(locale).detail.noProduction} />
 }
 
-export function ProductionPanel({ detail, crewPanel, providersPanel, emptyPanel, locale }: {
+export function ProductionPanel({ detail, crewPanel, emptyPanel, locale }: {
   detail: MediaDetail
   crewPanel: ReactNode
-  providersPanel: ReactNode
   emptyPanel: ReactNode
   locale: Locale
 }) {
@@ -163,7 +162,6 @@ export function ProductionPanel({ detail, crewPanel, providersPanel, emptyPanel,
           </ul>
         </section>
       ) : null}
-      {providersPanel}
       {emptyPanel}
     </div>
   )

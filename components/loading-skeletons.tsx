@@ -192,15 +192,15 @@ export function DetailSkeleton({ label }: { label: string }) {
       aria-busy="true"
       aria-live="polite"
       aria-label={label}
-      className="relative min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas"
+      className="cinema-detail relative min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas"
     >
       <LoadingAnnouncement label={label} />
       <div className="animate-pulse motion-reduce:animate-none">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 hidden aspect-video bg-gradient-to-b from-surface/80 to-canvas md:block" />
         <div aria-hidden="true" className={`relative ${DETAIL_LAYOUT}`}>
-          <Bone className="-mx-4 aspect-2/3 w-[calc(100%+2rem)] rounded-none sm:mx-0 sm:w-full sm:rounded-2xl lg:row-span-3" />
+          <Bone className="cinema-detail-poster -mx-4 aspect-2/3 w-[calc(100%+2rem)] rounded-none sm:mx-0 sm:w-full sm:rounded-2xl lg:row-span-3" />
 
-          <header className={DETAIL_TITLE_HEADER}>
+          <header className={`cinema-detail-title ${DETAIL_TITLE_HEADER}`}>
             <div className={DETAIL_TITLE}><Bone className="h-[1.1em] w-4/5 max-w-xl rounded-lg" /></div>
             <div className="mt-4 flex flex-wrap gap-2">
               <Bone className="h-8 w-24 rounded-full" />

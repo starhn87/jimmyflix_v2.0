@@ -6,7 +6,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 import type { GlassOptics } from '@/vendor/liquid-glass/glass-layer'
 
 const GlassLayer = dynamic(() => import('@/vendor/liquid-glass/glass-layer'), { ssr: false })
-const mobileGlass = '(max-width: 639px) and (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference)'
+const glassAllowed = '(prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference)'
 const getServerSnapshot = () => false
 const previewKey = 'jimmyflix-glass-preview'
 const optics: GlassOptics = {
@@ -27,7 +27,7 @@ function requestedMaterial() {
 }
 
 function subscribe(onChange: () => void) {
-  const media = window.matchMedia(mobileGlass)
+  const media = window.matchMedia(glassAllowed)
   media.addEventListener('change', onChange)
   window.addEventListener('popstate', onChange)
   return () => {
@@ -37,20 +37,21 @@ function subscribe(onChange: () => void) {
 }
 
 function shouldRenderGlass() {
-  if (!window.matchMedia(mobileGlass).matches) return false
+  if (!window.matchMedia(glassAllowed).matches) return false
   const requested = requestedMaterial()
   if (requested === 'liquid' || requested === 'css') return requested === 'liquid'
   try {
-    return window.sessionStorage.getItem(previewKey) === 'liquid'
+    return window.sessionStorage.getItem(previewKey) !== 'css'
   } catch {
-    return false
+    return true
   }
 }
 
-export function CinemaGlass({ backdrop, pull = false, pulse }: {
+export function CinemaGlass({ backdrop, pull = false, pulse, finish = 'clear' }: {
   backdrop?: string
   pull?: boolean
   pulse?: string | null
+  finish?: 'clear' | 'tinted'
 }) {
   const enabled = useSyncExternalStore(subscribe, shouldRenderGlass, getServerSnapshot)
   const pathname = usePathname()
@@ -68,11 +69,13 @@ export function CinemaGlass({ backdrop, pull = false, pulse }: {
   return enabled ? (
     <GlassLayer
       backdrop={backdrop}
+      material={finish}
       blur={5}
       tint={0.32}
       except="img:not([crossorigin]), img[data-image-loading], video, iframe"
       pull={pull}
       pulse={pulse}
+      swell={finish !== 'tinted'}
       optics={optics}
     />
   ) : null

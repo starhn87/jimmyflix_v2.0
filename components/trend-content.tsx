@@ -22,9 +22,8 @@ export function TrendHeader({ locale, window = 'day' }: {
 }) {
   const dictionary = getDictionary(locale).trend
   return (
-    <header className="mx-auto max-w-[1600px] px-4 pt-14 pb-10 sm:px-6 sm:pt-20 lg:px-10">
-      <p className="text-xs font-semibold tracking-[0.24em] text-accent uppercase">{dictionary.eyebrow}</p>
-      <h1 className="mt-3 text-4xl font-bold tracking-[-0.035em] text-ink sm:text-6xl">{dictionary.heading}</h1>
+    <header className="cinema-page-intro mx-auto mb-6 max-w-[1600px] px-4 pt-10 pb-7 sm:px-6 sm:pt-16 lg:px-10">
+      <h1 className="text-4xl font-bold tracking-[-0.035em] text-ink sm:text-6xl">{dictionary.heading}</h1>
       <p className="mt-4 max-w-2xl text-sm leading-6 break-keep text-pretty text-subtle sm:text-base">{dictionary.description}</p>
       <TimeWindowSwitch selected={window} locale={locale}
         label={dictionary.timeWindowLabel} todayLabel={dictionary.today} weekLabel={dictionary.week} />

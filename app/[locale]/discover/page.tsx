@@ -79,9 +79,8 @@ export default async function DiscoverPage({ params, searchParams }: DiscoverPag
 
   return (
     <main className="pb-20">
-      <header className="mx-auto max-w-[1600px] px-4 pt-10 sm:px-6 sm:pt-14 lg:px-10">
-        <p className="text-xs font-bold tracking-[0.18em] text-accent-strong uppercase">{copy.eyebrow}</p>
-        <h1 className="mt-3 max-w-4xl text-3xl font-bold tracking-[-0.035em] text-balance text-ink sm:text-5xl">{copy.title}</h1>
+      <header className="cinema-page-intro mx-auto max-w-[1600px] px-4 pt-10 pb-7 sm:px-6 sm:pt-14 lg:px-10">
+        <h1 className="max-w-4xl text-3xl font-bold tracking-[-0.035em] text-balance text-ink sm:text-5xl">{copy.title}</h1>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-muted sm:text-base">{copy.description}</p>
         <div className="mt-8">
           <DiscoveryForm locale={locale} region={region} filters={filters} />

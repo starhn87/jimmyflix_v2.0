@@ -69,15 +69,11 @@ export async function CreditsDataPanel({ request, locale }: {
 export function ProductionDataPanel({
   detail,
   creditsRequest,
-  providersRequest,
   locale,
-  showProviders = true,
 }: {
   detail: MediaDetail
   creditsRequest: Promise<MediaCredits>
-  providersRequest: Promise<WatchProviderRegion | null>
   locale: Locale
-  showProviders?: boolean
 }) {
   const dictionary = getDictionary(locale)
   return (
@@ -88,10 +84,9 @@ export function ProductionDataPanel({
           <CrewDataPanel request={creditsRequest} locale={locale} />
         </Suspense>
       )}
-      providersPanel={showProviders ? <WatchProvidersDataSection request={providersRequest} locale={locale} /> : null}
       emptyPanel={!detail.production_companies?.length && !detail.production_countries?.length ? (
         <Suspense fallback={null}>
-          <EmptyProductionDataPanel creditsRequest={creditsRequest} providersRequest={showProviders ? providersRequest : undefined} locale={locale} />
+          <EmptyProductionDataPanel creditsRequest={creditsRequest} locale={locale} />
         </Suspense>
       ) : null}
       locale={locale}
@@ -99,17 +94,17 @@ export function ProductionDataPanel({
   )
 }
 
-async function EmptyProductionDataPanel({ creditsRequest, providersRequest, locale }: {
+async function EmptyProductionDataPanel({ creditsRequest, locale }: {
   creditsRequest: Promise<MediaCredits>
-  providersRequest?: Promise<WatchProviderRegion | null>
   locale: Locale
 }) {
-  const [credits, providers] = await Promise.allSettled([creditsRequest, providersRequest])
-  if (credits.status === 'rejected' || providers.status === 'rejected') return null
-  const hasCrew = credits.status === 'fulfilled' && credits.value.crew.length > 0
-  const region = providers.status === 'fulfilled' ? providers.value : null
-  const hasProviders = region && [region.flatrate, region.free, region.ads, region.rent, region.buy].some((items) => items?.length)
-  return hasCrew || hasProviders ? null : <ProductionEmptyPanel locale={locale} />
+  let credits: MediaCredits
+  try {
+    credits = await creditsRequest
+  } catch {
+    return null
+  }
+  return credits.crew.length ? null : <ProductionEmptyPanel locale={locale} />
 }
 
 async function CrewDataPanel({ request, locale }: { request: Promise<MediaCredits>; locale: Locale }) {

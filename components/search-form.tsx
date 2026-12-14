@@ -3,6 +3,7 @@
 import Form from 'next/form'
 import { type FormEvent, type RefObject, useState } from 'react'
 import { SearchIcon } from '@/components/icons'
+import { CinemaGlass } from '@/components/cinema-glass'
 import { getLocalePath, type HeaderMessages, type Locale } from '@/lib/i18n'
 
 interface SearchFormProps {
@@ -35,7 +36,8 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef }: Se
       <label htmlFor="catalog-search" className="sr-only">
         {messages.searchLabel}
       </label>
-      <div className="relative">
+      <div className="cinema-search-field relative rounded-full" data-glass-host="">
+        <CinemaGlass />
         <input
           ref={inputRef}
           id="catalog-search"
@@ -48,7 +50,7 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef }: Se
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'catalog-search-error' : undefined}
           spellCheck={false}
-          className="h-11 w-full min-w-0 rounded-full border border-tone/12 bg-tone/6 py-2 pr-12 pl-4 text-base text-ink outline-none transition placeholder:text-faint hover:border-tone/25 focus:border-accent/70 focus:bg-tone/9 focus:ring-3 focus:ring-accent/10 lg:text-sm"
+          className="h-11 w-full min-w-0 rounded-full border border-transparent bg-transparent py-2 pr-12 pl-4 text-base text-ink outline-none transition placeholder:text-subtle focus:ring-2 focus:ring-accent/35 lg:text-sm"
         />
         <button
           type="submit"
