@@ -194,6 +194,8 @@ input {
 
 .streaming-provider-indicator {
   opacity: 0;
+  border: 1px solid var(--control-glass-edge);
+  background: color-mix(in srgb, var(--control-glass-tone) 12%, transparent);
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -202,8 +204,8 @@ input {
 }
 
 .streaming-provider-tabs:not([data-indicator-ready]) .streaming-provider-tab[aria-current] {
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--control-glass-selected-edge);
+  background: var(--control-glass-selected);
 }
 
 .media-rail-transition {

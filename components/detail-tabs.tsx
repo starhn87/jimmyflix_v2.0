@@ -113,7 +113,7 @@ export function DetailTabs({
                     event.currentTarget.scrollIntoView({ behavior: getScrollBehavior(), block: 'nearest', inline: 'center' })
                   }}
                   onKeyDown={(event) => handleKeyDown(event, index)}
-                  className={`min-h-11 min-w-22 flex-1 rounded-full px-4 text-sm font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-5 ${
+                  className={`min-h-11 min-w-22 flex-1 rounded-full px-4 text-sm font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60 sm:px-5 ${
                     active
                       ? 'text-ink'
                       : 'text-subtle hover:bg-tone/5 hover:text-ink'

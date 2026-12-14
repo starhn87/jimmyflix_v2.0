@@ -69,7 +69,7 @@ export function HeaderSearchControl({ locale, messages, initialQuery = '' }: {
             flushSync(() => setOpen(true))
             inputRef.current?.focus({ preventScroll: true })
           }}
-          className="toolbar-search-toggle grid size-11 place-items-center rounded-full text-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent lg:hidden"
+          className="toolbar-search-toggle grid size-11 place-items-center rounded-full text-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60 lg:hidden"
         >
           {open ? <CloseIcon className="size-5" /> : <SearchIcon className="size-5" />}
         </button>

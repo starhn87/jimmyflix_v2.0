@@ -1,14 +1,33 @@
 :root {
-  --control-glass-edge: color-mix(in srgb, var(--tone) 22%, transparent);
-  --control-glass-fill: color-mix(in srgb, var(--surface) 70%, transparent);
-  --control-glass-selected: color-mix(in srgb, var(--accent) 26%, var(--surface));
-  --control-glass-glint: color-mix(in srgb, var(--tone) 23%, transparent);
+  --control-glass-base: #222;
+  --control-glass-tone: #f8f8f8;
+  --control-glass-muted: #c1c1c1;
+  --control-glass-edge: color-mix(in srgb, var(--control-glass-tone) 22%, transparent);
+  --control-glass-fill: color-mix(in srgb, var(--control-glass-base) 70%, transparent);
+  --control-glass-selected: color-mix(in srgb, var(--control-glass-tone) 19%, var(--control-glass-base));
+  --control-glass-selected-edge: color-mix(in srgb, var(--control-glass-tone) 48%, transparent);
+  --control-glass-glint: color-mix(in srgb, var(--control-glass-tone) 23%, transparent);
+}
+
+:root[data-theme='light'] {
+  --control-glass-base: #f4f4f4;
+  --control-glass-tone: #202020;
+  --control-glass-muted: #555;
 }
 
 .liquid-control {
   isolation: isolate;
   border: 1px solid var(--control-glass-edge);
   background: var(--control-glass-fill);
+  --canvas: var(--control-glass-base);
+  --surface: var(--control-glass-base);
+  --ink: var(--control-glass-tone);
+  --tone: var(--control-glass-tone);
+  --accent: var(--control-glass-tone);
+  --muted: var(--control-glass-muted);
+  --subtle: var(--control-glass-muted);
+  --faint: var(--control-glass-muted);
+  --glass-tint: var(--control-glass-base);
 }
 
 .liquid-control::after,
@@ -18,13 +37,13 @@
   inset: 0;
   border-radius: inherit;
   box-shadow: inset 0 1px 1px var(--control-glass-glint), inset 0 -1px 1px var(--control-glass-edge);
-  background: linear-gradient(155deg, color-mix(in srgb, var(--tone) 11%, transparent), transparent 55%);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--control-glass-tone) 11%, transparent), transparent 55%);
   pointer-events: none;
   content: '';
 }
 
 .liquid-control[data-glass-ready] {
-  text-shadow: 0 1px 4px var(--canvas);
+  text-shadow: 0 1px 4px var(--control-glass-base);
 }
 
 .toolbar-search {
@@ -41,7 +60,6 @@
   inline-size: 100%;
   block-size: 100%;
   border-radius: 999px;
-  --glass-tint: var(--surface);
   transition: inline-size 240ms cubic-bezier(.25, .8, .25, 1);
 }
 
@@ -58,7 +76,7 @@
 }
 
 .toolbar-search-glass:focus-within {
-  outline: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--control-glass-tone) 65%, transparent);
   outline-offset: -1px;
 }
 
@@ -92,7 +110,6 @@
   inline-size: var(--settings-size);
   overflow: clip;
   border-radius: calc(var(--settings-size) / 2);
-  --glass-tint: var(--surface);
   pointer-events: none;
   transition: inline-size 300ms cubic-bezier(.22, 1, .36, 1),
     grid-template-rows 300ms cubic-bezier(.22, 1, .36, 1), border-radius 240ms ease-out;
@@ -106,7 +123,7 @@
 }
 
 .toolbar-settings-glass::after {
-  background: linear-gradient(150deg, var(--control-glass-glint), transparent 60%), color-mix(in srgb, var(--surface) 35%, transparent);
+  background: linear-gradient(150deg, var(--control-glass-glint), transparent 60%), color-mix(in srgb, var(--control-glass-base) 35%, transparent);
 }
 
 .toolbar-settings-button {
@@ -116,19 +133,11 @@
 }
 
 .toolbar-settings-button > svg {
-  grid-area: 1 / 1;
-  transition: opacity 160ms ease-out, transform 210ms ease-out;
+  transition: transform 160ms ease-out;
 }
 
-.toolbar-settings-button .toolbar-settings-close,
-.toolbar-settings[data-expanded] .toolbar-settings-icon {
-  opacity: 0;
-  transform: rotate(-25deg) scale(.72);
-}
-
-.toolbar-settings[data-expanded] .toolbar-settings-close {
-  opacity: 1;
-  transform: none;
+.toolbar-settings-button:active > svg {
+  transform: scale(0.92);
 }
 
 .toolbar-settings-menu {
@@ -151,8 +160,7 @@
 }
 
 .liquid-detail-tabbar {
-  background: color-mix(in srgb, var(--surface) 46%, transparent);
-  --glass-tint: var(--canvas);
+  background: color-mix(in srgb, var(--control-glass-base) 46%, transparent);
 }
 
 .liquid-detail-tablist > button {
@@ -172,26 +180,25 @@
   inline-size: var(--tab-width, 0);
   border: 1px solid var(--control-glass-edge);
   background: var(--control-glass-selected);
-  --control-glass-glint: color-mix(in srgb, var(--accent) 64%, transparent);
+  --control-glass-glint: var(--control-glass-selected-edge);
   pointer-events: none;
   transform: translateX(var(--tab-x, 0));
   transition: transform 220ms cubic-bezier(.25, .8, .25, 1), inline-size 190ms ease-out;
 }
 
 .liquid-provider {
-  background: color-mix(in srgb, var(--surface) 88%, var(--tone));
+  background: color-mix(in srgb, var(--control-glass-base) 88%, var(--control-glass-tone));
   transition: color 150ms ease-out, transform 150ms ease-out;
 }
 
 .liquid-provider[aria-current='true'] {
   background: var(--control-glass-selected);
-  --control-glass-glint: color-mix(in srgb, var(--accent) 68%, transparent);
-  --control-glass-edge: color-mix(in srgb, var(--accent) 45%, transparent);
+  --control-glass-glint: var(--control-glass-selected-edge);
+  --control-glass-edge: var(--control-glass-selected-edge);
 }
 
 .liquid-keyword {
-  background: color-mix(in srgb, var(--surface) 58%, transparent);
-  --glass-tint: var(--surface);
+  background: color-mix(in srgb, var(--control-glass-base) 58%, transparent);
   transition: color 150ms ease-out, transform 150ms ease-out;
 }
 
@@ -252,13 +259,13 @@
 
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --control-glass-fill: var(--surface);
+    --control-glass-fill: var(--control-glass-base);
   }
 
   .toolbar-settings-glass,
   .liquid-detail-tabbar,
   .liquid-provider,
   .liquid-keyword {
-    background: var(--surface);
+    background: var(--control-glass-base);
   }
 }

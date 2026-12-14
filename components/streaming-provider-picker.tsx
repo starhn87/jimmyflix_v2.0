@@ -63,7 +63,7 @@ export function StreamingProviderPicker({
   return (
     <nav aria-label={label} aria-busy={pending} data-selected={selectedProviderId}>
       <ul ref={listRef} className={`streaming-provider-tabs relative isolate no-scrollbar scroll-px-4 overflow-x-auto sm:scroll-px-0 ${STREAMING_PROVIDER_LIST_CLASS_NAME}`}>
-        <li ref={indicatorRef} aria-hidden="true" className="streaming-provider-indicator pointer-events-none absolute top-0 left-0 rounded-2xl border border-accent/55 bg-accent/18 shadow-panel" />
+        <li ref={indicatorRef} aria-hidden="true" className="streaming-provider-indicator pointer-events-none absolute top-0 left-0 rounded-2xl" />
         {providers.map((provider) => {
           const active = provider.provider_id === selectedProviderId
           const href = `${pathname}?provider=${provider.provider_id}#${sectionId}`
@@ -88,7 +88,7 @@ export function StreamingProviderPicker({
                 }}
                 aria-current={active ? 'true' : undefined}
                 data-glass-host=""
-                className={`streaming-provider-tab liquid-provider liquid-control inline-flex min-h-11 items-center gap-2.5 rounded-2xl border px-3 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
+                className={`streaming-provider-tab liquid-provider liquid-control inline-flex min-h-11 items-center gap-2.5 rounded-2xl border px-3 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60 ${
                   active
                     ? 'text-ink'
                     : 'text-muted hover:text-ink'

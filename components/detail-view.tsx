@@ -200,10 +200,10 @@ export function DetailView({
                     prefetch={false}
                     aria-label={dictionary.detail.searchTheme(keyword.name)}
                     data-glass-host=""
-                    className="liquid-keyword liquid-control inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium text-muted outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                    className="liquid-keyword liquid-control inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium text-muted outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60"
                   >
                     <LiquidGlass backdrop=".liquid-detail" />
-                    <span className="text-accent-strong" aria-hidden="true">#</span>
+                    <span className="text-muted/70" aria-hidden="true">#</span>
                     {keyword.name}
                   </Link>
                 </li>

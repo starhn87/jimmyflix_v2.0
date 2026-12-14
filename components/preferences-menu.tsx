@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { CloseIcon, SlidersIcon } from '@/components/icons'
+import { SlidersIcon } from '@/components/icons'
 import { LiquidGlass } from '@/components/liquid-glass'
 import { LocaleSwitcher } from '@/components/locale-switcher'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -57,10 +57,9 @@ export function PreferencesMenu({
           aria-haspopup="dialog"
           aria-controls={panelId}
           onClick={() => setOpen((current) => !current)}
-          className="toolbar-settings-button grid cursor-pointer place-items-center rounded-full text-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+          className="toolbar-settings-button grid cursor-pointer place-items-center rounded-full text-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60"
         >
-          <SlidersIcon className="toolbar-settings-icon size-5" />
-          <CloseIcon className="toolbar-settings-close size-5" />
+          <SlidersIcon className="size-5" />
         </button>
         <div id={panelId} role="dialog" aria-label={messages.settings} inert={!open} className="toolbar-settings-menu">
           <div className="toolbar-settings-options divide-y divide-tone/10 px-4 pb-3">
