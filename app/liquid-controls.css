@@ -227,6 +227,17 @@
   box-shadow: inset 0 0 0 1px var(--control-glass-selected-edge);
 }
 
+:root[data-theme='light'] .liquid-provider {
+  --provider-glass-fill: rgb(255 255 255 / 32%);
+  --control-glass-edge: rgb(32 32 32 / 13%);
+}
+
+:root[data-theme='light'] .liquid-provider[aria-current='true'] {
+  --provider-glass-fill: rgb(255 255 255 / 20%);
+  --control-glass-selected-edge: rgb(32 32 32 / 28%);
+  --control-glass-edge: var(--control-glass-selected-edge);
+}
+
 @media (hover: hover) {
   .liquid-hero-action:hover {
     --control-glass-sheen: var(--control-glass-glint);
@@ -245,6 +256,13 @@
 
 .media-card-glass {
   --glass-tint: var(--control-glass-tint);
+  mask-image:
+    linear-gradient(to right, #000 2px, transparent 14px, transparent calc(100% - 14px), #000 calc(100% - 2px)),
+    linear-gradient(to bottom, #000 2px, transparent 14px, transparent calc(100% - 14px), #000 calc(100% - 2px));
+}
+
+.media-card:active .media-card-glass,
+.media-card-glass[data-pressing] {
   mask-image: radial-gradient(ellipse, transparent 46%, #000 88%);
 }
 

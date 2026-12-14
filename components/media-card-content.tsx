@@ -70,9 +70,9 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
             sizes={imageSizes}
             className="object-cover object-center"
           />
-          <span ref={glassRef} aria-hidden="true" data-glass-host="" className="media-card-glass pointer-events-none absolute inset-1 z-10 rounded-[inherit]">
+          <span ref={glassRef} aria-hidden="true" data-glass-host="" data-pressing={pressing ? '' : undefined} className="media-card-glass pointer-events-none absolute inset-1 z-10 rounded-[inherit]">
             {hovered || pressing ? (
-              <LiquidGlass backdrop=".media-card-poster" trigger=".media-card" blur={1} swell pulse={pulse} />
+              <LiquidGlass backdrop=".media-card-poster" trigger=".media-card" blur={1} swell hoverStrength={0.18} pulse={pulse} />
             ) : null}
           </span>
           {rank ? (

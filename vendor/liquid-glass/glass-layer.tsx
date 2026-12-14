@@ -184,6 +184,8 @@ export type GlassLayerProps = {
   disabled?: boolean
   /** Swell on hover and grow when pressed (default). `false` keeps the glass still under the pointer. */
   swell?: boolean
+  /** Strength of the resting hover swell (0–1). Presses and pulses retain their full strength. */
+  hoverStrength?: number
   /**
    * Change it (a counter) and the glass answers once: it swells as if hovered and pressed for a
    * moment. Meanwhile the host has `--glass-bend`, for content that
@@ -518,6 +520,7 @@ export function GlassLayer({
   trigger,
   disabled = false,
   swell = true,
+  hoverStrength = 1,
   pulse,
   pulseHold,
   pull = true,
@@ -564,6 +567,7 @@ export function GlassLayer({
     if (!canvas || !host || !ctx || !engine) return
 
     const clear = material === 'clear'
+    const hoverAmount = clamp(hoverStrength)
     let w = 0
     let h = 0
     let hasDroplet = false
@@ -706,7 +710,7 @@ export function GlassLayer({
             b.v = 0
           }
           closing = drop.x ? 0 : 1
-          bendFrom = hovered ? 1 : 0
+          bendFrom = hovered ? hoverAmount : 0
           settle = nod = bend = 0
           nodDue = false
           setBend('')
@@ -720,11 +724,12 @@ export function GlassLayer({
         settle = Math.max(0, settle - dt)
         const nodding = nod > 0
         nod = Math.max(0, nod - dt)
-        const hov = hovered || greeting || nodding ? 1 : 0
         // A pulse swells the glass as a press does, on top of the hover.
         // (A pointer that holds the glass to pull it keeps it pressed outside it too.)
         const down = pressed || (swell && view.held === true) || greeting
-        const target = down ? Math.min(PRESS_SCALE, maxScale()) : hov ? Math.min(HOVER_SCALE, maxScale()) : 1
+        const hov = greeting || nodding || (down && hovered) ? 1 : hovered ? hoverAmount : 0
+        const hoverScale = 1 + (HOVER_SCALE - 1) * hov
+        const target = Math.min(down ? PRESS_SCALE : hoverScale, maxScale())
         const a = stepSpring(press, down ? 1 : 0, SPRINGS.press, dt)
         const b = stepSpring(growX, hov, SPRINGS.hoverX, dt)
         const c = stepSpring(growY, hov, SPRINGS.hoverY, dt)
@@ -1322,7 +1327,7 @@ export function GlassLayer({
       nodRef.current = null
       unlit()
     }
-  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, pull])
+  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, hoverStrength, pull])
 
   return (
     <>

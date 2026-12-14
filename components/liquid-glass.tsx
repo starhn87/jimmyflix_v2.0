@@ -27,10 +27,11 @@ function subscribe(notify: () => void) {
   return () => media.removeEventListener('change', notify)
 }
 
-export function LiquidGlass({ backdrop, material = 'clear', swell = false, pulse, trigger, tint = 0.09, blur = 2 }: {
+export function LiquidGlass({ backdrop, material = 'clear', swell = false, hoverStrength, pulse, trigger, tint = 0.09, blur = 2 }: {
   backdrop?: string
   material?: 'clear' | 'tinted'
   swell?: boolean
+  hoverStrength?: number
   pulse?: number
   trigger?: string
   tint?: number
@@ -45,6 +46,7 @@ export function LiquidGlass({ backdrop, material = 'clear', swell = false, pulse
       tint={tint}
       except="img:not([crossorigin]), img[data-image-loading], video, iframe"
       swell={swell}
+      hoverStrength={hoverStrength}
       pulse={pulse}
       trigger={trigger}
       pull={false}
