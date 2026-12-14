@@ -47,10 +47,10 @@ function MediaRailSkeletonVisual({ withToolbar = false, itemCount = 40, title, d
 
 function HeroSkeletonVisual() {
   return (
-    <section aria-hidden="true" className="catalog-feature relative min-h-[520px] overflow-hidden sm:min-h-[600px] lg:min-h-[680px]">
+    <section aria-hidden="true" className="relative min-h-[520px] overflow-hidden sm:min-h-[600px] lg:min-h-[680px]">
       <div className="absolute inset-0 hero-vignette" />
       <div className="absolute inset-0 bg-gradient-to-t from-canvas via-surface/65 to-surface/30" />
-      <div className="catalog-feature-content relative mx-auto flex min-h-[520px] max-w-[1600px] items-end px-4 pb-20 sm:min-h-[600px] sm:px-6 sm:pb-24 lg:min-h-[680px] lg:px-10 lg:pb-28">
+      <div className="relative mx-auto flex min-h-[520px] max-w-[1600px] items-end px-4 pb-20 sm:min-h-[600px] sm:px-6 sm:pb-24 lg:min-h-[680px] lg:px-10 lg:pb-28">
         <div className="w-full max-w-2xl">
           <Bone className="h-3 w-32 rounded-full" />
           <Bone className="mt-5 h-11 w-4/5 max-w-xl rounded-xl sm:h-16" />
@@ -192,15 +192,15 @@ export function DetailSkeleton({ label }: { label: string }) {
       aria-busy="true"
       aria-live="polite"
       aria-label={label}
-      className="cinema-detail relative min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas"
+      className="relative min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas"
     >
       <LoadingAnnouncement label={label} />
       <div className="animate-pulse motion-reduce:animate-none">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 hidden aspect-video bg-gradient-to-b from-surface/80 to-canvas md:block" />
         <div aria-hidden="true" className={`relative ${DETAIL_LAYOUT}`}>
-          <Bone className="cinema-detail-poster -mx-4 aspect-2/3 w-[calc(100%+2rem)] rounded-none sm:mx-0 sm:w-full sm:rounded-2xl lg:row-span-3" />
+          <Bone className="-mx-4 aspect-2/3 w-[calc(100%+2rem)] rounded-none sm:mx-0 sm:w-full sm:rounded-2xl lg:row-span-3" />
 
-          <header className={`cinema-detail-title ${DETAIL_TITLE_HEADER}`}>
+          <header className={DETAIL_TITLE_HEADER}>
             <div className={DETAIL_TITLE}><Bone className="h-[1.1em] w-4/5 max-w-xl rounded-lg" /></div>
             <div className="mt-4 flex flex-wrap gap-2">
               <Bone className="h-8 w-24 rounded-full" />

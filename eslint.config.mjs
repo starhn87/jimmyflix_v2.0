@@ -5,6 +5,5 @@ import nextTypeScript from 'eslint-config-next/typescript'
 export default defineConfig([
   ...nextVitals,
   ...nextTypeScript,
-  // Check our integration separately from the pinned upstream renderer.
-  globalIgnores(['.next/**', '.yarn/**', 'node_modules/**', 'vendor/liquid-glass/**']),
+  globalIgnores(['.next/**', '.yarn/**', 'node_modules/**']),
 ])

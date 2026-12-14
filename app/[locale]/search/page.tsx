@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { ErrorState } from '@/components/error-state'
-import { CinemaGlass } from '@/components/cinema-glass'
 import { SearchResultsSkeleton } from '@/components/loading-skeletons'
 import { MediaGrid } from '@/components/media-grid'
 import { SearchPersonCard } from '@/components/search-person-card'
@@ -53,11 +52,6 @@ async function SearchResults({
 }) {
   const { movies, tvShows, people, keywords, unavailable } = await searchCatalog(query, locale)
   const total = movies.length + tvShows.length + people.length
-  const groups = [
-    { id: 'movie-results-title', label: dictionary.search.movies, count: movies.length },
-    { id: 'tv-results-title', label: dictionary.search.tvShows, count: tvShows.length },
-    { id: 'people-results-title', label: dictionary.search.people, count: people.length },
-  ].filter(({ count }) => count > 0)
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-10 px-4 sm:px-6 lg:px-10">
@@ -65,16 +59,6 @@ async function SearchResults({
         <div className="space-y-2 text-sm text-subtle">
           <p>{total === 1 ? dictionary.search.showingOne : dictionary.search.showingMany(total)}</p>
           {keywords.length ? <p>{dictionary.search.topics}: {keywords.join(' · ')}</p> : null}
-          {groups.length > 1 ? (
-            <nav aria-label={dictionary.search.metadataTitle} className="cinema-filter-bar mt-3 inline-flex max-w-full flex-wrap gap-1" data-glass-host="">
-              <CinemaGlass />
-              {groups.map(({ id, label, count }) => (
-                <a key={id} href={`#${id}`} className="cinema-tab flex min-h-11 items-center gap-2 rounded-full px-3 font-semibold outline-none hover:bg-tone/10 focus-visible:ring-2 focus-visible:ring-accent">
-                  {label} <span className="text-xs tabular-nums text-accent-strong">{count}</span>
-                </a>
-              ))}
-            </nav>
-          ) : null}
         </div>
       ) : null}
 
@@ -135,9 +119,10 @@ export default async function SearchPage({ params, searchParams }: SearchPagePro
 
   if (!query) {
     return (
-      <main className="cinema-page-intro mx-auto grid min-h-[55vh] max-w-3xl place-items-center px-4 py-16 text-center">
+      <main className="mx-auto grid min-h-[55vh] max-w-3xl place-items-center px-4 py-16 text-center">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{dictionary.search.heading}</h1>
+          <p className="text-xs font-semibold tracking-[0.24em] text-accent uppercase">{dictionary.search.eyebrow}</p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{dictionary.search.heading}</h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-subtle sm:text-base">
             {dictionary.search.intro}
           </p>
@@ -170,8 +155,8 @@ export default async function SearchPage({ params, searchParams }: SearchPagePro
   }
 
   return (
-    <main className="pb-20">
-      <header className="cinema-page-intro mx-auto mb-6 max-w-[1600px] px-4 pt-10 pb-6 sm:px-6 sm:pt-14 lg:px-10">
+    <main className="pt-10 pb-20 sm:pt-14">
+      <header className="mx-auto max-w-[1600px] px-4 pb-6 sm:px-6 lg:px-10">
         <p className="text-xs font-semibold tracking-[0.24em] text-accent uppercase">{dictionary.search.resultsEyebrow}</p>
         <h1 className="mt-3 text-3xl font-bold tracking-[-0.035em] wrap-break-word text-ink sm:text-5xl">“{query}”</h1>
       </header>

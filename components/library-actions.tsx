@@ -1,7 +1,6 @@
 'use client'
 
 import { BookmarkIcon, CheckIcon, EyeOffIcon } from '@/components/icons'
-import { CinemaGlass } from '@/components/cinema-glass'
 import { useLibraryEntries, setLibraryStatus } from '@/components/use-library'
 import { getLibraryCopy, libraryKey, toLibraryMediaItem, type LibraryStatus } from '@/lib/library'
 import { getMediaTitle } from '@/lib/media'
@@ -59,13 +58,7 @@ export function LibraryActions({ item, mediaType, locale }: LibraryActionProps) 
   }
 
   return (
-    <div
-      className="cinema-title-actions mt-5 flex flex-wrap gap-2"
-      role="group"
-      aria-label={locale === 'ko' ? '나의 콘텐츠 상태' : 'My title status'}
-      data-glass-host=""
-    >
-      <CinemaGlass backdrop=".cinema-detail" />
+    <div className="mt-5 flex flex-wrap gap-2" aria-label={locale === 'ko' ? '나의 콘텐츠 상태' : 'My title status'}>
       {(['watchlist', 'watched', 'hidden'] as const).map((status) => {
         const selected = current === status
         const Icon = statusIcons[status]
@@ -76,7 +69,7 @@ export function LibraryActions({ item, mediaType, locale }: LibraryActionProps) 
             aria-pressed={selected}
             aria-label={selected ? copy.clearStatus(title, labels[status]) : copy.setStatus(title, labels[status])}
             onClick={() => setLibraryStatus(stored, selected ? null : status)}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/50 ${
+            className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/50 ${
               selected
                 ? 'border-accent/60 bg-accent/18 text-ink shadow-panel'
                 : 'border-tone/12 bg-tone/4 text-subtle hover:border-accent/30 hover:bg-tone/8 hover:text-ink'

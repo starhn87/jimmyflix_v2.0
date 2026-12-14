@@ -1,5 +1,4 @@
 import { SlidersIcon } from '@/components/icons'
-import { CinemaGlass } from '@/components/cinema-glass'
 import {
   discoveryGenres,
   discoveryProviders,
@@ -25,8 +24,7 @@ export function DiscoveryForm({
   const providers = discoveryProviders[region]
 
   return (
-    <form className="cinema-discovery-form cinema-filter-bar grid gap-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-6" data-glass-host="" method="get">
-      <CinemaGlass />
+    <form className="grid gap-4 rounded-3xl border border-tone/10 bg-tone/4 p-5 shadow-panel sm:grid-cols-2 sm:p-6 lg:grid-cols-6" method="get">
       <label className="text-xs font-semibold text-subtle">
         {copy.mediaType}
         <select name="kind" defaultValue={filters.mediaType} className={controlClassName}>

@@ -3,7 +3,6 @@ import { DETAIL_LAYOUT, DETAIL_TITLE_HEADER, DETAIL_TITLE } from '@/components/d
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { DetailTabs, type DetailTab } from '@/components/detail-tabs'
-import { CinemaGlass } from '@/components/cinema-glass'
 import { GalleryPanel } from '@/components/detail/gallery-panel'
 import { StarIcon } from '@/components/icons'
 import { RecentMediaTracker } from '@/components/recently-viewed'
@@ -31,7 +30,6 @@ interface DetailViewProps {
   mediaType: MediaType
   creditsPanel: ReactNode
   productionPanel: ReactNode
-  watchProvidersPanel?: ReactNode
   collectionPanel?: ReactNode
   seasonsPanel?: ReactNode
   relatedSection?: ReactNode
@@ -44,7 +42,6 @@ export function DetailView({
   mediaType,
   creditsPanel,
   productionPanel,
-  watchProvidersPanel,
   collectionPanel,
   seasonsPanel,
   relatedSection,
@@ -68,39 +65,6 @@ export function DetailView({
       content: <GalleryPanel images={galleryImages} title={title} locale={locale} />,
     })
   }
-
-  tabs.push({
-    id: 'synopsis',
-    label: locale === 'ko' ? '줄거리' : 'Synopsis',
-    content: (
-      <div className="cinema-synopsis mt-6">
-        <p className="max-w-[76ch] text-[0.95rem] leading-7 text-muted lg:text-base lg:leading-8">
-          {detail.overview || dictionary.detail.noOverview}
-        </p>
-        {keywords.length > 0 ? (
-          <section className="mt-5" aria-labelledby="detail-themes-title">
-            <h2 id="detail-themes-title" className="text-sm font-semibold text-ink">
-              {dictionary.detail.themes}
-            </h2>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {keywords.map((keyword) => (
-                <li key={keyword.id}>
-                  <Link
-                    href={`${getLocalePath(locale, '/search')}?q=${encodeURIComponent(keyword.name)}`}
-                    prefetch={false}
-                    aria-label={dictionary.detail.searchTheme(keyword.name)}
-                    className="cinema-fact min-h-11 outline-none transition hover:border-accent/55 focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    #{keyword.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-      </div>
-    ),
-  })
 
   tabs.push(
     {
@@ -132,7 +96,7 @@ export function DetailView({
   }
 
   return (
-    <main aria-labelledby="detail-title" className="cinema-detail relative isolate min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas">
+    <main aria-labelledby="detail-title" className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas">
       <JsonLd data={getMediaJsonLd(detail, mediaType, locale)} />
       <JsonLd data={getBreadcrumbJsonLd([
         { name: 'Jimmyflix', href: getLocalePath(locale) },
@@ -165,10 +129,9 @@ export function DetailView({
               loading="eager"
               fetchPriority="low"
               placeholder={imageSkeletonPlaceholder}
-              crossOrigin="anonymous"
               quality={85}
               sizes="100vw"
-              className="object-cover object-center opacity-35"
+              className="object-cover object-center opacity-55"
             />
           </picture>
           <div className="detail-backdrop-fade absolute inset-0" />
@@ -176,7 +139,7 @@ export function DetailView({
       ) : null}
 
       <div className={DETAIL_LAYOUT}>
-        <div className="cinema-detail-poster relative -mx-4 aspect-2/3 w-[calc(100%+2rem)] overflow-hidden border-tone/10 bg-surface shadow-media sm:mx-0 sm:w-full sm:rounded-2xl sm:border-x sm:border-t lg:row-span-3">
+        <div className="relative -mx-4 aspect-2/3 w-[calc(100%+2rem)] overflow-hidden border-tone/10 bg-surface shadow-media sm:mx-0 sm:w-full sm:rounded-2xl sm:border-x sm:border-t lg:row-span-3">
           <MediaImage
             src={getPosterUrl(detail.poster_path)}
             tmdbKind="poster"
@@ -184,43 +147,37 @@ export function DetailView({
             fill
             preload
             placeholder={imageSkeletonPlaceholder}
-            crossOrigin="anonymous"
             quality={85}
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 150px, (max-width: 1279px) 26vw, 360px"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 150px, (max-width: 1279px) 40vw, 480px"
             className="object-cover object-center"
           />
         </div>
 
-        <header className={`cinema-detail-title ${DETAIL_TITLE_HEADER}`}>
+        <header className={DETAIL_TITLE_HEADER}>
           <h1 id="detail-title" className={DETAIL_TITLE}>
             {title}
           </h1>
 
-          <ul aria-label={dictionary.detail.titleDetails} className="cinema-facts mt-4 flex flex-wrap gap-2">
+          <ul aria-label={dictionary.detail.titleDetails} className="mt-4 flex flex-wrap gap-2">
             {rating ? (
               <li
                 aria-label={rating.label}
-                className="cinema-fact cinema-fact-rating"
-                data-glass-host=""
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-tone/14 bg-overlay px-3 text-xs text-ink backdrop-blur-sm sm:text-sm"
               >
-                <CinemaGlass finish="tinted" />
                 <StarIcon className="size-3.5 text-warning" />
                 {rating.value}/10
               </li>
             ) : null}
-            <li className="cinema-fact" data-glass-host="">
-              <CinemaGlass finish="tinted" />
+            <li className="inline-flex min-h-8 items-center rounded-full border border-tone/14 bg-overlay px-3 text-xs text-ink backdrop-blur-sm sm:text-sm">
               {getMediaYear(detail, locale)}
             </li>
             {duration ? (
-              <li className="cinema-fact" data-glass-host="">
-                <CinemaGlass finish="tinted" />
+              <li className="inline-flex min-h-8 items-center rounded-full border border-tone/14 bg-overlay px-3 text-xs text-ink backdrop-blur-sm sm:text-sm">
                 {dictionary.detail.minutes(duration)}
               </li>
             ) : null}
             {detail.genres?.length ? (
-              <li className="cinema-fact cinema-fact-genres" data-glass-host="">
-                <CinemaGlass finish="tinted" />
+              <li className="inline-flex min-h-8 items-center rounded-full border border-accent/25 bg-accent/7 px-3 text-xs text-accent-strong sm:text-sm">
                 {detail.genres.map((genre) => genre.name).join(' · ')}
               </li>
             ) : null}
@@ -228,8 +185,34 @@ export function DetailView({
           <LibraryActions item={toLibraryMediaItem(detail, mediaType)} mediaType={mediaType} locale={locale} />
         </header>
 
+        <div className="mt-6 min-w-0 sm:col-span-2 sm:mt-0 lg:col-span-1 lg:col-start-2">
+          <p className="max-w-[76ch] text-[0.95rem] leading-7 text-muted lg:text-base lg:leading-8">
+            {detail.overview || dictionary.detail.noOverview}
+          </p>
+          {keywords.length > 0 ? (
+            <section className="mt-5" aria-labelledby="detail-themes-title">
+              <h2 id="detail-themes-title" className="text-xs font-bold tracking-[0.14em] text-faint uppercase">
+                {dictionary.detail.themes}
+              </h2>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {keywords.map((keyword) => (
+                  <li key={keyword.id}>
+                    <Link
+                      href={`${getLocalePath(locale, '/search')}?q=${encodeURIComponent(keyword.name)}`}
+                      prefetch={false}
+                      aria-label={dictionary.detail.searchTheme(keyword.name)}
+                      className="inline-flex min-h-8 items-center rounded-full border border-tone/10 bg-tone/5 px-3 text-xs text-subtle outline-none transition hover:border-accent/35 hover:bg-accent/10 hover:text-ink focus-visible:ring-3 focus-visible:ring-accent/40"
+                    >
+                      #{keyword.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
+
         <div className="mt-6 min-w-0 pb-16 sm:col-span-2 sm:mt-0 lg:col-span-1 lg:col-start-2">
-          {watchProvidersPanel ? <div className="cinema-watch-availability mb-5">{watchProvidersPanel}</div> : null}
           <DetailTabs
             tabs={tabs}
             label={dictionary.detail.tabListLabel}

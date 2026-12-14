@@ -5,23 +5,12 @@ import {
   type ReactNode,
   useDeferredValue,
   useId,
-  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
 import { useHorizontalScroll } from '@/components/use-horizontal-scroll'
 import { getScrollBehavior } from '@/lib/browser-motion'
-import { CinemaGlass } from '@/components/cinema-glass'
-import { ArrowLeftIcon, ArrowRightIcon, FilmIcon, GalleryIcon, PeopleIcon, PlayIcon, TvIcon } from '@/components/icons'
-
-const tabIcons = {
-  trailer: PlayIcon,
-  gallery: GalleryIcon,
-  credits: PeopleIcon,
-  production: FilmIcon,
-  collection: GalleryIcon,
-  seasons: TvIcon,
-}
+import { ArrowLeftIcon, ArrowRightIcon } from '@/components/icons'
 
 export interface DetailTab {
   id: string
@@ -47,26 +36,9 @@ export function DetailTabs({
   const renderedId = useDeferredValue(selectedId)
   const { track: scroller, edges, scroll } = useHorizontalScroll<HTMLDivElement>(tabs.length)
   const buttons = useRef<Array<HTMLButtonElement | null>>([])
-  const track = useRef<HTMLDivElement>(null)
   const selected = tabs.find((tab) => tab.id === selectedId) || tabs[0]
   const rendered = tabs.find((tab) => tab.id === renderedId) || selected
   const tabListId = `${instanceId}-tab-list`
-
-  useLayoutEffect(() => {
-    const row = track.current
-    const active = row?.querySelector<HTMLButtonElement>('button[aria-selected="true"]')
-    if (!row || !active) return
-
-    const alignIndicator = () => {
-      row.style.setProperty('--tab-left', `${active.offsetLeft}px`)
-      row.style.setProperty('--tab-width', `${active.offsetWidth}px`)
-    }
-    alignIndicator()
-    const resize = new ResizeObserver(alignIndicator)
-    resize.observe(row)
-    resize.observe(active)
-    return () => resize.disconnect()
-  }, [selected?.id])
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex = index
@@ -88,17 +60,14 @@ export function DetailTabs({
 
   return (
     <div>
-      <div className="cinema-tab-surface relative rounded-full" data-glass-host="">
-        <CinemaGlass backdrop=".cinema-detail" />
+      <div className="relative">
         <div
           ref={scroller}
-          className="no-scrollbar overflow-x-auto rounded-full p-1"
+          className="no-scrollbar overflow-x-auto rounded-2xl border border-tone/10 bg-overlay p-1.5 shadow-panel backdrop-blur-md"
         >
-          <div ref={track} id={tabListId} role="tablist" aria-label={label} className="cinema-tab-track relative flex w-max min-w-full gap-1">
-            <span className="cinema-tab-pill" aria-hidden="true" />
+          <div id={tabListId} role="tablist" aria-label={label} className="flex min-w-max gap-1">
             {tabs.map((tab, index) => {
               const active = selected.id === tab.id
-              const Icon = tabIcons[tab.id as keyof typeof tabIcons] ?? FilmIcon
               const tabId = `${instanceId}-${tab.id}-tab`
               const panelId = `${instanceId}-${tab.id}-panel`
 
@@ -119,9 +88,12 @@ export function DetailTabs({
                     event.currentTarget.scrollIntoView({ behavior: getScrollBehavior(), block: 'nearest', inline: 'center' })
                   }}
                   onKeyDown={(event) => handleKeyDown(event, index)}
-                  className="cinema-tab flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-5"
+                  className={`min-h-11 min-w-28 rounded-xl px-5 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/40 ${
+                    active
+                      ? 'bg-tone/10 text-ink shadow-inner'
+                      : 'text-subtle hover:bg-tone/5 hover:text-ink'
+                  }`}
                 >
-                  <Icon className="size-4" />
                   {tab.label}
                 </button>
               )
@@ -131,13 +103,13 @@ export function DetailTabs({
 
         {edges.previous ? (
           <>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-y-px left-px w-13 rounded-l-full bg-gradient-to-r from-canvas via-canvas/85 to-transparent" />
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-px left-px w-16 rounded-l-2xl bg-gradient-to-r from-canvas via-canvas/85 to-transparent sm:hidden" />
             <button
               type="button"
               aria-label={scrollBackwardLabel}
               aria-controls={tabListId}
               onClick={() => scroll(-1, 0.72, 160)}
-              className="cinema-tab-arrow absolute top-1/2 left-1 grid size-11 -translate-y-1/2 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="absolute top-1/2 left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-tone/15 bg-canvas/92 text-ink shadow-panel outline-none transition hover:bg-surface focus-visible:ring-3 focus-visible:ring-accent/40 sm:hidden"
             >
               <ArrowLeftIcon className="size-5" />
             </button>
@@ -146,13 +118,13 @@ export function DetailTabs({
 
         {edges.next ? (
           <>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-y-px right-px w-13 rounded-r-full bg-gradient-to-l from-canvas via-canvas/85 to-transparent" />
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-px right-px w-16 rounded-r-2xl bg-gradient-to-l from-canvas via-canvas/85 to-transparent sm:hidden" />
             <button
               type="button"
               aria-label={scrollForwardLabel}
               aria-controls={tabListId}
               onClick={() => scroll(1, 0.72, 160)}
-              className="cinema-tab-arrow absolute top-1/2 right-1 grid size-11 -translate-y-1/2 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="absolute top-1/2 right-2 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-tone/15 bg-canvas/92 text-ink shadow-panel outline-none transition hover:bg-surface focus-visible:ring-3 focus-visible:ring-accent/40 sm:hidden"
             >
               <ArrowRightIcon className="size-5" />
             </button>

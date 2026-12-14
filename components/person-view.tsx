@@ -1,5 +1,4 @@
 import { MediaImage } from '@/components/media-image'
-import { CinemaGlass } from '@/components/cinema-glass'
 import { JsonLd } from '@/components/json-ld'
 import { getBreadcrumbJsonLd, getPersonJsonLd } from '@/lib/structured-data'
 import { MediaSection } from '@/components/media-section'
@@ -67,7 +66,7 @@ export function PersonView({ person, locale }: { person: PersonDetail; locale: L
         { name: 'Jimmyflix', href: getLocalePath(locale) },
         { name: person.name, href: getLocalePath(locale, `/people/${person.id}`) },
       ])} />
-      <div className={`cinema-page-intro cinema-person ${PERSON_LAYOUT_CLASS_NAME}`}>
+      <div className={PERSON_LAYOUT_CLASS_NAME}>
         <div className={PERSON_PORTRAIT_CLASS_NAME}>
           <div className="relative aspect-2/3 overflow-hidden bg-surface shadow-media sm:rounded-2xl sm:border sm:border-tone/10">
             <MediaImage
@@ -90,21 +89,9 @@ export function PersonView({ person, locale }: { person: PersonDetail; locale: L
             {person.name}
           </h1>
           {department ? (
-            <p className="cinema-fact cinema-fact-genres mt-4" data-glass-host="">
-              <CinemaGlass finish="tinted" />
+            <p className="mt-4 inline-flex min-h-8 items-center rounded-full border border-accent/25 bg-accent/7 px-3 text-sm text-accent-strong">
               {department}
             </p>
-          ) : null}
-          {actingCredits.length || crewCredits.length ? (
-            <nav aria-label={locale === 'ko' ? '필모그래피' : 'Filmography'} className="cinema-filter-bar mt-5 flex w-fit gap-1" data-glass-host="">
-              <CinemaGlass />
-              {actingCredits.length ? (
-                <a href={`#person-${person.id}-acting`} className="cinema-tab flex min-h-11 items-center rounded-full px-3 text-sm font-semibold outline-none hover:bg-tone/10 focus-visible:ring-2 focus-visible:ring-accent">{dictionary.person.actingCredits}</a>
-              ) : null}
-              {crewCredits.length ? (
-                <a href={`#person-${person.id}-crew`} className="cinema-tab flex min-h-11 items-center rounded-full px-3 text-sm font-semibold outline-none hover:bg-tone/10 focus-visible:ring-2 focus-visible:ring-accent">{dictionary.person.crewCredits}</a>
-              ) : null}
-            </nav>
           ) : null}
 
           {biography ? (

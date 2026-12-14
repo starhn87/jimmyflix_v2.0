@@ -21,42 +21,6 @@ export function FilmIcon(props: IconProps) {
   )
 }
 
-export function TvIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <rect x="3" y="5" width="18" height="12" rx="2" />
-      <path d="M8 21h8m-4-4v4" />
-    </svg>
-  )
-}
-
-export function TrendIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <path d="m3 17 6-6 4 4 7-8m-5 0h5v5" />
-    </svg>
-  )
-}
-
-export function GalleryIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <circle cx="9" cy="9" r="1.5" />
-      <path d="m4 17 4-4 3 3 4-5 5 6" />
-    </svg>
-  )
-}
-
-export function PeopleIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <circle cx="9" cy="8" r="3" />
-      <path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-14a3 3 0 0 1 0 6m4 8v-2a4 4 0 0 0-3-4" />
-    </svg>
-  )
-}
-
 export function SunIcon(props: IconProps) {
   return (
     <svg {...baseProps} {...props}>

@@ -13,7 +13,6 @@ import { SITE_URL, getBrandShareImage } from '@/lib/seo'
 import { JsonLd } from '@/components/json-ld'
 import { websiteJsonLd } from '@/lib/structured-data'
 import '../globals.css'
-import '../cinema.css'
 
 const geist = Geist({
   subsets: ['latin'],
@@ -64,7 +63,6 @@ export async function generateMetadata({
 export const viewport: Viewport = {
   colorScheme: 'dark light',
   themeColor: '#0b0912',
-  viewportFit: 'cover',
 }
 
 export default async function RootLayout({

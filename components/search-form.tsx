@@ -3,7 +3,6 @@
 import Form from 'next/form'
 import { type FormEvent, type RefObject, useState } from 'react'
 import { SearchIcon } from '@/components/icons'
-import { CinemaGlass } from '@/components/cinema-glass'
 import { getLocalePath, type HeaderMessages, type Locale } from '@/lib/i18n'
 
 interface SearchFormProps {
@@ -11,11 +10,9 @@ interface SearchFormProps {
   messages: HeaderMessages
   initialQuery?: string
   inputRef: RefObject<HTMLInputElement | null>
-  floating: boolean
-  onSearch?: () => void
 }
 
-export function SearchForm({ locale, messages, initialQuery = '', inputRef, floating, onSearch }: SearchFormProps) {
+export function SearchForm({ locale, messages, initialQuery = '', inputRef }: SearchFormProps) {
   const [error, setError] = useState('')
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -31,7 +28,6 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef, floa
 
     if (input) input.value = query
     setError('')
-    onSearch?.()
   }
 
   return (
@@ -39,8 +35,7 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef, floa
       <label htmlFor="catalog-search" className="sr-only">
         {messages.searchLabel}
       </label>
-      <div className="cinema-search-field relative rounded-full" data-glass-host={floating ? undefined : ''}>
-        {floating ? null : <CinemaGlass />}
+      <div className="relative">
         <input
           ref={inputRef}
           id="catalog-search"
@@ -53,7 +48,7 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef, floa
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'catalog-search-error' : undefined}
           spellCheck={false}
-          className="h-11 w-full min-w-0 rounded-full border border-transparent bg-transparent py-2 pr-12 pl-4 text-base text-ink outline-none transition placeholder:text-subtle lg:text-sm lg:focus-visible:ring-1 lg:focus-visible:ring-accent"
+          className="h-11 w-full min-w-0 rounded-full border border-tone/12 bg-tone/6 py-2 pr-12 pl-4 text-base text-ink outline-none transition placeholder:text-faint hover:border-tone/25 focus:border-accent/70 focus:bg-tone/9 focus:ring-3 focus:ring-accent/10 lg:text-sm"
         />
         <button
           type="submit"
