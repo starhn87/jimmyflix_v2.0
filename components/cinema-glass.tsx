@@ -10,16 +10,18 @@ const glassAllowed = '(prefers-reduced-motion: no-preference) and (prefers-reduc
 const getServerSnapshot = () => false
 const previewKey = 'jimmyflix-glass-preview'
 const optics: GlassOptics = {
-  bendMode: 'bezel',
-  bendDepth: 0.57,
-  refraction: 2.15,
-  rimShine: 0.9,
-  zoom: 1.06,
-  dispersion: 0.65,
-  saturation: 1.08,
+  bendDepth: 0.38,
+  refraction: 0.8,
+  dispersion: 0.05,
+  saturation: 0.85,
   borderColor: 'white',
-  borderAlpha: 0.24,
-  mirror: 1.15,
+  borderAlpha: 0.1,
+  rim: 0.35,
+  mirror: 0,
+  cursorLight: false,
+  reflection: 0.25,
+  fresnel: 0.3,
+  shadow: 0.55,
 }
 
 function requestedMaterial() {
@@ -47,10 +49,8 @@ function shouldRenderGlass() {
   }
 }
 
-export function CinemaGlass({ backdrop, pull = false, pulse, finish = 'clear' }: {
+export function CinemaGlass({ backdrop, finish = 'clear' }: {
   backdrop?: string
-  pull?: boolean
-  pulse?: string | null
   finish?: 'clear' | 'tinted'
 }) {
   const enabled = useSyncExternalStore(subscribe, shouldRenderGlass, getServerSnapshot)
@@ -70,12 +70,11 @@ export function CinemaGlass({ backdrop, pull = false, pulse, finish = 'clear' }:
     <GlassLayer
       backdrop={backdrop}
       material={finish}
-      blur={5}
-      tint={0.32}
+      blur={9}
+      tint={0.56}
       except="img:not([crossorigin]), img[data-image-loading], video, iframe"
-      pull={pull}
-      pulse={pulse}
-      swell={finish !== 'tinted'}
+      pull={false}
+      swell={false}
       optics={optics}
     />
   ) : null

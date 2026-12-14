@@ -78,7 +78,7 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
             data-glass-host=""
             className="cinema-feature-action mt-7 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-bold outline-none transition focus-visible:ring-4 focus-visible:ring-accent/40"
           >
-            <CinemaGlass backdrop=".catalog-feature" pull />
+            <CinemaGlass backdrop=".catalog-feature" />
             <PlayIcon className="size-4" />
             {locale === 'ko' ? '상세 보기' : 'View details'}
           </Link>

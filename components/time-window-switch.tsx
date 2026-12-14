@@ -30,10 +30,10 @@ export function TimeWindowSwitch({
       data-glass-host=""
       className="cinema-filter-bar cinema-window-switch relative isolate mt-6 inline-grid grid-cols-2 rounded-full"
     >
-      <CinemaGlass pulse={displayedWindow} />
+      <CinemaGlass />
       <span
         aria-hidden="true"
-        className={`absolute inset-y-0 left-0 z-0 w-1/2 transform-gpu rounded-full bg-action shadow-lg shadow-black/30 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none ${
+        className={`absolute inset-y-0 left-0 z-0 w-1/2 transform-gpu rounded-full bg-tone/12 transition-transform duration-180 ease-out will-change-transform motion-reduce:transition-none ${
           displayedWindow === 'week' ? 'translate-x-full' : 'translate-x-0'
         }`}
       />
@@ -49,7 +49,7 @@ export function TimeWindowSwitch({
             onNavigate={() => setPendingSelection({ from: selected, to: window })}
             aria-current={window === selected ? 'page' : undefined}
             className={`relative z-10 inline-flex min-h-11 min-w-24 items-center justify-center rounded-full px-5 text-sm font-semibold capitalize outline-none transition-colors focus-visible:ring-3 focus-visible:ring-accent/40 ${
-              active ? 'text-on-action' : 'text-subtle hover:bg-tone/6 hover:text-ink'
+              active ? 'text-ink' : 'text-subtle hover:bg-tone/6 hover:text-ink'
             }`}
           >
             {window === 'day' ? todayLabel : weekLabel}

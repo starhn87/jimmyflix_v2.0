@@ -39,7 +39,7 @@ export function HeaderSearchControl({ locale, messages, initialQuery = '', open,
         }}
         className="cinema-glass-control order-3 grid size-11 shrink-0 place-items-center rounded-full text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent lg:hidden"
       >
-        <CinemaGlass pulse={open ? 'open' : 'closed'} pull />
+        <CinemaGlass />
         {open ? <CloseIcon className="size-5" /> : <SearchIcon className="size-5" />}
       </button>
       <div
@@ -52,7 +52,7 @@ export function HeaderSearchControl({ locale, messages, initialQuery = '', open,
             <CinemaGlass />
           </div>
         ) : null}
-        <SearchForm locale={locale} messages={messages} initialQuery={initialQuery} inputRef={inputRef} onSearch={() => onOpenChange(false)} />
+        <SearchForm locale={locale} messages={messages} initialQuery={initialQuery} inputRef={inputRef} floating={open} onSearch={() => onOpenChange(false)} />
       </div>
     </>
   )

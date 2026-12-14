@@ -11,10 +11,11 @@ interface SearchFormProps {
   messages: HeaderMessages
   initialQuery?: string
   inputRef: RefObject<HTMLInputElement | null>
+  floating: boolean
   onSearch?: () => void
 }
 
-export function SearchForm({ locale, messages, initialQuery = '', inputRef, onSearch }: SearchFormProps) {
+export function SearchForm({ locale, messages, initialQuery = '', inputRef, floating, onSearch }: SearchFormProps) {
   const [error, setError] = useState('')
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -38,8 +39,8 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef, onSe
       <label htmlFor="catalog-search" className="sr-only">
         {messages.searchLabel}
       </label>
-      <div className="cinema-search-field relative rounded-full" data-glass-host="">
-        <CinemaGlass />
+      <div className="cinema-search-field relative rounded-full" data-glass-host={floating ? undefined : ''}>
+        {floating ? null : <CinemaGlass />}
         <input
           ref={inputRef}
           id="catalog-search"
@@ -52,7 +53,7 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef, onSe
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'catalog-search-error' : undefined}
           spellCheck={false}
-          className="h-11 w-full min-w-0 rounded-full border border-transparent bg-transparent py-2 pr-12 pl-4 text-base text-ink outline-none transition placeholder:text-subtle focus:ring-2 focus:ring-accent/35 lg:text-sm"
+          className="h-11 w-full min-w-0 rounded-full border border-transparent bg-transparent py-2 pr-12 pl-4 text-base text-ink outline-none transition placeholder:text-subtle lg:text-sm lg:focus-visible:ring-1 lg:focus-visible:ring-accent"
         />
         <button
           type="submit"

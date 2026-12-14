@@ -39,7 +39,7 @@ export function PreferencesMenu({
         onClick={() => onOpenChange(!open)}
         className="cinema-glass-control flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-ink outline-none focus-visible:ring-3 focus-visible:ring-accent/50 sm:px-4"
       >
-        <CinemaGlass pulse={open ? 'open' : 'closed'} pull />
+        <CinemaGlass />
         {open ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
         <span className="hidden text-sm font-medium sm:inline">{messages.settings}</span>
       </button>
@@ -50,7 +50,7 @@ export function PreferencesMenu({
           role="dialog"
           aria-labelledby={`${panelId}-title`}
           data-glass-host=""
-          className="cinema-menu-panel cinema-utility-panel absolute right-0 w-72 max-w-[calc(100vw-2rem)] p-3"
+          className="cinema-menu-panel cinema-utility-panel absolute right-0 w-68 max-w-[calc(100vw-2rem)] p-3"
         >
           <CinemaGlass />
           <h2 ref={title} id={`${panelId}-title`} tabIndex={-1} className="cinema-menu-heading flex items-center gap-2 px-3 pt-2 pb-3 text-base font-semibold text-ink outline-none">

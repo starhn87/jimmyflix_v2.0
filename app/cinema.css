@@ -1,10 +1,10 @@
 :root {
   --cinema-toolbar-height: 4rem;
   --cinema-popover-gap: 0.5rem;
-  --cinema-edge: color-mix(in srgb, var(--tone) 22%, transparent);
-  --cinema-fill: color-mix(in srgb, var(--canvas) 78%, var(--surface));
-  --cinema-glint: color-mix(in srgb, var(--tone) 29%, transparent);
-  --cinema-text-shadow: 0 1px 5px var(--canvas), 0 0 9px var(--canvas);
+  --cinema-edge: color-mix(in srgb, var(--tone) 13%, transparent);
+  --cinema-fill: color-mix(in srgb, var(--canvas) 86%, var(--surface));
+  --cinema-selection: color-mix(in srgb, var(--tone) 12%, transparent);
+  --cinema-text-shadow: 0 1px 5px var(--canvas);
 }
 
 html {
@@ -26,7 +26,7 @@ html {
   position: fixed;
   z-index: -1;
   inset: calc(var(--cinema-toolbar-height) + env(safe-area-inset-top)) 0 0;
-  background: linear-gradient(to bottom, rgb(0 0 0 / 32%), rgb(0 0 0 / 7%) 55%, transparent);
+  background: linear-gradient(to bottom, rgb(0 0 0 / 13%), transparent 62%);
   pointer-events: none;
   animation: cinema-utility-fade 160ms ease-out both;
   content: '';
@@ -39,7 +39,7 @@ html {
 @keyframes cinema-utility-enter {
   from {
     opacity: 0;
-    transform: translateY(-0.375rem) scale(0.97);
+    transform: translateY(-0.25rem);
   }
 }
 
@@ -53,39 +53,39 @@ html {
   color: var(--ink);
   border: 1px solid var(--cinema-edge);
   background: var(--cinema-fill);
-  box-shadow: 0 6px 25px rgb(0 0 0 / 20%);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
 }
 
-:where(.cinema-dock, .cinema-title-actions, .cinema-feature-action, .cinema-glass-control, .cinema-search-field, .cinema-menu-panel, .cinema-tab-surface, .cinema-filter-bar)[data-glass-ready]::after {
+:where(.cinema-dock, .cinema-title-actions, .cinema-feature-action, .cinema-tab-surface, .cinema-filter-bar)[data-glass-ready]::after {
   position: absolute;
   z-index: -1;
   inset: 4px;
   border-radius: inherit;
-  background: linear-gradient(transparent, color-mix(in srgb, var(--canvas) 52%, transparent) 27% 75%, transparent);
+  background: color-mix(in srgb, var(--canvas) 34%, transparent);
   pointer-events: none;
   content: '';
 }
 
-.cinema-glass-control[aria-expanded='true'],
-.cinema-search-field:focus-within {
-  border-color: var(--accent);
+.cinema-glass-control,
+.cinema-search-field {
+  border-color: color-mix(in srgb, var(--tone) 13%, transparent);
+  box-shadow: none;
 }
 
-.cinema-glass-control[aria-expanded='true'] svg,
-.cinema-search-field:focus-within button {
-  color: var(--accent-strong);
+.cinema-glass-control:hover,
+.cinema-glass-control[aria-expanded='true'] {
+  background: var(--surface);
 }
 
-.cinema-glass-control svg,
 .cinema-title-actions svg,
 .cinema-feature-action svg,
 .cinema-dock svg,
 .cinema-tab svg {
-  transition: transform 170ms ease-out;
+  transition: transform 120ms ease-out;
 }
 
-:where(.cinema-glass-control, .cinema-title-actions button, .cinema-feature-action, .cinema-dock a, .cinema-tab):active svg {
-  transform: scale(0.84);
+:where(.cinema-title-actions button, .cinema-feature-action, .cinema-dock a, .cinema-tab):active svg {
+  transform: scale(0.96);
 }
 
 .cinema-search-panel {
@@ -95,9 +95,8 @@ html {
 
 .cinema-utility-panel {
   z-index: 60;
-  border-radius: 1.65rem;
-  transform-origin: top right;
-  animation: cinema-utility-enter 220ms cubic-bezier(.2, .8, .25, 1) both;
+  border-radius: 1.25rem;
+  animation: cinema-utility-enter 150ms ease-out both;
 }
 
 .cinema-menu-panel {
@@ -108,12 +107,19 @@ html {
 
 .cinema-search-surface,
 .cinema-menu-panel {
-  border: 1px solid var(--cinema-edge);
-  box-shadow: 0 12px 35px rgb(0 0 0 / 27%);
+  border: 1px solid color-mix(in srgb, var(--tone) 14%, transparent);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
 }
 
+.cinema-search-surface[data-glass-ready]::after,
 .cinema-menu-panel[data-glass-ready]::after {
-  background: color-mix(in srgb, var(--canvas) 80%, transparent);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--canvas) 72%, transparent);
+  pointer-events: none;
+  content: '';
 }
 
 .cinema-menu-heading {
@@ -131,34 +137,29 @@ html {
     inset: calc(100% + var(--cinema-popover-gap)) max(1rem, env(safe-area-inset-right)) auto max(1rem, env(safe-area-inset-left));
     isolation: isolate;
     width: auto;
-    max-width: 38rem;
+    max-width: 33rem;
     margin-left: auto;
-    padding: 0.5rem;
-    transform-origin: top right;
-    animation: cinema-utility-enter 220ms cubic-bezier(.2, .8, .25, 1) both;
+    padding: 0.25rem;
+    animation: cinema-utility-enter 150ms ease-out both;
   }
 
   .cinema-search-surface {
     position: absolute;
     z-index: -1;
     inset: 0;
-    border-radius: 1.65rem;
+    border-radius: 1.25rem;
     background: color-mix(in srgb, var(--canvas) 90%, var(--surface));
     pointer-events: none;
   }
 
-  .cinema-search-surface[data-glass-ready]::after {
-    position: absolute;
-    z-index: -1;
-    inset: 3px;
-    border-radius: inherit;
-    background: color-mix(in srgb, var(--canvas) 65%, transparent);
-    content: '';
+  .cinema-search-panel .cinema-search-field {
+    border: 0;
+    background: transparent;
   }
 
-  .cinema-search-panel .cinema-search-field {
-    border-color: color-mix(in srgb, var(--accent) 52%, var(--cinema-edge));
-    background: color-mix(in srgb, var(--canvas) 79%, transparent);
+  .cinema-search-panel:focus-within .cinema-search-surface {
+    outline: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: -1px;
   }
 
   .cinema-search-panel .cinema-search-field + p {
@@ -198,8 +199,7 @@ html {
   left: 0;
   border: 1px solid var(--cinema-edge);
   border-radius: 999px;
-  background: linear-gradient(150deg, var(--cinema-glint), color-mix(in srgb, var(--accent) 15%, transparent) 85%);
-  box-shadow: inset 0 1px var(--cinema-glint);
+  background: var(--cinema-selection);
   pointer-events: none;
 }
 
@@ -207,7 +207,7 @@ html {
   width: calc((100% - 0.6rem) / 4);
   opacity: var(--dock-opacity);
   transform: translateX(calc(var(--dock-lane) * (100% + 0.2rem)));
-  transition: transform 320ms cubic-bezier(.2, .85, .28, 1.15), opacity 140ms ease-out;
+  transition: transform 180ms ease-out, opacity 100ms ease-out;
   content: '';
 }
 
@@ -245,24 +245,19 @@ html {
   background: color-mix(in srgb, var(--canvas) 72%, var(--surface));
   color: var(--ink);
   font-size: 0.8125rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .cinema-fact-rating {
-  background: color-mix(in srgb, var(--canvas) 83%, var(--warning));
+  background: color-mix(in srgb, var(--canvas) 92%, var(--warning));
 }
 
-.cinema-fact-genres,
+.cinema-fact-genres {
+  background: color-mix(in srgb, var(--canvas) 93%, var(--accent));
+}
+
 .cinema-feature-action {
-  background: color-mix(in srgb, var(--canvas) 78%, var(--accent));
-}
-
-.cinema-fact[data-glass-ready] {
-  text-shadow: var(--cinema-text-shadow);
-}
-
-.cinema-feature-action[data-glass-ready] {
-  touch-action: pan-y pinch-zoom;
+  background: color-mix(in srgb, var(--surface) 90%, var(--accent));
 }
 
 .cinema-title-actions {
@@ -276,9 +271,9 @@ html {
   color: var(--ink);
 }
 
-.cinema-title-actions[data-glass-ready] button[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--accent) 64%, transparent);
-  background: color-mix(in srgb, var(--canvas) 57%, var(--accent) 28%);
+.cinema-title-actions button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--tone) 28%, transparent);
+  background: var(--cinema-selection);
 }
 
 .cinema-watch-availability {
@@ -302,7 +297,7 @@ html {
 .cinema-tab-pill {
   width: var(--tab-width, 0);
   transform: translateX(var(--tab-left, 0));
-  transition: transform 300ms cubic-bezier(.2, .85, .28, 1.12), width 240ms ease-out;
+  transition: transform 180ms ease-out, width 160ms ease-out;
 }
 
 .cinema-tab {
@@ -324,7 +319,7 @@ html {
 
 .cinema-page-intro {
   border-bottom: 1px solid color-mix(in srgb, var(--tone) 12%, transparent);
-  background: radial-gradient(ellipse at 16% 0, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%);
+  background: radial-gradient(ellipse at 16% 0, color-mix(in srgb, var(--accent) 5%, transparent), transparent 65%);
 }
 
 .cinema-filter-bar {
@@ -444,7 +439,7 @@ html {
   }
 
   .cinema-detail #detail-title {
-    text-shadow: 0 2px 16px var(--canvas);
+    text-shadow: 0 2px 8px var(--canvas);
   }
 
   .cinema-title-actions {
@@ -478,7 +473,9 @@ html {
   .cinema-dock > ul::before,
   .cinema-tab-pill,
   .cinema-header svg,
-  .cinema-title-actions svg {
+  .cinema-title-actions svg,
+  .cinema-feature-action svg,
+  .cinema-tab svg {
     transition: none;
   }
 }

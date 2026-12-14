@@ -65,7 +65,7 @@ export function LibraryActions({ item, mediaType, locale }: LibraryActionProps) 
       aria-label={locale === 'ko' ? '나의 콘텐츠 상태' : 'My title status'}
       data-glass-host=""
     >
-      <CinemaGlass backdrop=".cinema-detail" pulse={current ?? null} />
+      <CinemaGlass backdrop=".cinema-detail" />
       {(['watchlist', 'watched', 'hidden'] as const).map((status) => {
         const selected = current === status
         const Icon = statusIcons[status]

@@ -168,7 +168,7 @@ export function DetailView({
               crossOrigin="anonymous"
               quality={85}
               sizes="100vw"
-              className="object-cover object-center opacity-55"
+              className="object-cover object-center opacity-35"
             />
           </picture>
           <div className="detail-backdrop-fade absolute inset-0" />

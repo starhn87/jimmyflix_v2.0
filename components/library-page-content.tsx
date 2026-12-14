@@ -53,7 +53,7 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
             data-glass-host=""
             className="cinema-feature-action inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold outline-none focus-visible:ring-3 focus-visible:ring-accent/50"
           >
-            <CinemaGlass pull />
+            <CinemaGlass />
             <SlidersIcon className="size-4" />
             {copy.discoverAction}
           </Link>
@@ -63,7 +63,7 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
       <section className="mx-auto mt-10 max-w-[1600px] px-4 sm:px-6 lg:px-10" aria-labelledby="library-list-title">
         <h2 id="library-list-title" className="sr-only">{copy.pageDescription}</h2>
         <div role="tablist" aria-label={copy.pageTitle} className="cinema-filter-bar flex w-fit max-w-full flex-wrap gap-1" data-glass-host="">
-          <CinemaGlass pulse={status} />
+          <CinemaGlass />
           {libraryStatuses.map((value, index) => {
             const count = entries.filter((entry) => entry.status === value).length
             return (
@@ -93,7 +93,7 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
                 }}
                 className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-accent ${
                   status === value
-                    ? 'border-accent/55 bg-accent/18 text-ink shadow-panel'
+                    ? 'border-tone/20 bg-tone/10 text-ink'
                     : 'border-tone/10 bg-tone/4 text-subtle hover:border-accent/25 hover:bg-tone/8 hover:text-ink'
                 }`}
               >

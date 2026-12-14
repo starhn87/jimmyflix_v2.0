@@ -89,7 +89,7 @@ export function DetailTabs({
   return (
     <div>
       <div className="cinema-tab-surface relative rounded-full" data-glass-host="">
-        <CinemaGlass backdrop=".cinema-detail" pulse={selected.id} />
+        <CinemaGlass backdrop=".cinema-detail" />
         <div
           ref={scroller}
           className="no-scrollbar overflow-x-auto rounded-full p-1"

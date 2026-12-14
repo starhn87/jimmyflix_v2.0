@@ -110,7 +110,7 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
           className="cinema-dock order-2 min-w-0"
           data-glass-host=""
         >
-          <CinemaGlass pulse={selectedTab < 0 ? null : String(selectedTab)} />
+          <CinemaGlass />
           <ul
             style={{ '--dock-current': Math.max(0, activeTab), '--dock-pill-opacity': Number(activeTab >= 0) } as CSSProperties}
             onPointerUp={() => setPressedTab(null)}

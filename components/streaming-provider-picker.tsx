@@ -62,9 +62,9 @@ export function StreamingProviderPicker({
 
   return (
     <nav aria-label={label} aria-busy={pending} data-selected={selectedProviderId} className="cinema-filter-bar" data-glass-host="">
-      <CinemaGlass pulse={String(selectedProviderId)} />
+      <CinemaGlass />
       <ul ref={listRef} className={`streaming-provider-tabs relative isolate no-scrollbar scroll-px-4 overflow-x-auto rounded-full sm:scroll-px-0 ${STREAMING_PROVIDER_LIST_CLASS_NAME}`}>
-        <li ref={indicatorRef} aria-hidden="true" className="streaming-provider-indicator pointer-events-none absolute top-0 left-0 rounded-full border border-accent/55 bg-accent/18 shadow-panel" />
+        <li ref={indicatorRef} aria-hidden="true" className="streaming-provider-indicator pointer-events-none absolute top-0 left-0 rounded-full border border-tone/20 bg-tone/10" />
         {providers.map((provider) => {
           const active = provider.provider_id === selectedProviderId
           const href = `${pathname}?provider=${provider.provider_id}#${sectionId}`
