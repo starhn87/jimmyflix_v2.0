@@ -9,6 +9,7 @@ import {
   RelatedTitlesDataSection,
   TvSeasonsDataPanel,
   TrailerDataPanel,
+  WatchProvidersDataSection,
 } from '@/components/detail-data-panels'
 import { DetailView } from '@/components/detail-view'
 import { DetailPanelSkeleton, MediaSectionSkeleton, PeopleSectionSkeleton } from '@/components/loading-skeletons'
@@ -77,6 +78,9 @@ export async function MediaDetailPage({ params, mediaType }: MediaDetailPageProp
       detail={detail}
       mediaType={mediaType}
       locale={locale}
+      watchProvidersPanel={mediaType === 'movie'
+        ? <WatchProvidersDataSection request={providersRequest} locale={locale} showEmpty />
+        : undefined}
       trailerPanel={(
         <Suspense fallback={<div role="status" aria-label={dictionary.detail.trailer} className="mt-7 aspect-video w-full animate-pulse rounded-2xl bg-tone/7 motion-reduce:animate-none" />}>
           <TrailerDataPanel detail={detail} mediaType={mediaType} locale={locale} />
@@ -92,6 +96,7 @@ export async function MediaDetailPage({ params, mediaType }: MediaDetailPageProp
           detail={detail}
           creditsRequest={creditsRequest}
           providersRequest={providersRequest}
+          showProviders={mediaType !== 'movie'}
           locale={locale}
         />
       )}

@@ -21,6 +21,23 @@ export function FilmIcon(props: IconProps) {
   )
 }
 
+export function TvIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <rect x="3" y="5" width="18" height="12" rx="2" />
+      <path d="M8 21h8m-4-4v4" />
+    </svg>
+  )
+}
+
+export function TrendIcon(props: IconProps) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="m3 17 6-6 4 4 7-8m-5 0h5v5" />
+    </svg>
+  )
+}
+
 export function SunIcon(props: IconProps) {
   return (
     <svg {...baseProps} {...props}>

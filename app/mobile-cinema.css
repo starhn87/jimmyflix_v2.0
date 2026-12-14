@@ -1,0 +1,191 @@
+@media (max-width: 639px) {
+  html:has(.cinema-header) {
+    scroll-padding-top: 4rem;
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  body:has(.cinema-header) {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  .cinema-header {
+    background: var(--canvas);
+    backdrop-filter: none;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .cinema-header > div {
+    min-height: 3.5rem;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .cinema-header button[aria-controls='header-search-panel'] {
+    grid-column: 2;
+  }
+
+  .cinema-header .cinema-wordmark {
+    display: inline;
+    font-family: var(--font-geist), system-ui, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 750;
+    letter-spacing: -0.05em;
+  }
+
+  .cinema-header .cinema-dock {
+    position: fixed;
+    inset: auto max(0.75rem, env(safe-area-inset-right)) calc(0.5rem + env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+    isolation: isolate;
+    padding: 0.25rem;
+    border-radius: 1.65rem;
+  }
+
+  .cinema-dock,
+  .cinema-title-actions {
+    border: 1px solid color-mix(in srgb, var(--tone) 19%, transparent);
+    background: color-mix(in srgb, var(--canvas) 88%, transparent);
+    box-shadow: 0 4px 24px rgb(0 0 0 / 28%);
+  }
+
+  /* A scrim behind labels keeps contrast predictable as the artwork changes. */
+  .cinema-dock::after,
+  .cinema-title-actions::after {
+    position: absolute;
+    z-index: -1;
+    inset: 2px;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--canvas) 66%, transparent);
+    pointer-events: none;
+    content: '';
+  }
+
+  .cinema-dock > ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+
+  .cinema-dock a {
+    min-height: 3.25rem;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.125rem;
+    border-radius: 1.35rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 650;
+  }
+
+  .cinema-dock a[aria-current] {
+    background: color-mix(in srgb, var(--tone) 13%, transparent);
+    color: var(--ink);
+  }
+
+  .cinema-dock .cinema-nav-icon {
+    display: block;
+  }
+
+  .cinema-dock .cinema-nav-underline {
+    display: none;
+  }
+
+  .cinema-home .catalog-feature {
+    min-height: clamp(24rem, 59svh, 31rem);
+  }
+
+  .cinema-home .catalog-feature-content {
+    min-height: inherit;
+    padding: 5.5rem 1.125rem 1.375rem;
+  }
+
+  .cinema-home .hero-vignette {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--canvas) 45%, transparent), transparent);
+  }
+
+  .cinema-home .hero-bottom-fade {
+    background: linear-gradient(to top, var(--canvas) 4%, color-mix(in srgb, var(--canvas) 89%, transparent) 33%, transparent 85%);
+  }
+
+  .cinema-home #featured-title {
+    margin-top: 0.5rem;
+    font-size: clamp(1.875rem, 8vw, 2.5rem);
+    line-height: 1.12;
+  }
+
+  .cinema-home #featured-title + div {
+    margin-top: 0.75rem;
+  }
+
+  .cinema-home #featured-title ~ p {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .cinema-home #featured-title ~ a {
+    margin-top: 1rem;
+  }
+
+  .cinema-home .catalog-rails {
+    margin-top: 0.75rem;
+  }
+
+  .cinema-detail .cinema-detail-poster {
+    height: clamp(15rem, 37svh, 21rem);
+    aspect-ratio: auto;
+  }
+
+  .cinema-detail .cinema-detail-poster img {
+    object-position: 50% 25%;
+  }
+
+  .cinema-detail .cinema-detail-poster::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--canvas), transparent 52%);
+    content: '';
+  }
+
+  .cinema-detail .cinema-detail-title {
+    position: relative;
+    margin-top: -2.75rem;
+    padding-top: 0;
+  }
+
+  .cinema-detail #detail-title {
+    text-wrap: balance;
+    text-shadow: 0 2px 16px var(--canvas);
+  }
+
+  .cinema-title-actions {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 1rem;
+    padding: 0.25rem;
+    border-radius: 1.5rem;
+  }
+
+  .cinema-title-actions > div {
+    margin-top: 0;
+    gap: 0.25rem;
+  }
+
+  .cinema-title-actions button {
+    gap: 0.375rem;
+    padding-inline: 0.65rem;
+    color: var(--ink);
+  }
+
+  .cinema-watch-availability {
+    border-block: 1px solid color-mix(in srgb, var(--tone) 13%, transparent);
+    padding-block: 0.875rem;
+  }
+}
+
+@media (max-width: 639px) and (prefers-reduced-transparency: reduce) {
+  .cinema-dock,
+  .cinema-title-actions {
+    background: var(--canvas);
+  }
+}

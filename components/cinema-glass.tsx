@@ -1,0 +1,62 @@
+'use client'
+
+import dynamic from 'next/dynamic'
+import { usePathname } from 'next/navigation'
+import { useEffect, useSyncExternalStore } from 'react'
+
+const GlassLayer = dynamic(() => import('@/vendor/liquid-glass/glass-layer'), { ssr: false })
+const mobileGlass = '(max-width: 639px) and (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference)'
+const getServerSnapshot = () => false
+const previewKey = 'jimmyflix-glass-preview'
+
+function requestedMaterial() {
+  return new URLSearchParams(window.location.search).get('glass')
+}
+
+function subscribe(onChange: () => void) {
+  const media = window.matchMedia(mobileGlass)
+  media.addEventListener('change', onChange)
+  window.addEventListener('popstate', onChange)
+  return () => {
+    media.removeEventListener('change', onChange)
+    window.removeEventListener('popstate', onChange)
+  }
+}
+
+function shouldRenderGlass() {
+  if (!window.matchMedia(mobileGlass).matches) return false
+  const requested = requestedMaterial()
+  if (requested === 'liquid' || requested === 'css') return requested === 'liquid'
+  try {
+    return window.sessionStorage.getItem(previewKey) === 'liquid'
+  } catch {
+    return false
+  }
+}
+
+export function CinemaGlass({ backdrop }: { backdrop?: string }) {
+  const enabled = useSyncExternalStore(subscribe, shouldRenderGlass, getServerSnapshot)
+  const pathname = usePathname()
+
+  useEffect(() => {
+    const material = requestedMaterial()
+    if (material !== 'liquid' && material !== 'css') return
+    try {
+      window.sessionStorage.setItem(previewKey, material)
+    } catch {
+      // The explicit preview URL still works when storage is unavailable.
+    }
+  }, [pathname])
+
+  return enabled ? (
+    <GlassLayer
+      backdrop={backdrop}
+      blur={13}
+      tint={0.5}
+      except="img:not([crossorigin]), video, iframe"
+      pull={false}
+      swell={false}
+      optics={{ saturation: 0.85, refraction: 1.35, mirror: 0.5, cursorLight: false }}
+    />
+  ) : null
+}

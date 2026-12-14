@@ -3,6 +3,7 @@ import { DETAIL_LAYOUT, DETAIL_TITLE_HEADER, DETAIL_TITLE } from '@/components/d
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { DetailTabs, type DetailTab } from '@/components/detail-tabs'
+import { CinemaGlass } from '@/components/cinema-glass'
 import { GalleryPanel } from '@/components/detail/gallery-panel'
 import { StarIcon } from '@/components/icons'
 import { RecentMediaTracker } from '@/components/recently-viewed'
@@ -30,6 +31,7 @@ interface DetailViewProps {
   mediaType: MediaType
   creditsPanel: ReactNode
   productionPanel: ReactNode
+  watchProvidersPanel?: ReactNode
   collectionPanel?: ReactNode
   seasonsPanel?: ReactNode
   relatedSection?: ReactNode
@@ -42,12 +44,14 @@ export function DetailView({
   mediaType,
   creditsPanel,
   productionPanel,
+  watchProvidersPanel,
   collectionPanel,
   seasonsPanel,
   relatedSection,
   locale,
 }: DetailViewProps) {
   const dictionary = getDictionary(locale)
+  const cinema = mediaType === 'movie'
   const title = getMediaTitle(detail, locale)
   const rating = formatRating(detail.vote_average, locale)
   const duration = detail.runtime || detail.episode_run_time?.find((time) => time > 0)
@@ -96,7 +100,7 @@ export function DetailView({
   }
 
   return (
-    <main aria-labelledby="detail-title" className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas">
+    <main aria-labelledby="detail-title" className={`relative isolate min-h-[calc(100vh-4rem)] overflow-hidden bg-canvas ${cinema ? 'cinema-detail' : ''}`}>
       <JsonLd data={getMediaJsonLd(detail, mediaType, locale)} />
       <JsonLd data={getBreadcrumbJsonLd([
         { name: 'Jimmyflix', href: getLocalePath(locale) },
@@ -139,7 +143,7 @@ export function DetailView({
       ) : null}
 
       <div className={DETAIL_LAYOUT}>
-        <div className="relative -mx-4 aspect-2/3 w-[calc(100%+2rem)] overflow-hidden border-tone/10 bg-surface shadow-media sm:mx-0 sm:w-full sm:rounded-2xl sm:border-x sm:border-t lg:row-span-3">
+        <div className="cinema-detail-poster relative -mx-4 aspect-2/3 w-[calc(100%+2rem)] overflow-hidden border-tone/10 bg-surface shadow-media sm:mx-0 sm:w-full sm:rounded-2xl sm:border-x sm:border-t lg:row-span-3">
           <MediaImage
             src={getPosterUrl(detail.poster_path)}
             tmdbKind="poster"
@@ -147,13 +151,14 @@ export function DetailView({
             fill
             preload
             placeholder={imageSkeletonPlaceholder}
+            crossOrigin={cinema ? 'anonymous' : undefined}
             quality={85}
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 150px, (max-width: 1279px) 40vw, 480px"
             className="object-cover object-center"
           />
         </div>
 
-        <header className={DETAIL_TITLE_HEADER}>
+        <header className={`cinema-detail-title ${DETAIL_TITLE_HEADER}`}>
           <h1 id="detail-title" className={DETAIL_TITLE}>
             {title}
           </h1>
@@ -182,10 +187,18 @@ export function DetailView({
               </li>
             ) : null}
           </ul>
-          <LibraryActions item={toLibraryMediaItem(detail, mediaType)} mediaType={mediaType} locale={locale} />
+          {cinema ? (
+            <div className="cinema-title-actions" data-glass-host="">
+              <CinemaGlass backdrop=".cinema-detail" />
+              <LibraryActions item={toLibraryMediaItem(detail, mediaType)} mediaType={mediaType} locale={locale} />
+            </div>
+          ) : (
+            <LibraryActions item={toLibraryMediaItem(detail, mediaType)} mediaType={mediaType} locale={locale} />
+          )}
         </header>
 
         <div className="mt-6 min-w-0 sm:col-span-2 sm:mt-0 lg:col-span-1 lg:col-start-2">
+          {watchProvidersPanel ? <div className="cinema-watch-availability mb-6">{watchProvidersPanel}</div> : null}
           <p className="max-w-[76ch] text-[0.95rem] leading-7 text-muted lg:text-base lg:leading-8">
             {detail.overview || dictionary.detail.noOverview}
           </p>

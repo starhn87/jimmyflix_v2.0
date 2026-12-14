@@ -51,7 +51,7 @@ export function CatalogPage({ locale, mediaType, requestedProviderId, region }: 
   const basePath = mediaType === 'movie' ? '/' : '/tv'
 
   return (
-    <main>
+    <main className={mediaType === 'movie' ? 'cinema-home' : undefined}>
       <Suspense key={`${mediaType}:${region}:hero`} fallback={<HeroSkeleton label={catalog.loadingFeatured} />}>
         <CatalogHero
           featuredRequest={featuredRequest}
@@ -63,7 +63,7 @@ export function CatalogPage({ locale, mediaType, requestedProviderId, region }: 
           locale={locale}
         />
       </Suspense>
-      <div className={CATALOG_RAIL_STACK_CLASS_NAME}>
+      <div className={`catalog-rails ${CATALOG_RAIL_STACK_CLASS_NAME}`}>
         <Suspense
           key={`${mediaType}:${region}:${leadSection.id}`}
           fallback={<MediaSectionSkeleton label={getSectionLoadingLabel(leadSection.title, locale)} />}

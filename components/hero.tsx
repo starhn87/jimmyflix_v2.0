@@ -25,7 +25,7 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
   const backdrop = getImageUrl(item.backdrop_path, 'original')
 
   return (
-    <section aria-labelledby="featured-title" className="relative isolate min-h-[520px] overflow-hidden sm:min-h-[600px] lg:min-h-[680px]">
+    <section aria-labelledby="featured-title" className="catalog-feature relative isolate min-h-[520px] overflow-hidden sm:min-h-[600px] lg:min-h-[680px]">
       {backdrop ? (
         <div className="absolute inset-0 -z-30">
           <MediaImage
@@ -39,12 +39,13 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
             quality={85}
             sizes="100vw"
             className="object-cover object-top"
+            crossOrigin={mediaType === 'movie' ? 'anonymous' : undefined}
           />
         </div>
       ) : null}
       <div className="absolute inset-0 -z-20 hero-vignette" />
       <div className="hero-bottom-fade absolute inset-0 -z-10" />
-      <div className="mx-auto flex min-h-[520px] max-w-[1600px] items-end px-4 pb-20 sm:min-h-[600px] sm:px-6 sm:pb-24 lg:min-h-[680px] lg:px-10 lg:pb-28">
+      <div className="catalog-feature-content mx-auto flex min-h-[520px] max-w-[1600px] items-end px-4 pb-20 sm:min-h-[600px] sm:px-6 sm:pb-24 lg:min-h-[680px] lg:px-10 lg:pb-28">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.24em] text-accent uppercase sm:text-sm">
             {eyebrow}

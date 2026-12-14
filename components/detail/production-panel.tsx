@@ -95,7 +95,11 @@ function ProviderGroup({
   )
 }
 
-export function WatchProvidersPanel({ providers, locale }: { providers?: WatchProviderRegion | null; locale: Locale }) {
+export function WatchProvidersPanel({ providers, locale, showEmpty }: {
+  providers?: WatchProviderRegion | null
+  locale: Locale
+  showEmpty?: boolean
+}) {
   const dictionary = getDictionary(locale)
   const groups = providers ? [
     {
@@ -106,7 +110,16 @@ export function WatchProvidersPanel({ providers, locale }: { providers?: WatchPr
     { title: dictionary.detail.buy, providers: providers.buy || [] },
   ].filter((group) => group.providers.length > 0) : []
 
-  if (!providers || !groups.length) return null
+  if (!providers || !groups.length) {
+    return showEmpty ? (
+      <section aria-labelledby="watch-providers-title">
+        <h2 id="watch-providers-title" className={panelHeading}>{dictionary.detail.streamingAvailability}</h2>
+        <p className="mt-2 text-sm text-subtle">
+          {locale === 'ko' ? '선택한 지역의 시청처 정보가 없습니다.' : 'No viewing options are listed for this region.'}
+        </p>
+      </section>
+    ) : null
+  }
   return (
     <section aria-labelledby="watch-providers-title">
       <h2 id="watch-providers-title" className={panelHeading}>{dictionary.detail.streamingAvailability}</h2>

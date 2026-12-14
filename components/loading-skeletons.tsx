@@ -47,10 +47,10 @@ function MediaRailSkeletonVisual({ withToolbar = false, itemCount = 40, title, d
 
 function HeroSkeletonVisual() {
   return (
-    <section aria-hidden="true" className="relative min-h-[520px] overflow-hidden sm:min-h-[600px] lg:min-h-[680px]">
+    <section aria-hidden="true" className="catalog-feature relative min-h-[520px] overflow-hidden sm:min-h-[600px] lg:min-h-[680px]">
       <div className="absolute inset-0 hero-vignette" />
       <div className="absolute inset-0 bg-gradient-to-t from-canvas via-surface/65 to-surface/30" />
-      <div className="relative mx-auto flex min-h-[520px] max-w-[1600px] items-end px-4 pb-20 sm:min-h-[600px] sm:px-6 sm:pb-24 lg:min-h-[680px] lg:px-10 lg:pb-28">
+      <div className="catalog-feature-content relative mx-auto flex min-h-[520px] max-w-[1600px] items-end px-4 pb-20 sm:min-h-[600px] sm:px-6 sm:pb-24 lg:min-h-[680px] lg:px-10 lg:pb-28">
         <div className="w-full max-w-2xl">
           <Bone className="h-3 w-32 rounded-full" />
           <Bone className="mt-5 h-11 w-4/5 max-w-xl rounded-xl sm:h-16" />

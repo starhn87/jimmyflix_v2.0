@@ -69,7 +69,7 @@ export function LibraryActions({ item, mediaType, locale }: LibraryActionProps) 
             aria-pressed={selected}
             aria-label={selected ? copy.clearStatus(title, labels[status]) : copy.setStatus(title, labels[status])}
             onClick={() => setLibraryStatus(stored, selected ? null : status)}
-            className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/50 ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/50 ${
               selected
                 ? 'border-accent/60 bg-accent/18 text-ink shadow-panel'
                 : 'border-tone/12 bg-tone/4 text-subtle hover:border-accent/30 hover:bg-tone/8 hover:text-ink'
