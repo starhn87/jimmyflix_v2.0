@@ -1252,6 +1252,7 @@ export function GlassLayer({
       dirty()
     }
     const target: HTMLElement = (trigger ? host.closest<HTMLElement>(trigger) : null) ?? host
+    hovered = swell && !isDisabled() && target.matches(':hover') && window.matchMedia('(any-hover: hover)').matches
     if (target !== host) view.pressArea = target
     target.addEventListener('pointerdown', onDown)
     target.addEventListener('pointerup', onUp)

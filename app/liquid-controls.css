@@ -232,9 +232,14 @@
 }
 
 .liquid-provider:active,
-.liquid-hero-action:active,
+.liquid-hero-action:not([data-glass-ready]):active,
 .liquid-keyword:active {
   transform: scale(0.97);
+}
+
+.media-card-glass {
+  --glass-tint: var(--control-glass-tone);
+  mask-image: radial-gradient(ellipse, transparent 46%, #000 88%);
 }
 
 @media (width < 64rem) {

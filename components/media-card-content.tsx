@@ -2,7 +2,9 @@
 
 import { MediaImage } from '@/components/media-image'
 import Link from 'next/link'
+import { useState } from 'react'
 import { StarIcon } from '@/components/icons'
+import { LiquidGlass } from '@/components/liquid-glass'
 import {
   formatRating,
   getMediaHref,
@@ -17,6 +19,7 @@ import type { LibraryMediaItem } from '@/lib/library'
 import type { Locale } from '@/lib/i18n'
 import { LibraryQuickAction } from '@/components/library-actions'
 import { MEDIA_RAIL_IMAGE_SIZES } from '@/components/media-rail-styles'
+import { useGlassNavigation } from '@/components/use-glass-navigation'
 
 const englishOrdinalRules = new Intl.PluralRules('en', { type: 'ordinal' })
 const ordinalSuffixes: Record<string, string> = { one: 'st', two: 'nd', few: 'rd' }
@@ -33,6 +36,9 @@ export interface MediaCardContentProps {
 export function MediaCardContent({ item, mediaType, highPriority = false, locale, rank, imageSizes = MEDIA_RAIL_IMAGE_SIZES }: MediaCardContentProps) {
   const title = getMediaTitle(item, locale)
   const type = getMediaType(item, mediaType)
+  const href = getMediaHref(item, type, locale)
+  const { glassRef, onNavigate, pressing, pulse } = useGlassNavigation<HTMLSpanElement>(href)
+  const [hovered, setHovered] = useState(false)
   const year = getMediaYear(item, locale)
   const rating = formatRating(item.vote_average, locale)
   const typeLabel = type === 'movie'
@@ -42,12 +48,15 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
   return (
     <article className="media-card-shell group/library relative min-w-0">
       <Link
-        href={getMediaHref(item, type, locale)}
+        href={href}
         prefetch={false}
+        onNavigate={onNavigate}
+        onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true) }}
+        onPointerLeave={() => setHovered(false)}
         aria-label={[rank ? (locale === 'ko' ? `${rank}위` : `Rank ${rank}`) : null, title, typeLabel, year, rating?.label].filter(Boolean).join(', ')}
-        className="media-card group block min-w-0 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-accent/60 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
+        className="media-card group block min-w-0 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-tone/60 focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
       >
-        <div className="media-card-poster relative aspect-2/3 overflow-hidden rounded-xl border border-tone/8 bg-surface shadow-media">
+        <div className="media-card-poster relative isolate aspect-2/3 overflow-hidden rounded-xl border border-tone/8 bg-surface shadow-media">
           <MediaImage
             src={getPosterUrl(item.poster_path)}
             tmdbKind="poster"
@@ -55,13 +64,19 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
             fill
             loading={highPriority ? 'eager' : 'lazy'}
             fetchPriority={highPriority ? 'high' : undefined}
+            crossOrigin="anonymous"
             placeholder={imageSkeletonPlaceholder}
             quality={85}
             sizes={imageSizes}
             className="object-cover object-center"
           />
+          <span ref={glassRef} aria-hidden="true" data-glass-host="" className="media-card-glass pointer-events-none absolute inset-1 z-10 rounded-[inherit]">
+            {hovered || pressing ? (
+              <LiquidGlass backdrop=".media-card-poster" trigger=".media-card" tint={0.13} blur={1} swell pulse={pulse} />
+            ) : null}
+          </span>
           {rank ? (
-            <span aria-hidden="true" className={`absolute top-2 left-2 inline-flex h-6 min-w-8 items-center justify-center gap-0.5 rounded-md border px-1.5 text-xs leading-none font-semibold tabular-nums ${
+            <span aria-hidden="true" data-glass-skip="" className={`absolute top-2 left-2 z-20 inline-flex h-6 min-w-8 items-center justify-center gap-0.5 rounded-md border px-1.5 text-xs leading-none font-semibold tabular-nums ${
               rank <= 3
                 ? 'border-violet-400 bg-violet-600 text-white shadow-sm shadow-black/25'
                 : 'border-white/15 bg-black/75 text-white/90 backdrop-blur-sm'
@@ -77,7 +92,8 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
               <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 to-transparent" />
               <span
                 aria-label={rating.label}
-                className="absolute right-2 bottom-2 inline-flex min-h-7 items-center gap-1 rounded-full border border-tone/15 bg-black/80 px-2 text-xs font-semibold text-white shadow-lg backdrop-blur-sm"
+                data-glass-skip=""
+                className="absolute right-2 bottom-2 z-20 inline-flex min-h-7 items-center gap-1 rounded-full border border-tone/15 bg-black/80 px-2 text-xs font-semibold text-white shadow-lg backdrop-blur-sm"
               >
                 <StarIcon className="size-3 text-amber-300" />
                 {rating.value}
@@ -86,7 +102,7 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
           ) : null}
         </div>
         <div className="mt-3 min-h-15">
-          <h3 className="line-clamp-2 text-[0.92rem] leading-[1.35] font-semibold text-ink transition-colors group-hover:text-accent-strong">
+          <h3 className="line-clamp-2 text-[0.92rem] leading-[1.35] font-semibold text-ink">
             {title}
           </h3>
           <p className="mt-1 truncate text-xs text-faint">{year}</p>

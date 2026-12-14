@@ -1,7 +1,6 @@
 import { MediaImage } from '@/components/media-image'
-import { LiquidGlass } from '@/components/liquid-glass'
-import Link from 'next/link'
-import { PlayIcon, StarIcon } from '@/components/icons'
+import { HeroDetailLink } from '@/components/hero-detail-link'
+import { StarIcon } from '@/components/icons'
 import {
   formatRating,
   getImageUrl,
@@ -70,16 +69,10 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
               {item.overview}
             </p>
           ) : null}
-          <Link
+          <HeroDetailLink
             href={getMediaHref(item, mediaType, locale)}
-            prefetch={false}
-            data-glass-host=""
-            className="liquid-hero-action liquid-control relative mt-7 inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-bold text-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60"
-          >
-            <LiquidGlass backdrop="#featured-title-section" />
-            <PlayIcon className="size-4" />
-            {locale === 'ko' ? '상세 보기' : 'View details'}
-          </Link>
+            label={locale === 'ko' ? '상세 보기' : 'View details'}
+          />
         </div>
       </div>
     </section>
