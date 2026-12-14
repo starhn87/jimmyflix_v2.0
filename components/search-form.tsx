@@ -11,9 +11,10 @@ interface SearchFormProps {
   messages: HeaderMessages
   initialQuery?: string
   inputRef: RefObject<HTMLInputElement | null>
+  onSearch?: () => void
 }
 
-export function SearchForm({ locale, messages, initialQuery = '', inputRef }: SearchFormProps) {
+export function SearchForm({ locale, messages, initialQuery = '', inputRef, onSearch }: SearchFormProps) {
   const [error, setError] = useState('')
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -29,6 +30,7 @@ export function SearchForm({ locale, messages, initialQuery = '', inputRef }: Se
 
     if (input) input.value = query
     setError('')
+    onSearch?.()
   }
 
   return (

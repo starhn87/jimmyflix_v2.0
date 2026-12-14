@@ -1,5 +1,6 @@
 :root {
   --cinema-toolbar-height: 4rem;
+  --cinema-popover-gap: 0.5rem;
   --cinema-edge: color-mix(in srgb, var(--tone) 22%, transparent);
   --cinema-fill: color-mix(in srgb, var(--canvas) 78%, var(--surface));
   --cinema-glint: color-mix(in srgb, var(--tone) 29%, transparent);
@@ -19,6 +20,27 @@ html {
 .cinema-header-content {
   min-height: var(--cinema-toolbar-height);
   grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+.cinema-header[data-open-panel]::after {
+  position: fixed;
+  z-index: -1;
+  inset: calc(var(--cinema-toolbar-height) + env(safe-area-inset-top)) 0 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 32%), rgb(0 0 0 / 7%) 55%, transparent);
+  pointer-events: none;
+  animation: cinema-utility-fade 160ms ease-out both;
+  content: '';
+}
+
+@keyframes cinema-utility-fade {
+  from { opacity: 0; }
+}
+
+@keyframes cinema-utility-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem) scale(0.97);
+  }
 }
 
 .cinema-wordmark {
@@ -66,17 +88,84 @@ html {
   transform: scale(0.84);
 }
 
-.cinema-search-panel:focus-within {
-  z-index: 1;
+.cinema-search-panel {
+  position: relative;
+  min-width: 0;
+}
+
+.cinema-utility-panel {
+  z-index: 60;
+  border-radius: 1.65rem;
+  transform-origin: top right;
+  animation: cinema-utility-enter 220ms cubic-bezier(.2, .8, .25, 1) both;
 }
 
 .cinema-menu-panel {
   position: absolute;
-  background: var(--canvas);
+  top: calc(50% + var(--cinema-toolbar-height) / 2 + var(--cinema-popover-gap));
+  background: color-mix(in srgb, var(--canvas) 91%, var(--surface));
+}
+
+.cinema-search-surface,
+.cinema-menu-panel {
+  border: 1px solid var(--cinema-edge);
+  box-shadow: 0 12px 35px rgb(0 0 0 / 27%);
 }
 
 .cinema-menu-panel[data-glass-ready]::after {
-  background: color-mix(in srgb, var(--canvas) 84%, transparent);
+  background: color-mix(in srgb, var(--canvas) 80%, transparent);
+}
+
+.cinema-menu-heading {
+  border-bottom: 1px solid color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+.cinema-menu-row + .cinema-menu-row {
+  border-top: 1px solid color-mix(in srgb, var(--tone) 10%, transparent);
+}
+
+@media (width < 64rem) {
+  .cinema-search-panel {
+    position: absolute;
+    z-index: 60;
+    inset: calc(100% + var(--cinema-popover-gap)) max(1rem, env(safe-area-inset-right)) auto max(1rem, env(safe-area-inset-left));
+    isolation: isolate;
+    width: auto;
+    max-width: 38rem;
+    margin-left: auto;
+    padding: 0.5rem;
+    transform-origin: top right;
+    animation: cinema-utility-enter 220ms cubic-bezier(.2, .8, .25, 1) both;
+  }
+
+  .cinema-search-surface {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 1.65rem;
+    background: color-mix(in srgb, var(--canvas) 90%, var(--surface));
+    pointer-events: none;
+  }
+
+  .cinema-search-surface[data-glass-ready]::after {
+    position: absolute;
+    z-index: -1;
+    inset: 3px;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--canvas) 65%, transparent);
+    content: '';
+  }
+
+  .cinema-search-panel .cinema-search-field {
+    border-color: color-mix(in srgb, var(--accent) 52%, var(--cinema-edge));
+    background: color-mix(in srgb, var(--canvas) 79%, transparent);
+  }
+
+  .cinema-search-panel .cinema-search-field + p {
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--canvas) 86%, transparent);
+    padding-block: 0.5rem;
+  }
 }
 
 .cinema-dock {
@@ -380,6 +469,12 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cinema-header[data-open-panel]::after,
+  .cinema-search-panel,
+  .cinema-utility-panel {
+    animation: none;
+  }
+
   .cinema-dock > ul::before,
   .cinema-tab-pill,
   .cinema-header svg,
