@@ -35,6 +35,7 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
             fill
             preload
             fetchPriority="high"
+            crossOrigin="anonymous"
             placeholder={imageSkeletonPlaceholder}
             quality={85}
             sizes="100vw"

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { MenuIcon } from '@/components/icons'
+import { CloseIcon, SlidersIcon } from '@/components/icons'
 import { LiquidGlass } from '@/components/liquid-glass'
 import { LocaleSwitcher } from '@/components/locale-switcher'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -43,49 +43,42 @@ export function PreferencesMenu({
   }, [open])
 
   return (
-    <div ref={containerRef} className="relative">
-      <button
-        ref={buttonRef}
-        type="button"
-        aria-label={open ? messages.closeSettings : messages.settings}
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        aria-controls={panelId}
+    <div ref={containerRef} className="toolbar-settings" data-expanded={open ? '' : undefined}>
+      <div
+        className="toolbar-settings-glass liquid-control"
         data-glass-host=""
-        onClick={() => setOpen((current) => !current)}
-        className="toolbar-settings-button liquid-control grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <LiquidGlass />
-        <MenuIcon className="size-5" />
-      </button>
-
-      {open ? (
-        <div
-          id={panelId}
-          role="dialog"
-          aria-label={messages.settings}
-          data-glass-host=""
-          className="toolbar-settings-menu liquid-control absolute top-[calc(100%+0.5rem)] right-0 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-2xl p-3 shadow-media"
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-label={open ? messages.closeSettings : messages.settings}
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          aria-controls={panelId}
+          onClick={() => setOpen((current) => !current)}
+          className="toolbar-settings-button grid cursor-pointer place-items-center rounded-full text-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
         >
-          <LiquidGlass />
-          <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl px-2 hover:bg-tone/5">
-            <span className="text-sm font-medium text-muted">{messages.language}</span>
-            <LocaleSwitcher
-              locale={locale}
-              label={messages.switchLanguage}
-              buttonLabel={messages.languageButton}
-            />
-          </div>
-          <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl px-2 hover:bg-tone/5">
-            <span className="text-sm font-medium text-muted">{messages.theme}</span>
-            <ThemeToggle messages={messages} />
-          </div>
-          <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl px-2 hover:bg-tone/5">
-            <span className="text-sm font-medium text-muted">{messages.region}</span>
-            <RegionSwitcher locale={locale} messages={messages} />
+          <SlidersIcon className="toolbar-settings-icon size-5" />
+          <CloseIcon className="toolbar-settings-close size-5" />
+        </button>
+        <div id={panelId} role="dialog" aria-label={messages.settings} inert={!open} className="toolbar-settings-menu">
+          <div className="toolbar-settings-options divide-y divide-tone/10 px-4 pb-3">
+            <div className="flex min-h-12 items-center justify-between gap-3">
+              <span className="text-sm font-medium text-ink">{messages.language}</span>
+              <LocaleSwitcher locale={locale} label={messages.switchLanguage} buttonLabel={messages.languageButton} />
+            </div>
+            <div className="flex min-h-12 items-center justify-between gap-3">
+              <span className="text-sm font-medium text-ink">{messages.theme}</span>
+              <ThemeToggle messages={messages} />
+            </div>
+            <div className="flex min-h-12 items-center justify-between gap-3">
+              <span className="text-sm font-medium text-ink">{messages.region}</span>
+              <RegionSwitcher locale={locale} messages={messages} />
+            </div>
           </div>
         </div>
-      ) : null}
+      </div>
     </div>
   )
 }

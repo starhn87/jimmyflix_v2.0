@@ -81,14 +81,14 @@ export function DetailTabs({
 
   return (
     <div>
-      <div className="liquid-detail-tabbar liquid-control relative rounded-2xl" data-glass-host="">
+      <div className="liquid-detail-tabbar liquid-control relative rounded-full" data-glass-host="">
         <LiquidGlass backdrop=".liquid-detail" />
         <div
           ref={scroller}
-          className="no-scrollbar overflow-x-auto rounded-2xl p-1.5"
+          className="no-scrollbar overflow-x-auto rounded-full p-1"
         >
           <div ref={tabList} id={tabListId} role="tablist" aria-label={label} className="liquid-detail-tablist relative flex min-w-max gap-1">
-            <span className="liquid-tab-thumb rounded-xl" aria-hidden="true" data-glass-host="">
+            <span className="liquid-tab-thumb rounded-full" aria-hidden="true" data-glass-host="">
               <LiquidGlass material="tinted" />
             </span>
             {tabs.map((tab, index) => {
@@ -113,7 +113,7 @@ export function DetailTabs({
                     event.currentTarget.scrollIntoView({ behavior: getScrollBehavior(), block: 'nearest', inline: 'center' })
                   }}
                   onKeyDown={(event) => handleKeyDown(event, index)}
-                  className={`min-h-11 min-w-28 rounded-xl px-5 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/40 ${
+                  className={`min-h-11 min-w-22 flex-1 rounded-full px-4 text-sm font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-5 ${
                     active
                       ? 'text-ink'
                       : 'text-subtle hover:bg-tone/5 hover:text-ink'
