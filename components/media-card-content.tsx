@@ -23,6 +23,7 @@ import { useGlassNavigation } from '@/components/use-glass-navigation'
 
 const englishOrdinalRules = new Intl.PluralRules('en', { type: 'ordinal' })
 const ordinalSuffixes: Record<string, string> = { one: 'st', two: 'nd', few: 'rd' }
+const posterHoverOptics = { refraction: 0.66, bendDepth: 0.32, rim: 0.4, reflection: 0.25, fresnel: 0.22, shadow: 0 }
 
 export interface MediaCardContentProps {
   item: LibraryMediaItem
@@ -70,15 +71,15 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
             sizes={imageSizes}
             className="object-cover object-center"
           />
-          <span ref={glassRef} aria-hidden="true" data-glass-host="" data-pressing={pressing ? '' : undefined} className="media-card-glass pointer-events-none absolute inset-1 z-10 rounded-[inherit]">
+          <span ref={glassRef} aria-hidden="true" data-glass-host="" data-pressing={pressing ? '' : undefined} className="media-card-glass pointer-events-none absolute inset-0 z-10 rounded-[inherit]">
             {hovered || pressing ? (
-              <LiquidGlass backdrop=".media-card-poster" trigger=".media-card" blur={1} swell hoverStrength={0.18} pulse={pulse} />
+              <LiquidGlass backdrop=".media-card-poster" trigger=".media-card" optics={pressing ? undefined : posterHoverOptics} blur={1} swell hoverStrength={0.18} pulse={pulse} />
             ) : null}
           </span>
           {rank ? (
             <span aria-hidden="true" data-glass-skip="" className={`absolute top-2 left-2 z-20 inline-flex h-6 min-w-8 items-center justify-center gap-0.5 rounded-md border px-1.5 text-xs leading-none font-semibold tabular-nums ${
               rank <= 3
-                ? 'border-violet-400 bg-violet-600 text-white shadow-sm shadow-black/25'
+                ? 'border-white/30 bg-neutral-100 text-neutral-950 shadow-sm shadow-black/25'
                 : 'border-white/15 bg-black/75 text-white/90 backdrop-blur-sm'
             }`}>
               {rank}

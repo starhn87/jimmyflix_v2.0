@@ -25,54 +25,52 @@
 
 :root {
   color-scheme: dark;
-  --canvas: #0b0912;
-  --surface: #181326;
-  --ink: #fbf9ff;
-  --muted: #d8d0e8;
-  --subtle: #b1a6c8;
-  --faint: #9d91b7;
+  --canvas: #121212;
+  --surface: #222;
+  --ink: #fafafa;
+  --muted: #dedede;
+  --subtle: #bdbdbd;
+  --faint: #a5a5a5;
   --tone: #fff;
-  --accent: #a78bfa;
-  --accent-strong: #ddd6fe;
-  --action: #a78bfa;
-  --action-hover: #c4b5fd;
-  --on-action: #100a20;
+  --accent: #d9d9d9;
+  --accent-strong: #f5f5f5;
+  --action: #e6e6e6;
+  --action-hover: #fff;
+  --on-action: #151515;
   --overlay: rgb(0 0 0 / 34%);
   --danger: #fda4af;
   --warning: #fcd34d;
   --media-shadow: 0 20px 55px rgb(0 0 0 / 32%);
   --header-shadow: 0 8px 30px rgb(0 0 0 / 24%);
   --panel-shadow: 0 8px 24px rgb(0 0 0 / 20%);
-  --ambient-glow: radial-gradient(circle at 12% -12%, rgb(167 139 250 / 14%), transparent 34rem);
-  --hero-vignette: linear-gradient(90deg, rgb(11 9 18 / 52%) 0%, rgb(11 9 18 / 22%) 40%, transparent 72%);
-  --hero-bottom-fade: linear-gradient(to top, #0b0912 0%, rgb(11 9 18 / 58%) 18%, rgb(11 9 18 / 12%) 48%, transparent 65%);
-  --detail-backdrop-fade: linear-gradient(to bottom, rgb(11 9 18 / 18%) 0%, rgb(11 9 18 / 58%) 62%, #0b0912 100%);
+  --hero-vignette: linear-gradient(90deg, rgb(18 18 18 / 52%) 0%, rgb(18 18 18 / 22%) 40%, transparent 72%);
+  --hero-bottom-fade: linear-gradient(to top, var(--canvas) 0%, rgb(18 18 18 / 58%) 18%, rgb(18 18 18 / 12%) 48%, transparent 65%);
+  --detail-backdrop-fade: linear-gradient(to bottom, rgb(18 18 18 / 12%) 0%, rgb(18 18 18 / 52%) 62%, var(--canvas) 100%);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --canvas: #faf8ff;
-  --surface: #eee9f8;
-  --ink: #1c1233;
-  --muted: #45375f;
-  --subtle: #5f5274;
-  --faint: #6d5e84;
-  --tone: #1c1233;
-  --accent: #6d28d9;
-  --accent-strong: #5b21b6;
-  --action: #6d28d9;
-  --action-hover: #5b21b6;
+  --canvas: #f9f9f9;
+  --surface: #eee;
+  --ink: #181818;
+  --muted: #3d3d3d;
+  --subtle: #535353;
+  --faint: #666;
+  --tone: #181818;
+  --accent: #414141;
+  --accent-strong: #232323;
+  --action: #343434;
+  --action-hover: #181818;
   --on-action: #fff;
   --overlay: rgb(255 255 255 / 78%);
   --danger: #be123c;
   --warning: #92400e;
-  --media-shadow: 0 16px 40px rgb(28 18 51 / 12%);
-  --header-shadow: 0 4px 20px rgb(28 18 51 / 7%);
-  --panel-shadow: 0 5px 16px rgb(28 18 51 / 9%);
-  --ambient-glow: radial-gradient(circle at 12% -12%, rgb(109 40 217 / 8%), transparent 34rem);
-  --hero-vignette: linear-gradient(90deg, rgb(250 248 255 / 48%) 0%, rgb(250 248 255 / 18%) 40%, transparent 72%);
-  --hero-bottom-fade: linear-gradient(to top, #faf8ff 0%, rgb(250 248 255 / 62%) 18%, rgb(250 248 255 / 14%) 48%, transparent 65%);
-  --detail-backdrop-fade: linear-gradient(to bottom, rgb(250 248 255 / 12%) 0%, rgb(250 248 255 / 60%) 62%, #faf8ff 100%);
+  --media-shadow: 0 16px 40px rgb(24 24 24 / 12%);
+  --header-shadow: 0 4px 20px rgb(24 24 24 / 7%);
+  --panel-shadow: 0 5px 16px rgb(24 24 24 / 9%);
+  --hero-vignette: linear-gradient(90deg, rgb(249 249 249 / 48%) 0%, rgb(249 249 249 / 18%) 40%, transparent 72%);
+  --hero-bottom-fade: linear-gradient(to top, var(--canvas) 0%, rgb(249 249 249 / 62%) 18%, rgb(249 249 249 / 14%) 48%, transparent 65%);
+  --detail-backdrop-fade: linear-gradient(to bottom, rgb(249 249 249 / 48%) 0%, rgb(249 249 249 / 70%) 62%, var(--canvas) 100%);
 }
 
 .hero-vignette {
@@ -109,9 +107,7 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
-  background:
-    var(--ambient-glow),
-    var(--canvas);
+  background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   text-rendering: optimizeLegibility;
@@ -133,8 +129,8 @@ input {
 }
 
 ::selection {
-  background: rgb(167 139 250 / 38%);
-  color: white;
+  background: var(--action);
+  color: var(--on-action);
 }
 
 @utility no-scrollbar {

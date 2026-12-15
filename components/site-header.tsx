@@ -38,6 +38,7 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
               sizes="40px"
               loading="eager"
               unoptimized
+              className="grayscale"
             />
           </span>
           <span className="hidden font-mono text-lg font-semibold tracking-tight sm:inline">
@@ -65,7 +66,7 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
                       {item.label}
                       {current ? (
                         <ViewTransition name="primary-navigation-indicator" share="auto" default="none">
-                          <span aria-hidden="true" className="absolute -bottom-3 left-1/2 h-0.5 w-[calc(100%+0.5rem)] min-w-10 -translate-x-1/2 rounded-full bg-action shadow-[0_0_12px_rgba(167,139,250,0.72)] sm:min-w-12" />
+                          <span aria-hidden="true" className="absolute -bottom-3 left-1/2 h-0.5 w-[calc(100%+0.5rem)] min-w-10 -translate-x-1/2 rounded-full bg-action sm:min-w-12" />
                         </ViewTransition>
                       ) : null}
                     </span>

@@ -17,7 +17,7 @@ interface GalleryLightboxProps {
   onNavigate: (direction: number) => void
 }
 
-const control = 'grid size-12 shrink-0 place-items-center rounded-full border border-white/20 bg-white/8 text-white outline-none transition-colors hover:bg-white/18 focus-visible:ring-3 focus-visible:ring-violet-300'
+const control = 'grid size-12 shrink-0 place-items-center rounded-full border border-white/20 bg-white/8 text-white outline-none transition-colors hover:bg-white/18 focus-visible:ring-3 focus-visible:ring-white/70'
 
 function OriginalImage({ image, alt, messages }: { image: GalleryImage; alt: string; messages: GalleryMessages }) {
   const [state, setState] = useState<'loading' | 'loaded' | 'error'>('loading')
@@ -26,9 +26,9 @@ function OriginalImage({ image, alt, messages }: { image: GalleryImage; alt: str
     <div className="relative h-full w-full" aria-busy={state === 'loading'}>
       {state === 'loading' ? (
         <div role="status" className="pointer-events-none absolute inset-0 grid place-items-center overflow-hidden rounded-xl">
-          <div aria-hidden="true" className="absolute inset-0 animate-pulse bg-gradient-to-br from-white/15 via-violet-300/10 to-white/5 motion-reduce:animate-none" />
-          <div className="relative flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-[#0b0912]/80 px-6 py-5 text-sm text-white/85">
-            <span aria-hidden="true" className="size-10 animate-spin rounded-full border-3 border-white/15 border-t-violet-300 motion-reduce:animate-none" />
+          <div aria-hidden="true" className="absolute inset-0 animate-pulse bg-gradient-to-br from-white/15 to-white/5 motion-reduce:animate-none" />
+          <div className="relative flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-neutral-900/80 px-6 py-5 text-sm text-white/85">
+            <span aria-hidden="true" className="size-10 animate-spin rounded-full border-3 border-white/15 border-t-white/75 motion-reduce:animate-none" />
             <span>{messages.loading}</span>
           </div>
         </div>
@@ -84,7 +84,7 @@ export function GalleryLightbox({ images, index, title, messages, returnFocus, o
       }}
       className="gallery-lightbox fixed inset-0 m-auto h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-transparent p-0 text-white outline-none backdrop:bg-black/85 sm:h-[min(90dvh,1100px)] sm:w-[calc(100vw-3rem)] sm:max-w-[1800px] sm:rounded-2xl sm:border sm:border-white/15 sm:shadow-2xl"
     >
-      <div className="flex h-full flex-col bg-[#0b0912] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+      <div className="flex h-full flex-col bg-neutral-950 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
         <header className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="min-w-0">
             <h2 id={`${id}-title`} className="truncate text-sm font-semibold sm:text-base">{title}</h2>
@@ -95,7 +95,7 @@ export function GalleryLightbox({ images, index, title, messages, returnFocus, o
               href={getImageUrl(image.file_path, 'original') || ''}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-xs font-medium text-white/75 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-3 focus-visible:ring-violet-300"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-xs font-medium text-white/75 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-3 focus-visible:ring-white/70"
             >
               <ExpandIcon className="size-4" />{messages.original}
             </a>

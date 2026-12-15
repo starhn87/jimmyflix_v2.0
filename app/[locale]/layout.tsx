@@ -8,7 +8,7 @@ import type { ReactNode } from 'react'
 import { SiteHeader } from '@/components/site-header'
 import { getDictionary } from '@/lib/dictionaries'
 import { isLocale, locales } from '@/lib/i18n'
-import { themeScript } from '@/lib/theme'
+import { THEME_COLORS, themeScript } from '@/lib/theme'
 import { SITE_URL, getBrandShareImage } from '@/lib/seo'
 import { JsonLd } from '@/components/json-ld'
 import { websiteJsonLd } from '@/lib/structured-data'
@@ -63,7 +63,7 @@ export async function generateMetadata({
 
 export const viewport: Viewport = {
   colorScheme: 'dark light',
-  themeColor: '#0b0912',
+  themeColor: THEME_COLORS.dark,
 }
 
 export default async function RootLayout({

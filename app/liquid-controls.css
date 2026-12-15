@@ -12,7 +12,7 @@
   --control-glass-sheen: rgb(255 255 255 / 7%);
   --control-glass-wash: rgb(255 255 255 / 2.5%);
   --control-glass-art-wash: rgb(28 28 28 / 5%);
-  --control-glass-panel-shade: rgb(20 20 20 / 13%);
+  --control-glass-panel-shade: rgb(36 36 36 / 13%);
 }
 
 :root[data-theme='light'] {
@@ -27,7 +27,7 @@
   --control-glass-sheen: rgb(255 255 255 / 20%);
   --control-glass-wash: rgb(255 255 255 / 8%);
   --control-glass-art-wash: rgb(255 255 255 / 26%);
-  --control-glass-panel-shade: rgb(255 255 255 / 36%);
+  --control-glass-panel-shade: rgb(255 255 255 / 43%);
 }
 
 .liquid-control {
@@ -148,6 +148,10 @@
   background: linear-gradient(150deg, var(--control-glass-sheen), transparent 65%), var(--control-glass-panel-shade);
 }
 
+:root[data-theme='light'] .toolbar-settings[data-expanded] .toolbar-settings-glass > canvas {
+  filter: brightness(1.18);
+}
+
 .toolbar-settings-button {
   justify-self: end;
   inline-size: calc(var(--settings-size) - 2px);
@@ -184,9 +188,15 @@
 
 .toolbar-settings-options :is(a, button) {
   border-color: transparent;
+  background-color: var(--control-glass-wash);
+}
+
+.toolbar-settings-options :is(a, button):hover {
+  background-color: var(--control-glass-sheen);
 }
 
 .liquid-detail-tabbar,
+.liquid-metadata-chip,
 .liquid-keyword,
 .liquid-hero-action {
   --control-glass-wash: var(--control-glass-art-wash);
@@ -285,8 +295,8 @@
 .media-card-glass {
   --glass-tint: var(--control-glass-tint);
   mask-image:
-    linear-gradient(to right, #000 2px, transparent 14px, transparent calc(100% - 14px), #000 calc(100% - 2px)),
-    linear-gradient(to bottom, #000 2px, transparent 14px, transparent calc(100% - 14px), #000 calc(100% - 2px));
+    radial-gradient(ellipse 64% 42% at 0% 0%, #000, rgb(0 0 0 / 45%) 40%, transparent 90%),
+    radial-gradient(ellipse 46% 34% at 100% 100%, rgb(0 0 0 / 45%), transparent 85%);
 }
 
 .media-card:active .media-card-glass,

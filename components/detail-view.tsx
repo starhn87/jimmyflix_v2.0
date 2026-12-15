@@ -37,6 +37,20 @@ interface DetailViewProps {
   locale: Locale
 }
 
+function DetailMetadataChip({ children, label }: { children: ReactNode; label?: string }) {
+  return (
+    <li
+      aria-label={label}
+      data-glass-host=""
+      data-glass-skip=""
+      className="liquid-metadata-chip liquid-control relative inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-ink sm:text-sm"
+    >
+      <LiquidGlass backdrop=".liquid-detail" />
+      {children}
+    </li>
+  )
+}
+
 export function DetailView({
   detail,
   trailerPanel,
@@ -162,26 +176,15 @@ export function DetailView({
 
           <ul aria-label={dictionary.detail.titleDetails} className="mt-4 flex flex-wrap gap-2">
             {rating ? (
-              <li
-                aria-label={rating.label}
-                className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-tone/14 bg-overlay px-3 text-xs text-ink backdrop-blur-sm sm:text-sm"
-              >
-                <StarIcon className="size-3.5 text-warning" />
+              <DetailMetadataChip label={rating.label}>
+                <StarIcon className="size-3.5" />
                 {rating.value}/10
-              </li>
+              </DetailMetadataChip>
             ) : null}
-            <li className="inline-flex min-h-8 items-center rounded-full border border-tone/14 bg-overlay px-3 text-xs text-ink backdrop-blur-sm sm:text-sm">
-              {getMediaYear(detail, locale)}
-            </li>
-            {duration ? (
-              <li className="inline-flex min-h-8 items-center rounded-full border border-tone/14 bg-overlay px-3 text-xs text-ink backdrop-blur-sm sm:text-sm">
-                {dictionary.detail.minutes(duration)}
-              </li>
-            ) : null}
+            <DetailMetadataChip>{getMediaYear(detail, locale)}</DetailMetadataChip>
+            {duration ? <DetailMetadataChip>{dictionary.detail.minutes(duration)}</DetailMetadataChip> : null}
             {detail.genres?.length ? (
-              <li className="inline-flex min-h-8 items-center rounded-full border border-accent/25 bg-accent/7 px-3 text-xs text-accent-strong sm:text-sm">
-                {detail.genres.map((genre) => genre.name).join(' · ')}
-              </li>
+              <DetailMetadataChip>{detail.genres.map((genre) => genre.name).join(' · ')}</DetailMetadataChip>
             ) : null}
           </ul>
           <LibraryActions item={toLibraryMediaItem(detail, mediaType)} mediaType={mediaType} locale={locale} />
