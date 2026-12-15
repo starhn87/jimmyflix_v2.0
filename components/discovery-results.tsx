@@ -38,15 +38,12 @@ export function DiscoveryResults({
     <div className="mx-auto mt-10 max-w-[1600px] space-y-14 px-4 sm:px-6 lg:px-10">
       <section aria-labelledby="discovery-picks-title">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="discovery-picks-title" className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{copy.picksTitle}</h2>
-            <p className="mt-1 text-sm text-faint">{copy.picksDescription}</p>
-          </div>
+          <h2 id="discovery-picks-title" className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{copy.picksTitle}</h2>
           <button
             type="button"
             disabled={items.length <= 3}
             onClick={() => setOffset((current) => (current + 3) % items.length)}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-accent/35 bg-accent/8 px-4 text-sm font-semibold text-accent-strong outline-none transition hover:bg-accent/15 focus-visible:ring-3 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-tone/18 bg-tone/4 px-4 text-sm font-semibold text-ink outline-none transition hover:bg-tone/10 focus-visible:ring-3 focus-visible:ring-tone/40 disabled:cursor-not-allowed disabled:opacity-45"
           >
             <RefreshIcon className="size-4" />
             {copy.reroll}

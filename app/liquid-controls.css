@@ -246,8 +246,15 @@
 }
 
 .liquid-discovery-submit {
-  --control-glass-wash: color-mix(in srgb, var(--action) 7%, transparent);
+  --glass-tint: var(--action);
+  --control-glass-fill: var(--action);
+  --control-glass-wash: color-mix(in srgb, var(--action) 22%, transparent);
+  --control-glass-glint: rgb(255 255 255 / 18%);
   --control-glass-sheen: color-mix(in srgb, var(--control-glass-glint) 60%, transparent);
+}
+
+.liquid-discovery-submit[data-glass-ready] {
+  text-shadow: none;
 }
 
 .liquid-discovery-submit::after {

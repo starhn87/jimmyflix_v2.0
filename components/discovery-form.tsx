@@ -67,9 +67,9 @@ export function DiscoveryForm({
           type="submit"
           data-glass-host=""
           data-glass-skip=""
-          className="liquid-discovery-submit liquid-control relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          className="liquid-discovery-submit liquid-control relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-on-action outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
         >
-          <LiquidGlass backdrop="#discovery-filters" optics={submitOptics} blur={0.6} tint={0.02} swell hoverStrength={0.17} />
+          <LiquidGlass backdrop="#discovery-filters" optics={submitOptics} blur={0.6} tint={0.9} swell hoverStrength={0.17} />
           <SlidersIcon className="size-4" />
           <span className="text-sm font-semibold">{copy.apply}</span>
         </button>
