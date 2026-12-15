@@ -4,15 +4,15 @@
   --control-glass-tint: #b8b8b8;
   --control-glass-tone: #f8f8f8;
   --control-glass-muted: #dfdfdf;
-  --control-glass-fill: color-mix(in srgb, var(--control-glass-surface) 38%, transparent);
-  --control-glass-selected: rgb(255 255 255 / 3%);
-  --control-glass-selection-light: rgb(255 255 255 / 24%);
-  --control-glass-selection-glow: radial-gradient(ellipse at 50% 0%, var(--control-glass-selection-light), transparent 76%);
+  --control-glass-fill: color-mix(in srgb, var(--control-glass-surface) 27%, transparent);
+  --control-glass-selected: rgb(255 255 255 / 2%);
+  --control-glass-selection-light: rgb(255 255 255 / 26%);
+  --control-glass-selection-glow: radial-gradient(ellipse at 50% 12%, var(--control-glass-selection-light), transparent 80%);
   --control-glass-glint: rgb(255 255 255 / 24%);
-  --control-glass-sheen: rgb(255 255 255 / 10%);
-  --control-glass-wash: rgb(255 255 255 / 4%);
-  --control-glass-art-wash: rgb(28 28 28 / 9%);
-  --control-glass-panel-shade: rgb(20 20 20 / 18%);
+  --control-glass-sheen: rgb(255 255 255 / 7%);
+  --control-glass-wash: rgb(255 255 255 / 2.5%);
+  --control-glass-art-wash: rgb(28 28 28 / 5%);
+  --control-glass-panel-shade: rgb(20 20 20 / 13%);
 }
 
 :root[data-theme='light'] {
@@ -21,13 +21,13 @@
   --control-glass-tint: #fff;
   --control-glass-tone: #202020;
   --control-glass-muted: #444;
-  --control-glass-selected: rgb(255 255 255 / 9%);
-  --control-glass-selection-light: rgb(255 255 255 / 45%);
+  --control-glass-selected: rgb(255 255 255 / 6%);
+  --control-glass-selection-light: rgb(255 255 255 / 60%);
   --control-glass-glint: rgb(255 255 255 / 58%);
-  --control-glass-sheen: rgb(255 255 255 / 29%);
-  --control-glass-wash: rgb(255 255 255 / 13%);
-  --control-glass-art-wash: rgb(255 255 255 / 32%);
-  --control-glass-panel-shade: rgb(255 255 255 / 44%);
+  --control-glass-sheen: rgb(255 255 255 / 20%);
+  --control-glass-wash: rgb(255 255 255 / 8%);
+  --control-glass-art-wash: rgb(255 255 255 / 26%);
+  --control-glass-panel-shade: rgb(255 255 255 / 36%);
 }
 
 .liquid-control {
@@ -229,26 +229,41 @@
 
 .liquid-provider[aria-current='true'] {
   --provider-glass-fill: var(--control-glass-selected);
-  --control-glass-sheen: transparent;
+  --control-glass-sheen: color-mix(in srgb, var(--control-glass-selection-light) 55%, transparent);
 }
 
-.liquid-selection-check {
-  position: absolute;
-  inset-inline-start: calc(100% + 3px);
-  inset-block-start: 50%;
-  inline-size: 1rem;
-  block-size: 1rem;
-  transform: translateY(-50%);
-  stroke-width: 2.5;
-  pointer-events: none;
+.liquid-choice-label {
+  display: inline-grid;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.liquid-provider[aria-current='true'] .liquid-choice-label,
+.liquid-detail-tablist > [aria-selected='true'] .liquid-choice-label {
+  font-weight: 700;
+}
+
+.liquid-choice-label > span,
+.liquid-choice-label::after {
+  grid-area: 1 / 1;
+}
+
+.liquid-choice-label::after {
+  content: attr(data-label);
+  font-weight: 700;
+  visibility: hidden;
 }
 
 :root[data-theme='light'] .liquid-provider {
-  --provider-glass-fill: rgb(255 255 255 / 32%);
+  --provider-glass-fill: rgb(255 255 255 / 18%);
 }
 
 :root[data-theme='light'] .liquid-provider[aria-current='true'] {
-  --provider-glass-fill: rgb(255 255 255 / 20%);
+  --provider-glass-fill: rgb(255 255 255 / 10%);
+}
+
+:root[data-theme='light'] .liquid-provider[aria-current='true'] > canvas {
+  filter: brightness(1.04);
 }
 
 @media (hover: hover) {

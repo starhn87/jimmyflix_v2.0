@@ -3,7 +3,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLayoutEffect, useRef } from 'react'
-import { CheckIcon } from '@/components/icons'
 import { LiquidGlass } from '@/components/liquid-glass'
 import { STREAMING_PROVIDER_LIST_CLASS_NAME } from '@/components/media-rail-styles'
 import { getImageUrl } from '@/lib/media'
@@ -90,17 +89,16 @@ export function StreamingProviderPicker({
                 aria-current={active ? 'true' : undefined}
                 data-glass-host=""
                 data-glass-skip=""
-                className={`streaming-provider-tab liquid-provider liquid-control inline-flex min-h-11 items-center gap-1.5 rounded-full border ps-2.5 pe-5 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60 ${
+                className={`streaming-provider-tab liquid-provider liquid-control inline-flex min-h-11 items-center gap-2.5 rounded-full border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60 ${
                   active
                     ? 'text-ink'
                     : 'text-ink/85 hover:text-ink'
                 }`}
               >
-                <LiquidGlass backdrop=".streaming-provider-tabs" tint={active ? 0.04 : undefined} />
+                <LiquidGlass backdrop=".streaming-provider-tabs" tint={active ? 0.02 : undefined} />
                 {logo ? <Image src={logo} alt="" width={24} height={24} unoptimized className="size-6 rounded-md" /> : null}
-                <span className="relative">
-                  {provider.provider_name}
-                  {active ? <CheckIcon className="liquid-selection-check" /> : null}
+                <span className="liquid-choice-label" data-label={provider.provider_name}>
+                  <span>{provider.provider_name}</span>
                 </span>
               </Link>
             </li>
