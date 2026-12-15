@@ -116,27 +116,22 @@ test('search displays people as profile cards and opens their detail pages', asy
   await expect(page).toHaveURL(/\/en\/people\/1000$/)
 })
 
-test('library actions persist across languages and move titles between statuses', async ({ page }) => {
+test('library routes and title status actions are retired', async ({ page }) => {
   await page.goto('/en')
-  const quickSave = page.locator('#now-playing-rail [data-loop-origin="0"] button').first()
-  await expect(quickSave).toHaveAccessibleName('Add Movie 1 to watchlist')
-  await quickSave.scrollIntoViewIfNeeded()
-  await quickSave.click()
-  await expect(quickSave).toHaveAttribute('aria-pressed', 'true')
-  await expect(quickSave).toHaveAccessibleName('Remove Movie 1 from watchlist')
+  const card = page.locator('#now-playing-rail [data-loop-origin="0"]')
+  await expect(card.getByRole('link')).toHaveCount(1)
+  await expect(card.getByRole('button')).toHaveCount(0)
+  await expect(page.locator('header a[href$="/library"]')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Find', exact: true })).toHaveAttribute('href', '/en/discover')
 
-  await page.goto('/ko/library')
-  await expect(page.getByRole('link', { name: /Movie 1, 영화/ })).toBeVisible()
-  await page.getByRole('link', { name: /Movie 1, 영화/ }).click()
-  await page.getByRole('button', { name: 'Movie 1: 봤어요', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Movie 1: 봤어요 취소', exact: true }))
-    .toHaveAttribute('aria-pressed', 'true')
+  await page.goto('/ko/movies/1')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('button', { name: /찜|봤어요|관심 없음/ })).toHaveCount(0)
 
-  await page.getByRole('link', { name: '보관함', exact: true }).click()
-  await page.getByRole('tab', { name: /봤어요 1$/ }).click()
-  await expect(page.getByRole('link', { name: /Movie 1, 영화/ })).toBeVisible()
-  await page.getByRole('tab', { name: /찜 0$/ }).click()
-  await expect(page.getByText('찜 작품이 없습니다.', { exact: true })).toBeVisible()
+  for (const locale of ['en', 'ko']) {
+    const response = await page.goto(`/${locale}/library`)
+    expect(response?.status()).toBe(404)
+  }
 })
 
 test('preference finder returns a short list and forty matching titles', async ({ page }) => {

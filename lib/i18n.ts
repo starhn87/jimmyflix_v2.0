@@ -32,7 +32,7 @@ export interface HeaderMessages {
   movies: string
   tv: string
   trend: string
-  library: string
+  discover: string
   openSearch: string
   closeSearch: string
   searchLabel: string

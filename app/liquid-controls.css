@@ -194,32 +194,9 @@
 
 .liquid-detail-tabbar,
 .liquid-metadata-chip,
-.liquid-library-action,
 .liquid-keyword,
 .liquid-hero-action {
   --control-glass-wash: var(--control-glass-art-wash);
-}
-
-.liquid-library-action:is([aria-pressed='true'], [aria-selected='true'])::after {
-  background: var(--control-glass-selection-glow), var(--control-glass-art-wash);
-}
-
-#library-status-tabs [aria-selected='true'] {
-  --control-glass-selection-glow: radial-gradient(ellipse at 50% 12%, rgb(255 255 255 / 11%), transparent 80%);
-}
-
-:root[data-theme='light'] #library-status-tabs {
-  background: radial-gradient(ellipse 15rem 1.6rem at 9rem 45%, rgb(47 43 55 / 11%), transparent);
-}
-
-:root[data-theme='light'] #library-status-tabs .liquid-library-action::after {
-  background:
-    linear-gradient(157deg, rgb(255 255 255 / 62%), transparent 45%, rgb(47 43 55 / 8%)),
-    var(--library-tab-fill, transparent);
-}
-
-:root[data-theme='light'] #library-status-tabs [aria-selected='true'] {
-  --library-tab-fill: rgb(255 255 255 / 24%);
 }
 
 .liquid-detail-tablist > button {
@@ -269,7 +246,6 @@
 }
 
 .liquid-provider[aria-current='true'] .liquid-choice-label,
-.liquid-library-action:is([aria-pressed='true'], [aria-selected='true']) .liquid-choice-label,
 .liquid-detail-tablist > [aria-selected='true'] .liquid-choice-label {
   font-weight: 700;
 }
@@ -298,7 +274,6 @@
 }
 
 @media (hover: hover) {
-  .liquid-library-action:hover,
   .liquid-hero-action:hover {
     --control-glass-sheen: var(--control-glass-glint);
   }

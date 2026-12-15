@@ -9,15 +9,12 @@ import {
   formatRating,
   getMediaHref,
   getMediaTitle,
-  getMediaType,
   getMediaYear,
   getPosterUrl,
   imageSkeletonPlaceholder,
 } from '@/lib/media'
-import type { MediaType } from '@/types/tmdb'
-import type { LibraryMediaItem } from '@/lib/library'
+import type { MediaItem, MediaType } from '@/types/tmdb'
 import type { Locale } from '@/lib/i18n'
-import { LibraryQuickAction } from '@/components/library-actions'
 import { MEDIA_RAIL_IMAGE_SIZES } from '@/components/media-rail-styles'
 import { useGlassNavigation } from '@/components/use-glass-navigation'
 
@@ -26,17 +23,16 @@ const ordinalSuffixes: Record<string, string> = { one: 'st', two: 'nd', few: 'rd
 const posterHoverOptics = { refraction: 0.66, bendDepth: 0.32, rim: 0.4, reflection: 0.25, fresnel: 0.22, shadow: 0 }
 
 export interface MediaCardContentProps {
-  item: LibraryMediaItem
-  mediaType: MediaType
+  item: MediaItem & { media_type: MediaType }
   highPriority?: boolean
   locale: Locale
   rank?: number
   imageSizes?: string
 }
 
-export function MediaCardContent({ item, mediaType, highPriority = false, locale, rank, imageSizes = MEDIA_RAIL_IMAGE_SIZES }: MediaCardContentProps) {
+export function MediaCardContent({ item, highPriority = false, locale, rank, imageSizes = MEDIA_RAIL_IMAGE_SIZES }: MediaCardContentProps) {
   const title = getMediaTitle(item, locale)
-  const type = getMediaType(item, mediaType)
+  const type = item.media_type
   const href = getMediaHref(item, type, locale)
   const { glassRef, onNavigate, pressing, pulse } = useGlassNavigation<HTMLSpanElement>(href)
   const [hovered, setHovered] = useState(false)
@@ -47,7 +43,7 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
     : (locale === 'ko' ? 'TV 프로그램' : 'TV show')
 
   return (
-    <article className="media-card-shell group/library relative min-w-0">
+    <article className="media-card-shell relative min-w-0">
       <Link
         href={href}
         prefetch={false}
@@ -109,7 +105,6 @@ export function MediaCardContent({ item, mediaType, highPriority = false, locale
           <p className="mt-1 truncate text-xs text-faint">{year}</p>
         </div>
       </Link>
-      <LibraryQuickAction item={item} mediaType={type} locale={locale} />
     </article>
   )
 }

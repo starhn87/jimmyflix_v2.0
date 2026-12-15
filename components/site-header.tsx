@@ -16,7 +16,7 @@ export function SiteHeader({ locale, messages }: { locale: Locale; messages: Hea
     { href: '/', label: messages.movies, match: routePath === '/' || routePath.startsWith('/movies') },
     { href: '/tv', label: messages.tv, match: routePath.startsWith('/tv') },
     { href: '/trend', label: messages.trend, match: routePath.startsWith('/trend') },
-    { href: '/library', label: messages.library, match: routePath.startsWith('/library') || routePath.startsWith('/discover') },
+    { href: '/discover', label: messages.discover, match: routePath === '/discover' },
   ]
 
   return (

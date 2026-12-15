@@ -7,8 +7,6 @@ import { LiquidGlass } from '@/components/liquid-glass'
 import { GalleryPanel } from '@/components/detail/gallery-panel'
 import { StarIcon } from '@/components/icons'
 import { RecentMediaTracker } from '@/components/recently-viewed'
-import { LibraryActions } from '@/components/library-actions'
-import { toLibraryMediaItem } from '@/lib/library'
 import { JsonLd } from '@/components/json-ld'
 import { getBreadcrumbJsonLd, getMediaJsonLd } from '@/lib/structured-data'
 import { getDictionary } from '@/lib/dictionaries'
@@ -187,7 +185,6 @@ export function DetailView({
               <DetailMetadataChip>{detail.genres.map((genre) => genre.name).join(' · ')}</DetailMetadataChip>
             ) : null}
           </ul>
-          <LibraryActions item={toLibraryMediaItem(detail, mediaType)} mediaType={mediaType} locale={locale} />
         </header>
 
         <div className="mt-6 min-w-0 sm:col-span-2 sm:mt-0 lg:col-span-1 lg:col-start-2">
