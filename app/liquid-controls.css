@@ -232,19 +232,15 @@
   --control-glass-sheen: transparent;
 }
 
-.liquid-provider[aria-current='true']::before,
-.liquid-detail-tablist > [aria-selected='true']::after {
+.liquid-selection-check {
   position: absolute;
-  z-index: 1;
-  inset-inline: 0;
-  inset-block-end: 4px;
-  inline-size: 1.25rem;
-  block-size: 2px;
-  margin-inline: auto;
-  border-radius: 999px;
-  background: var(--control-glass-tone);
+  inset-inline-start: calc(100% + 3px);
+  inset-block-start: 50%;
+  inline-size: 1rem;
+  block-size: 1rem;
+  transform: translateY(-50%);
+  stroke-width: 2.5;
   pointer-events: none;
-  content: '';
 }
 
 :root[data-theme='light'] .liquid-provider {

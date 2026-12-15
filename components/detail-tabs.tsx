@@ -11,7 +11,7 @@ import {
 } from 'react'
 import { useHorizontalScroll } from '@/components/use-horizontal-scroll'
 import { getScrollBehavior } from '@/lib/browser-motion'
-import { ArrowLeftIcon, ArrowRightIcon } from '@/components/icons'
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from '@/components/icons'
 import { LiquidGlass } from '@/components/liquid-glass'
 
 export interface DetailTab {
@@ -111,13 +111,16 @@ export function DetailTabs({
                     event.currentTarget.scrollIntoView({ behavior: getScrollBehavior(), block: 'nearest', inline: 'center' })
                   }}
                   onKeyDown={(event) => handleKeyDown(event, index)}
-                  className={`min-h-11 min-w-22 flex-1 rounded-full px-4 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60 sm:px-5 ${
+                  className={`min-h-11 min-w-22 flex-1 rounded-full px-5 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone/60 ${
                     active
                       ? 'font-semibold text-ink'
                       : 'font-medium text-subtle hover:bg-tone/5 hover:text-ink'
                   }`}
                 >
-                  {tab.label}
+                  <span className="relative inline-block">
+                    {tab.label}
+                    {active ? <CheckIcon className="liquid-selection-check" /> : null}
+                  </span>
                 </button>
               )
             })}
