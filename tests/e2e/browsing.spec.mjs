@@ -198,7 +198,7 @@ test('people modal supports search, pagination, focus restoration and navigation
   await tab(page, 'Credits')
   const opener = page.getByRole('button', { name: 'Cast: View all', exact: true })
   await opener.click()
-  const dialog = page.getByRole('dialog')
+  const dialog = page.getByRole('dialog', { name: /^Cast\b/ })
   await expect(dialog).toBeVisible()
   await expect(page.locator('html')).toHaveCSS('overflow', 'hidden')
   await expect(dialog.locator('ul a')).toHaveCount(40)
@@ -215,8 +215,8 @@ test('people modal supports search, pagination, focus restoration and navigation
   await expect(opener).toBeFocused()
   await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden')
   await opener.click()
-  await page.getByRole('dialog').getByRole('searchbox').fill('Actor 65')
-  await page.getByRole('dialog').locator('ul a').click()
+  await dialog.getByRole('searchbox').fill('Actor 65')
+  await dialog.locator('ul a').click()
   await expect(page).toHaveURL(/\/en\/people\/1064$/)
 })
 
@@ -330,12 +330,12 @@ test('trends show twenty ranked titles and people, forty rediscoveries and compa
       await expect(rail.locator('[data-loop-origin]')).toHaveCount(20)
       const last = rail.locator('[data-loop-origin="19"] a')
       await expect(last).toHaveAttribute('aria-label', /^Rank 20,/)
-      const marker = rail.locator('[data-loop-origin="0"] .media-card-poster > span[aria-hidden]')
+      const marker = rail.locator('[data-loop-origin="0"] .media-card-poster > span[aria-hidden][data-glass-skip]')
       await expect(marker).toHaveText('1st')
       await expect(marker).toHaveCSS('height', '24px')
       await expect(marker).toHaveCSS('font-size', '12px')
       for (const [rank, label] of [[2, '2nd'], [3, '3rd'], [4, '4th'], [11, '11th'], [12, '12th'], [13, '13th'], [20, '20th']]) {
-        await expect(rail.locator(`[data-loop-origin="${rank - 1}"] .media-card-poster > span[aria-hidden]`)).toHaveText(label)
+        await expect(rail.locator(`[data-loop-origin="${rank - 1}"] .media-card-poster > span[aria-hidden][data-glass-skip]`)).toHaveText(label)
       }
     }
     await expect(page.locator('#trending-people-rail [data-loop-origin]')).toHaveCount(20)
@@ -349,6 +349,6 @@ test('trends show twenty ranked titles and people, forty rediscoveries and compa
   await expect(page).toHaveURL(/\/en\/movies\/20$/)
   await page.goto('/ko/trend')
   for (const rank of [1, 3, 11, 20]) {
-    await expect(page.locator(`#top-movie-day-rail [data-loop-origin="${rank - 1}"] .media-card-poster > span[aria-hidden]`)).toHaveText(`${rank}위`)
+    await expect(page.locator(`#top-movie-day-rail [data-loop-origin="${rank - 1}"] .media-card-poster > span[aria-hidden][data-glass-skip]`)).toHaveText(`${rank}위`)
   }
 })
