@@ -8,9 +8,17 @@ import { useLibraryEntries } from '@/components/use-library'
 import { SlidersIcon } from '@/components/icons'
 import { getLocalePath, type Locale } from '@/lib/i18n'
 import { getLibraryCopy, libraryStatuses, type LibraryStatus } from '@/lib/library'
+import type { GlassOptics } from '@/vendor/liquid-glass/glass-layer'
 
 const subscribeToNothing = () => () => {}
-const statusTabOptics = { shadow: 0.15 }
+const statusTabOptics: GlassOptics = {
+  bendMode: 'bezel',
+  bendDepth: 0.62,
+  refraction: 1.7,
+  dispersion: 0.03,
+  rimShine: 0.32,
+  shadow: 0.15,
+}
 
 function LibraryGridSkeleton() {
   return (
@@ -81,7 +89,7 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
                   active ? 'text-ink' : 'text-subtle hover:text-ink'
                 }`}
               >
-                <LiquidGlass backdrop="#library-status-tabs" optics={statusTabOptics} swell hoverStrength={0.12} />
+                <LiquidGlass backdrop="#library-status-tabs" optics={statusTabOptics} blur={0.8} swell hoverStrength={0.12} />
                 <span className="liquid-choice-label" data-label={labels[value]}>
                   <span>{labels[value]}</span>
                 </span>
