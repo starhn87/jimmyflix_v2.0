@@ -93,15 +93,6 @@
   --control-glass-sheen: transparent;
 }
 
-.toolbar-search-fields:has(input:focus-visible)::after {
-  position: absolute;
-  inset: auto 3rem 4px;
-  block-size: 1px;
-  background: color-mix(in srgb, var(--control-glass-tone) 65%, transparent);
-  pointer-events: none;
-  content: '';
-}
-
 .liquid-provider,
 .liquid-keyword {
   position: relative;

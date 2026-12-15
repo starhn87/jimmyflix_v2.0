@@ -1,6 +1,7 @@
 import { MediaImage } from '@/components/media-image'
 import { HeroDetailLink } from '@/components/hero-detail-link'
 import { StarIcon } from '@/components/icons'
+import { LiquidGlass } from '@/components/liquid-glass'
 import {
   formatRating,
   getImageUrl,
@@ -53,14 +54,25 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
           <h1 id="featured-title" className="mt-4 text-4xl leading-[1.04] font-bold tracking-[-0.035em] text-balance text-ink sm:text-6xl lg:text-7xl">
             {title}
           </h1>
-          <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <div className="mt-5 flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
             {rating ? (
-              <span aria-label={rating.label} className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-tone/16 bg-overlay px-3 backdrop-blur-sm">
-                <StarIcon className="size-3.5 text-warning" />
+              <span
+                aria-label={rating.label}
+                data-glass-host=""
+                data-glass-skip=""
+                className="liquid-metadata-chip liquid-control relative inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-ink"
+              >
+                <LiquidGlass backdrop="#featured-title-section" />
+                <StarIcon className="size-3.5" />
                 {rating.value}/10
               </span>
             ) : null}
-            <span className="inline-flex min-h-8 items-center rounded-full border border-tone/16 bg-overlay px-3 backdrop-blur-sm">
+            <span
+              data-glass-host=""
+              data-glass-skip=""
+              className="liquid-metadata-chip liquid-control relative inline-flex min-h-8 items-center rounded-full px-3 text-ink"
+            >
+              <LiquidGlass backdrop="#featured-title-section" />
               {getMediaYear(item, locale)}
             </span>
           </div>
