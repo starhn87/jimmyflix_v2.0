@@ -51,7 +51,7 @@ export function PreferencesMenu({
         className="toolbar-settings-glass liquid-control"
         data-glass-host=""
       >
-        <LiquidGlass exclude=".site-toolbar" blur={open ? 8 : 3} />
+        <LiquidGlass exclude=".site-toolbar" blur={open ? 14 : 3} />
         <button
           ref={buttonRef}
           type="button"

@@ -1,6 +1,7 @@
 'use client'
 
 import { BookmarkIcon, CheckIcon, EyeOffIcon } from '@/components/icons'
+import { LiquidGlass } from '@/components/liquid-glass'
 import { useLibraryEntries, setLibraryStatus } from '@/components/use-library'
 import { getLibraryCopy, libraryKey, toLibraryMediaItem, type LibraryStatus } from '@/lib/library'
 import { getMediaTitle } from '@/lib/media'
@@ -69,14 +70,15 @@ export function LibraryActions({ item, mediaType, locale }: LibraryActionProps) 
             aria-pressed={selected}
             aria-label={selected ? copy.clearStatus(title, labels[status]) : copy.setStatus(title, labels[status])}
             onClick={() => setLibraryStatus(stored, selected ? null : status)}
-            className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/50 ${
-              selected
-                ? 'border-accent/60 bg-accent/18 text-ink shadow-panel'
-                : 'border-tone/12 bg-tone/4 text-subtle hover:border-accent/30 hover:bg-tone/8 hover:text-ink'
-            }`}
+            data-glass-host=""
+            data-glass-skip=""
+            className="liquid-library-action liquid-control relative inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-sm text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone/60"
           >
+            <LiquidGlass backdrop=".liquid-detail" swell hoverStrength={0.18} />
             <Icon className={`size-4 ${status === 'watchlist' && selected ? 'fill-current' : ''}`} />
-            {labels[status]}
+            <span className="liquid-choice-label" data-label={labels[status]}>
+              <span>{labels[status]}</span>
+            </span>
           </button>
         )
       })}
