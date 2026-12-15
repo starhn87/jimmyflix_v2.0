@@ -200,8 +200,12 @@
   --control-glass-wash: var(--control-glass-art-wash);
 }
 
-.liquid-library-action[aria-pressed='true']::after {
+.liquid-library-action:is([aria-pressed='true'], [aria-selected='true'])::after {
   background: var(--control-glass-selection-glow), var(--control-glass-art-wash);
+}
+
+:root[data-theme='light'] #library-status-tabs .liquid-library-action[aria-selected='false'] {
+  --control-glass-wash: rgb(32 32 32 / 6%);
 }
 
 .liquid-detail-tablist > button {
@@ -251,7 +255,7 @@
 }
 
 .liquid-provider[aria-current='true'] .liquid-choice-label,
-.liquid-library-action[aria-pressed='true'] .liquid-choice-label,
+.liquid-library-action:is([aria-pressed='true'], [aria-selected='true']) .liquid-choice-label,
 .liquid-detail-tablist > [aria-selected='true'] .liquid-choice-label {
   font-weight: 700;
 }
