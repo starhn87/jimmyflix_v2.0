@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 import { ArrowRightIcon, SlidersIcon } from '@/components/icons'
+import { LiquidGlass } from '@/components/liquid-glass'
 import {
   discoveryGenres,
   discoveryProviders,
@@ -9,12 +10,15 @@ import {
 import type { Locale } from '@/lib/i18n'
 import type { Region } from '@/lib/region'
 
+const filterOptics = { rim: 0.54, fresnel: 0.32, reflection: 0.28, shadow: 0.16 }
+
 function DiscoverySelect(props: ComponentProps<'select'>) {
   return (
-    <span className="relative mt-2 block">
+    <span className="liquid-discovery-field liquid-control relative mt-2 block rounded-xl" data-glass-host="" data-glass-skip="">
+      <LiquidGlass backdrop="#discovery-filters" optics={filterOptics} blur={1} />
       <select
         {...props}
-        className="block min-h-11 w-full appearance-none rounded-xl border border-tone/12 bg-canvas ps-3 pe-9 text-sm text-ink outline-none transition focus:border-accent/55 focus:ring-3 focus:ring-accent/20 forced-colors:appearance-auto forced-colors:pe-3"
+        className="block min-h-11 w-full appearance-none rounded-[inherit] bg-transparent ps-3 pe-9 text-sm text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone/65 forced-colors:appearance-auto forced-colors:pe-3"
       />
       <ArrowRightIcon className="pointer-events-none absolute end-3.5 top-1/2 size-4 -translate-y-1/2 rotate-90 text-subtle forced-colors:hidden" />
     </span>
@@ -35,7 +39,7 @@ export function DiscoveryForm({
   const providers = discoveryProviders[region]
 
   return (
-    <form className="grid gap-4 rounded-3xl border border-tone/10 bg-tone/4 p-5 shadow-panel sm:grid-cols-2 sm:p-6 lg:grid-cols-6" method="get">
+    <form id="discovery-filters" className="grid gap-4 rounded-3xl border border-tone/10 p-5 shadow-panel sm:grid-cols-2 sm:p-6 lg:grid-cols-6" method="get">
       <label className="text-xs font-semibold text-subtle">
         {copy.mediaType}
         <DiscoverySelect name="kind" defaultValue={filters.mediaType}>
@@ -81,7 +85,13 @@ export function DiscoveryForm({
       </label>
       <div className="flex flex-col justify-end gap-2 sm:col-span-2 lg:col-span-6 lg:flex-row lg:items-center lg:justify-between">
         <p className="text-xs text-faint">{copy.regionLabel(region)}</p>
-        <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-action px-6 text-sm font-bold text-on-action outline-none transition-colors hover:bg-action-hover focus-visible:ring-3 focus-visible:ring-accent/50">
+        <button
+          type="submit"
+          data-glass-host=""
+          data-glass-skip=""
+          className="liquid-discovery-submit liquid-control relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold text-accent-strong outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        >
+          <LiquidGlass backdrop="#discovery-filters" optics={filterOptics} swell hoverStrength={0.14} />
           <SlidersIcon className="size-4" />
           {copy.apply}
         </button>

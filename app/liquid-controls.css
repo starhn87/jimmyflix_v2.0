@@ -199,6 +199,47 @@
   --control-glass-wash: var(--control-glass-art-wash);
 }
 
+#discovery-filters {
+  /* The refraction sampler uses the form color as its opaque base. */
+  background-color: color-mix(in srgb, var(--tone) 4%, var(--canvas));
+}
+
+.liquid-discovery-field {
+  --control-glass-wash: var(--control-glass-art-wash);
+}
+
+.liquid-discovery-submit {
+  --control-glass-wash: color-mix(in srgb, var(--action) 23%, transparent);
+}
+
+.liquid-discovery-field:focus-within,
+.liquid-discovery-submit:focus-visible {
+  --control-glass-sheen: color-mix(in srgb, var(--control-glass-glint) 70%, transparent);
+}
+
+.liquid-discovery-field:active,
+.liquid-discovery-submit:active {
+  --control-glass-sheen: var(--control-glass-glint);
+}
+
+@media (forced-colors: active) {
+  :is(.liquid-discovery-field, .liquid-discovery-submit) > canvas,
+  :is(.liquid-discovery-field, .liquid-discovery-submit)::after {
+    display: none;
+  }
+
+  .liquid-discovery-field select {
+    border: 1px solid ButtonText;
+    background: Field;
+    color: FieldText;
+  }
+
+  .liquid-discovery-submit {
+    border-color: ButtonText !important;
+    color: ButtonText;
+  }
+}
+
 .liquid-detail-tablist > button {
   position: relative;
   z-index: 1;
@@ -274,6 +315,11 @@
 }
 
 @media (hover: hover) {
+  .liquid-discovery-field:hover:not(:focus-within, :active),
+  .liquid-discovery-submit:hover:not(:focus-visible, :active) {
+    --control-glass-sheen: color-mix(in srgb, var(--control-glass-glint) 55%, transparent);
+  }
+
   .liquid-hero-action:hover {
     --control-glass-sheen: var(--control-glass-glint);
   }
