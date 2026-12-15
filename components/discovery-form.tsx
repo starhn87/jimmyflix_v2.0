@@ -70,7 +70,7 @@ export function DiscoveryForm({
       </label>
       <div className="flex flex-col justify-end gap-2 sm:col-span-2 lg:col-span-6 lg:flex-row lg:items-center lg:justify-between">
         <p className="text-xs text-faint">{copy.regionLabel(region)}</p>
-        <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-action px-6 text-sm font-bold text-action-ink shadow-action outline-none transition hover:brightness-105 focus-visible:ring-3 focus-visible:ring-accent/50">
+        <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-action px-6 text-sm font-bold text-on-action outline-none transition-colors hover:bg-action-hover focus-visible:ring-3 focus-visible:ring-accent/50">
           <SlidersIcon className="size-4" />
           {copy.apply}
         </button>

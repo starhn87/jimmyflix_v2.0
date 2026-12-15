@@ -25,42 +25,42 @@
 
 :root {
   color-scheme: dark;
-  --canvas: #121212;
-  --surface: #222;
+  --canvas: #17161a;
+  --surface: #232129;
   --ink: #fafafa;
   --muted: #dedede;
   --subtle: #bdbdbd;
   --faint: #a5a5a5;
   --tone: #fff;
-  --accent: #d9d9d9;
-  --accent-strong: #f5f5f5;
-  --action: #e6e6e6;
-  --action-hover: #fff;
-  --on-action: #151515;
+  --accent: #b59de9;
+  --accent-strong: #d8c7fa;
+  --action: #b9a3ec;
+  --action-hover: #cbb8f5;
+  --on-action: #211632;
   --overlay: rgb(0 0 0 / 34%);
   --danger: #fda4af;
   --warning: #fcd34d;
   --media-shadow: 0 20px 55px rgb(0 0 0 / 32%);
   --header-shadow: 0 8px 30px rgb(0 0 0 / 24%);
   --panel-shadow: 0 8px 24px rgb(0 0 0 / 20%);
-  --hero-vignette: linear-gradient(90deg, rgb(18 18 18 / 52%) 0%, rgb(18 18 18 / 22%) 40%, transparent 72%);
-  --hero-bottom-fade: linear-gradient(to top, var(--canvas) 0%, rgb(18 18 18 / 58%) 18%, rgb(18 18 18 / 12%) 48%, transparent 65%);
-  --detail-backdrop-fade: linear-gradient(to bottom, rgb(18 18 18 / 12%) 0%, rgb(18 18 18 / 52%) 62%, var(--canvas) 100%);
+  --hero-vignette: linear-gradient(90deg, rgb(23 22 26 / 52%) 0%, rgb(23 22 26 / 22%) 40%, transparent 72%);
+  --hero-bottom-fade: linear-gradient(to top, var(--canvas) 0%, rgb(23 22 26 / 58%) 18%, rgb(23 22 26 / 12%) 48%, transparent 65%);
+  --detail-backdrop-fade: linear-gradient(to bottom, rgb(23 22 26 / 12%) 0%, rgb(23 22 26 / 52%) 62%, var(--canvas) 100%);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --canvas: #f9f9f9;
-  --surface: #eee;
+  --canvas: #faf9fc;
+  --surface: #f0edf5;
   --ink: #181818;
   --muted: #3d3d3d;
   --subtle: #535353;
   --faint: #666;
   --tone: #181818;
-  --accent: #414141;
-  --accent-strong: #232323;
-  --action: #343434;
-  --action-hover: #181818;
+  --accent: #694da7;
+  --accent-strong: #533789;
+  --action: #7050bf;
+  --action-hover: #5f43a8;
   --on-action: #fff;
   --overlay: rgb(255 255 255 / 78%);
   --danger: #be123c;
@@ -68,9 +68,9 @@
   --media-shadow: 0 16px 40px rgb(24 24 24 / 12%);
   --header-shadow: 0 4px 20px rgb(24 24 24 / 7%);
   --panel-shadow: 0 5px 16px rgb(24 24 24 / 9%);
-  --hero-vignette: linear-gradient(90deg, rgb(249 249 249 / 48%) 0%, rgb(249 249 249 / 18%) 40%, transparent 72%);
-  --hero-bottom-fade: linear-gradient(to top, var(--canvas) 0%, rgb(249 249 249 / 62%) 18%, rgb(249 249 249 / 14%) 48%, transparent 65%);
-  --detail-backdrop-fade: linear-gradient(to bottom, rgb(249 249 249 / 48%) 0%, rgb(249 249 249 / 70%) 62%, var(--canvas) 100%);
+  --hero-vignette: linear-gradient(90deg, rgb(250 249 252 / 70%) 0%, rgb(250 249 252 / 44%) 40%, transparent 78%);
+  --hero-bottom-fade: linear-gradient(to top, var(--canvas) 0%, rgb(250 249 252 / 62%) 18%, rgb(250 249 252 / 14%) 48%, transparent 65%);
+  --detail-backdrop-fade: linear-gradient(to bottom, rgb(250 249 252 / 48%) 0%, rgb(250 249 252 / 70%) 62%, var(--canvas) 100%);
 }
 
 .hero-vignette {

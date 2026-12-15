@@ -37,7 +37,7 @@ export function LibraryQuickAction({ item, mediaType, locale }: LibraryActionPro
       onClick={() => setLibraryStatus(stored, selected ? null : 'watchlist')}
       className={`absolute top-2 right-2 z-10 grid size-10 place-items-center rounded-full border shadow-lg backdrop-blur-md transition-all focus-visible:ring-3 focus-visible:ring-accent/60 ${
         selected
-          ? 'border-accent/70 bg-action text-action-ink opacity-100'
+          ? 'border-accent/70 bg-action text-on-action opacity-100'
           : 'border-white/18 bg-black/65 text-white sm:opacity-0 sm:group-hover/library:opacity-100 sm:focus-visible:opacity-100'
       }`}
     >

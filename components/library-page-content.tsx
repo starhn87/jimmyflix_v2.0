@@ -45,14 +45,14 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
       </header>
 
       <section className="mx-auto mt-8 max-w-[1600px] px-4 sm:px-6 lg:px-10" aria-labelledby="discover-library-title">
-        <div className="flex flex-col gap-5 rounded-3xl border border-accent/18 bg-gradient-to-br from-accent/14 via-tone/4 to-transparent p-5 shadow-panel sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <div className="flex flex-col gap-5 rounded-3xl border border-accent/12 bg-linear-to-br from-accent/10 to-surface/50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <div>
             <h2 id="discover-library-title" className="text-xl font-semibold text-ink">{copy.discoverTitle}</h2>
             <p className="mt-2 text-sm leading-6 text-muted">{copy.discoverDescription}</p>
           </div>
           <Link
             href={getLocalePath(locale, '/discover')}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-action px-5 text-sm font-bold text-action-ink shadow-action outline-none transition hover:brightness-105 focus-visible:ring-3 focus-visible:ring-accent/50"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-action px-5 text-sm font-bold text-on-action outline-none transition-colors hover:bg-action-hover focus-visible:ring-3 focus-visible:ring-accent/50"
           >
             <SlidersIcon className="size-4" />
             {copy.discoverAction}
@@ -74,12 +74,12 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
                 onClick={() => setStatus(value)}
                 className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold outline-none transition focus-visible:ring-3 focus-visible:ring-accent/50 ${
                   status === value
-                    ? 'border-accent/55 bg-accent/18 text-ink shadow-panel'
-                    : 'border-tone/10 bg-tone/4 text-subtle hover:border-accent/25 hover:bg-tone/8 hover:text-ink'
+                    ? 'border-transparent bg-accent/13 text-accent-strong'
+                    : 'border-tone/10 bg-surface/50 text-subtle hover:bg-accent/8 hover:text-ink'
                 }`}
               >
                 {labels[value]}
-                <span className="text-xs tabular-nums text-faint">{count}</span>
+                <span className="text-xs tabular-nums opacity-80">{count}</span>
               </button>
             )
           })}
@@ -89,10 +89,10 @@ export function LibraryPageContent({ locale }: { locale: Locale }) {
           {!hydrated ? <LibraryGridSkeleton /> : items.length ? (
             <MediaGrid items={items} mediaType="movie" label={`${labels[status]} · ${copy.count(items.length)}`} locale={locale} />
           ) : (
-            <div className="rounded-3xl border border-tone/10 bg-tone/4 px-5 py-12 text-center sm:px-8">
+            <div className="rounded-3xl border border-tone/8 bg-surface/55 px-5 py-12 text-center sm:px-8">
               <h3 className="text-xl font-semibold text-ink">{entries.length ? copy.emptyByStatus(labels[status]) : copy.emptyTitle}</h3>
               <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted">{copy.emptyDescription}</p>
-              <Link href={getLocalePath(locale)} className="mt-6 inline-flex min-h-11 items-center rounded-full border border-accent/40 px-5 text-sm font-semibold text-accent-strong outline-none transition hover:bg-accent/10 focus-visible:ring-3 focus-visible:ring-accent/40">
+              <Link href={getLocalePath(locale)} className="mt-6 inline-flex min-h-11 items-center rounded-full bg-accent/9 px-5 text-sm font-semibold text-accent-strong outline-none transition-colors hover:bg-accent/15 focus-visible:ring-3 focus-visible:ring-accent/40">
                 {copy.browseAction}
               </Link>
             </div>

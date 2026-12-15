@@ -48,7 +48,7 @@ export function Hero({ item, mediaType, eyebrow, locale }: HeroProps) {
       <div className="hero-bottom-fade absolute inset-0 -z-10" />
       <div className="mx-auto flex min-h-[520px] max-w-[1600px] items-end px-4 pb-20 sm:min-h-[600px] sm:px-6 sm:pb-24 lg:min-h-[680px] lg:px-10 lg:pb-28">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.24em] text-accent uppercase sm:text-sm">
+          <p className="text-xs font-semibold tracking-[0.24em] text-ink uppercase sm:text-sm">
             {eyebrow}
           </p>
           <h1 id="featured-title" className="mt-4 text-4xl leading-[1.04] font-bold tracking-[-0.035em] text-balance text-ink sm:text-6xl lg:text-7xl">
