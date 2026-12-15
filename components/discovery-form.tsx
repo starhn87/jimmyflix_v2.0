@@ -1,4 +1,5 @@
-import { SlidersIcon } from '@/components/icons'
+import type { ComponentProps } from 'react'
+import { ArrowRightIcon, SlidersIcon } from '@/components/icons'
 import {
   discoveryGenres,
   discoveryProviders,
@@ -8,7 +9,17 @@ import {
 import type { Locale } from '@/lib/i18n'
 import type { Region } from '@/lib/region'
 
-const controlClassName = 'mt-2 min-h-11 w-full rounded-xl border border-tone/12 bg-canvas px-3 text-sm text-ink outline-none transition focus:border-accent/55 focus:ring-3 focus:ring-accent/20'
+function DiscoverySelect(props: ComponentProps<'select'>) {
+  return (
+    <span className="relative mt-2 block">
+      <select
+        {...props}
+        className="block min-h-11 w-full appearance-none rounded-xl border border-tone/12 bg-canvas ps-3 pe-9 text-sm text-ink outline-none transition focus:border-accent/55 focus:ring-3 focus:ring-accent/20 forced-colors:appearance-auto forced-colors:pe-3"
+      />
+      <ArrowRightIcon className="pointer-events-none absolute end-3.5 top-1/2 size-4 -translate-y-1/2 rotate-90 text-subtle forced-colors:hidden" />
+    </span>
+  )
+}
 
 export function DiscoveryForm({
   locale,
@@ -27,46 +38,46 @@ export function DiscoveryForm({
     <form className="grid gap-4 rounded-3xl border border-tone/10 bg-tone/4 p-5 shadow-panel sm:grid-cols-2 sm:p-6 lg:grid-cols-6" method="get">
       <label className="text-xs font-semibold text-subtle">
         {copy.mediaType}
-        <select name="kind" defaultValue={filters.mediaType} className={controlClassName}>
+        <DiscoverySelect name="kind" defaultValue={filters.mediaType}>
           <option value="movie">{copy.movie}</option>
           <option value="tv">{copy.tv}</option>
-        </select>
+        </DiscoverySelect>
       </label>
       <label className="text-xs font-semibold text-subtle">
         {copy.genre}
-        <select name="genre" defaultValue={filters.genre || ''} className={controlClassName}>
+        <DiscoverySelect name="genre" defaultValue={filters.genre || ''}>
           <option value="">{copy.anyGenre}</option>
           {genres.map((genre) => <option key={genre.id} value={genre.id}>{genre[locale]}</option>)}
-        </select>
+        </DiscoverySelect>
       </label>
       <label className="text-xs font-semibold text-subtle">
         {copy.runtime}
-        <select name="runtime" defaultValue={filters.runtime || ''} className={controlClassName}>
+        <DiscoverySelect name="runtime" defaultValue={filters.runtime || ''}>
           <option value="">{copy.anyRuntime}</option>
           {[90, 120, 150].map((value) => <option key={value} value={value}>{copy.minutes(value)}</option>)}
-        </select>
+        </DiscoverySelect>
       </label>
       <label className="text-xs font-semibold text-subtle">
         {copy.provider}
-        <select name="provider" defaultValue={filters.provider || ''} className={controlClassName}>
+        <DiscoverySelect name="provider" defaultValue={filters.provider || ''}>
           <option value="">{copy.anyProvider}</option>
           {providers.map((provider) => <option key={provider.id} value={provider.id}>{provider.name}</option>)}
-        </select>
+        </DiscoverySelect>
       </label>
       <label className="text-xs font-semibold text-subtle">
         {copy.rating}
-        <select name="rating" defaultValue={filters.minimumRating || ''} className={controlClassName}>
+        <DiscoverySelect name="rating" defaultValue={filters.minimumRating || ''}>
           <option value="">{copy.anyRating}</option>
           {[6, 7, 8].map((value) => <option key={value} value={value}>{copy.ratingValue(value)}</option>)}
-        </select>
+        </DiscoverySelect>
       </label>
       <label className="text-xs font-semibold text-subtle">
         {copy.sort}
-        <select name="sort" defaultValue={filters.sort} className={controlClassName}>
+        <DiscoverySelect name="sort" defaultValue={filters.sort}>
           <option value="popular">{copy.popular}</option>
           <option value="rated">{copy.rated}</option>
           <option value="recent">{copy.recent}</option>
-        </select>
+        </DiscoverySelect>
       </label>
       <div className="flex flex-col justify-end gap-2 sm:col-span-2 lg:col-span-6 lg:flex-row lg:items-center lg:justify-between">
         <p className="text-xs text-faint">{copy.regionLabel(region)}</p>
