@@ -101,8 +101,13 @@ test('watch region is independent from language and updates regional catalogs', 
 
   await page.goto('/en/discover?kind=movie&provider=8')
   await expect(page.getByText('Watch region: South Korea', { exact: true })).toBeVisible()
-  await expect(page.getByRole('combobox', { name: 'Streaming service' })
-    .getByRole('option', { name: 'Coupang Play', exact: true })).toHaveCount(1)
+  const provider = page.getByRole('combobox', { name: 'Streaming service' })
+  await expect(provider).toHaveAttribute('aria-expanded', 'false')
+  await provider.click()
+  await expect(page.getByRole('listbox', { name: 'Streaming service' })
+    .getByRole('option', { name: 'Coupang Play', exact: true })).toBeVisible()
+  await provider.press('Escape')
+  await expect(provider).toHaveAttribute('aria-expanded', 'false')
 })
 
 test('search displays people as profile cards and opens their detail pages', async ({ page }) => {

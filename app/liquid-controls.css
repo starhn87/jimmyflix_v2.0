@@ -206,10 +206,55 @@
 
 .liquid-discovery-field {
   --control-glass-wash: var(--control-glass-art-wash);
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  transition: border-radius 180ms ease-out;
+}
+
+.discovery-select[data-placement='up'] .liquid-discovery-field {
+  inset: auto 0 0;
+  flex-direction: column-reverse;
+}
+
+.discovery-select[data-expanded] .liquid-discovery-field {
+  --control-glass-fill: color-mix(in srgb, var(--control-glass-base) 92%, transparent);
+  --control-glass-wash: var(--control-glass-panel-shade);
+  z-index: 30;
+  border-radius: 1rem;
+}
+
+.discovery-select-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms cubic-bezier(.22, 1, .36, 1), opacity 160ms ease-out;
+}
+
+.discovery-select[data-expanded] .discovery-select-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.discovery-select-chevron {
+  transition: rotate 200ms ease-out;
+}
+
+.discovery-select[data-expanded] .discovery-select-chevron {
+  rotate: 270deg;
 }
 
 .liquid-discovery-submit {
-  --control-glass-wash: color-mix(in srgb, var(--action) 23%, transparent);
+  --control-glass-wash: color-mix(in srgb, var(--action) 7%, transparent);
+  --control-glass-sheen: color-mix(in srgb, var(--control-glass-glint) 60%, transparent);
+}
+
+.liquid-discovery-submit::after {
+  background:
+    radial-gradient(ellipse at 24% 0%, var(--control-glass-sheen), transparent 66%),
+    linear-gradient(157deg, transparent 58%, rgb(0 0 0 / 6%)),
+    var(--control-glass-wash);
 }
 
 .liquid-discovery-field:focus-within,
@@ -228,14 +273,23 @@
     display: none;
   }
 
-  .liquid-discovery-field select {
-    border: 1px solid ButtonText;
+  .liquid-discovery-field,
+  .liquid-discovery-submit {
+    border-color: ButtonText !important;
+  }
+
+  .discovery-select-trigger,
+  .discovery-select-panel [role='listbox'] {
     background: Field;
     color: FieldText;
   }
 
+  .discovery-select-panel [data-highlighted] {
+    background: Highlight;
+    color: HighlightText;
+  }
+
   .liquid-discovery-submit {
-    border-color: ButtonText !important;
     color: ButtonText;
   }
 }
@@ -315,9 +369,12 @@
 }
 
 @media (hover: hover) {
-  .liquid-discovery-field:hover:not(:focus-within, :active),
-  .liquid-discovery-submit:hover:not(:focus-visible, :active) {
+  .liquid-discovery-field:hover:not(:focus-within, :active) {
     --control-glass-sheen: color-mix(in srgb, var(--control-glass-glint) 55%, transparent);
+  }
+
+  .liquid-discovery-submit:hover:not(:focus-visible, :active) {
+    --control-glass-sheen: color-mix(in srgb, var(--control-glass-glint) 82%, transparent);
   }
 
   .liquid-hero-action:hover {
@@ -386,6 +443,9 @@
   .toolbar-settings-menu,
   .toolbar-settings-button > svg,
   .toolbar-search-toggle svg,
+  .liquid-discovery-field,
+  .discovery-select-panel,
+  .discovery-select-chevron,
   .liquid-tab-thumb,
   .liquid-provider,
   .liquid-hero-action,
