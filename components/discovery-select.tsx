@@ -6,27 +6,35 @@ import { LiquidGlass } from '@/components/liquid-glass'
 
 const filterOptics = { rim: 0.54, fresnel: 0.32, reflection: 0.28, shadow: 0.16 }
 const subscribeToNothing = () => () => {}
+const chevronClassName = 'discovery-select-chevron pointer-events-none absolute end-3.5 top-1/2 size-4 -translate-y-1/2 rotate-90 text-subtle'
 
 interface DiscoverySelectProps {
   name: string
   label: string
   defaultValue: string | number
+  selectionKey: string
   options: readonly { value: string | number; label: string }[]
 }
 
-export function DiscoverySelect({ name, label, defaultValue, options }: DiscoverySelectProps) {
+export function DiscoverySelect({ name, label, defaultValue, options, selectionKey }: DiscoverySelectProps) {
   const hydrated = useSyncExternalStore(subscribeToNothing, () => true, () => false)
   const id = useId()
-  const [value, setValue] = useState(defaultValue)
+  const [selection, setSelection] = useState({ key: selectionKey, value: defaultValue })
   const [panel, setPanel] = useState({ open: false, up: false, height: 256 })
   const [highlight, setHighlight] = useState(0)
   const container = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const search = useRef({ text: '', time: 0 })
+  const value = selection.key === selectionKey ? selection.value : defaultValue
   const selected = Math.max(0, options.findIndex((option) => option.value === value))
   const active = options[selected]
   const listId = `${id}-options`
+
+  if (selection.key !== selectionKey) {
+    setSelection({ key: selectionKey, value: defaultValue })
+    if (panel.open) setPanel({ ...panel, open: false })
+  }
 
   useEffect(() => {
     if (!panel.open) return
@@ -71,7 +79,7 @@ export function DiscoverySelect({ name, label, defaultValue, options }: Discover
   }
 
   const choose = (index: number) => {
-    setValue(options[index].value)
+    setSelection({ key: selectionKey, value: options[index].value })
     close()
     trigger.current?.focus({ preventScroll: true })
   }
@@ -129,11 +137,11 @@ export function DiscoverySelect({ name, label, defaultValue, options }: Discover
   return (
     <div ref={container} className="min-w-0">
       <label id={`${id}-label`} htmlFor={id} className="block text-xs font-semibold text-subtle">{label}</label>
-      {hydrated ? (
-        <div className="discovery-select relative mt-2 h-[46px]" data-expanded={panel.open ? '' : undefined} data-placement={panel.up ? 'up' : 'down'}>
-          <input type="hidden" name={name} value={active.value} />
-          <div className="liquid-discovery-field liquid-control rounded-xl" data-glass-host="" data-glass-skip="">
-            <LiquidGlass backdrop="#discovery-filters" optics={filterOptics} blur={panel.open ? 12 : 1} />
+      <div className="discovery-select relative mt-2 h-[46px]" data-expanded={panel.open ? '' : undefined} data-placement={panel.up ? 'up' : 'down'}>
+        <div className="liquid-discovery-field liquid-control rounded-xl" data-glass-host="" data-glass-skip="">
+          <LiquidGlass backdrop="#discovery-filters" optics={filterOptics} blur={panel.open ? 12 : 1} />
+          {hydrated ? <>
+            <input type="hidden" name={name} value={active.value} />
             <button
               ref={trigger}
               id={id}
@@ -149,7 +157,7 @@ export function DiscoverySelect({ name, label, defaultValue, options }: Discover
               className="discovery-select-trigger relative flex min-h-11 w-full items-center rounded-[inherit] ps-3 pe-9 text-start text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone/65"
             >
               <span className="truncate text-sm font-medium">{active.label}</span>
-              <ArrowRightIcon className="discovery-select-chevron pointer-events-none absolute end-3.5 top-1/2 size-4 -translate-y-1/2 rotate-90 text-subtle" />
+              <ArrowRightIcon className={chevronClassName} />
             </button>
             <div className="discovery-select-panel" inert={!panel.open}>
               <div className="min-h-0 overflow-hidden">
@@ -171,13 +179,16 @@ export function DiscoverySelect({ name, label, defaultValue, options }: Discover
                 </ul>
               </div>
             </div>
-          </div>
+          </> : (
+            <div className="relative">
+              <select id={id} name={name} defaultValue={defaultValue} className="block h-11 w-full appearance-none rounded-xl bg-transparent ps-3 pe-9 text-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone/65 forced-colors:appearance-auto forced-colors:pe-3">
+                {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+              <ArrowRightIcon className={`${chevronClassName} forced-colors:hidden`} />
+            </div>
+          )}
         </div>
-      ) : (
-        <select id={id} name={name} defaultValue={defaultValue} className="mt-2 block h-[46px] w-full rounded-xl border border-tone/12 bg-canvas px-3 text-sm text-ink">
-          {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-        </select>
-      )}
+      </div>
     </div>
   )
 }

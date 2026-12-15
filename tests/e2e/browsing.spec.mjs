@@ -151,6 +151,34 @@ test('preference finder returns a short list and forty matching titles', async (
   await expect(picks.getByRole('link').first()).toHaveAttribute('aria-label', /Movie 4/)
 })
 
+test('submitting preferences keeps the filter form and chevrons in place', async ({ page }) => {
+  await page.goto('/en/discover')
+  const sort = page.getByRole('combobox', { name: 'Sort by' })
+  await expect(sort).toHaveAttribute('aria-expanded', 'false')
+  await sort.click()
+  await page.getByRole('option', { name: 'Rating', exact: true }).click()
+
+  const before = await page.evaluate(() => {
+    const form = document.querySelector('#discovery-filters')
+    window.discoveryFormBeforeSubmit = form
+    return { timeOrigin: performance.timeOrigin, height: form.getBoundingClientRect().height }
+  })
+  await page.getByRole('button', { name: 'Find titles', exact: true }).click()
+  await expect(page).toHaveURL(/sort=rated/)
+  await expect(sort).toHaveText('Rating')
+  const after = await page.evaluate(() => {
+    const form = document.querySelector('#discovery-filters')
+    const insets = [...form.querySelectorAll('button[role="combobox"]')].map((button) => (
+      button.getBoundingClientRect().right - button.querySelector('svg').getBoundingClientRect().right
+    ))
+    return { sameForm: window.discoveryFormBeforeSubmit === form, timeOrigin: performance.timeOrigin, height: form.getBoundingClientRect().height, insets }
+  })
+  expect(after).toEqual({ ...before, sameForm: true, insets: [14, 14, 14, 14, 14, 14] })
+
+  await page.goBack()
+  await expect(sort).toHaveText('Popularity')
+})
+
 test('recycled cards remain real links when moving backward through the start', async ({ page }) => {
   await page.goto('/en')
   const rail = page.locator('#now-playing-rail')
